@@ -105,7 +105,7 @@ function recordCapabilities(record: z.infer<typeof declarationRecordSchema>, pac
   });
 }
 
-/** 검증된 projected package의 선언을 읽으며 전체판 record를 filtering하지 않습니다. */
+/** 검증을 마친 업체 배포 패키지의 선언을 직접 읽습니다. */
 export async function readProjectedDeclarations(
   manifest: ProvidedManifest,
   packageRoots: Readonly<Record<string, string>>,

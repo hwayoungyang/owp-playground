@@ -29,9 +29,9 @@ export function PublicApiPackageView({ data, symbol }: PackageViewProps) {
   const entry = symbol === null ? undefined : data.entries.find((entry) => entry.id === symbol);
   const title = symbol
     ? (entry?.label ?? entry?.name ?? t('API를 찾을 수 없습니다.'))
-    : t('공개 API');
+    : 'API 문서';
   return (
-    <section className="workspace components-api public-api-workspace" aria-label={t('공개 API')}>
+    <section className="workspace components-api public-api-workspace" aria-label={t('API 문서')}>
       <WorkspaceHeading
         example={{
           id: symbol ?? 'exports',
@@ -43,7 +43,7 @@ export function PublicApiPackageView({ data, symbol }: PackageViewProps) {
           source: '',
         }}
         packageTitle={`owp/${data.id}`}
-        categoryLabel="공개 API"
+        categoryLabel="API 문서"
         metadata={
           entry && (
             <div className="public-api-context">

@@ -12,7 +12,7 @@
       },
       {
         "file": "playgrounds/core/examples/api-query.tsx",
-        "snippet": "const query = api.useApiQuery('get', path, observedInit, {\n    ...responseOptions,\n    ...validationOptions,\n  });"
+        "snippet": "const query = api.useApiQuery('get', path, observedInit, {\n    ...responseOptions,\n    ...validationOptions,\n    retry: retryQuery,"
       }
     ],
     "mode": "direct",
@@ -28,7 +28,7 @@
     "evidence": [
       {
         "file": "playgrounds/core/examples/api-query.tsx",
-        "snippet": "import { isOwpApiAuthError } from '@owp/core/utils';"
+        "snippet": "import {\n  classifyOwpApiQueryError,\n  createOwpApiQueryRetry,\n  isOwpApiAuthError,\n} from '@owp/core/utils';"
       },
       {
         "file": "playgrounds/core/examples/api-query.tsx",
@@ -52,7 +52,7 @@
       },
       {
         "file": "playgrounds/core/guides/api-setup.tsx",
-        "snippet": "export const itemsQueryOptions = queryOptions('get', '/items', {}, itemQueryOptions);"
+        "snippet": "export const itemsQueryOptions = queryOptions('get', '/items', {}, {\n  ...itemQueryOptions,"
       },
       {
         "file": "playgrounds/core/guides/api-setup.tsx",
@@ -72,7 +72,7 @@
     "evidence": [
       {
         "file": "playgrounds/core/guides/api-setup.tsx",
-        "snippet": "import { isOwpApiAuthError } from '@owp/core/utils';"
+        "snippet": "import { createOwpApiQueryRetry, isOwpApiAuthError } from '@owp/core/utils';"
       },
       {
         "file": "playgrounds/core/guides/api-setup.tsx",
@@ -266,6 +266,22 @@
       {
         "file": "playgrounds/core/examples/page-skeleton.tsx",
         "snippet": "getSkeletonSpec: (path) => pageSkeletonSpecs[path],"
+      }
+    ]
+  },
+  {
+    "exampleId": "file-transfer",
+    "apiId": "@owp/core:CreateOwpApiHooksOptions.accessTokenTransport",
+    "label": "CreateOwpApiHooksOptions.accessTokenTransport",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/core/examples/file-transfer.tsx",
+    "snippet": "  accessTokenTransport: 'bearer',",
+    "reason": "파일 전송 예제의 API Hook 설정에서 액세스 토큰의 전송 방식으로 bearer를 선택합니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/core/examples/file-transfer.tsx",
+        "snippet": "  accessTokenTransport: 'bearer',"
       }
     ]
   }

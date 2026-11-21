@@ -24,6 +24,7 @@ export const publicApiEnglish = {
   '{{name}}은 Grid 드래그 상태의 기본 스타일 값입니다. 값과 타입은 Type 탭에서 확인할 수 있습니다.':
     '{{name}} defines a default grid drag style value. See Type for its value and type.',
   '공개 API': 'API',
+  'API 문서': 'API',
   '다른 import 경로': 'Other import paths',
   '다른 공개 진입점': 'Other import paths',
   '공개 API {{count}}개': '{{count}} APIs',
@@ -65,7 +66,9 @@ export const publicApiEnglish = {
 } as const;
 
 export const publicApiKorean = {
-  '공개 API': 'API',
+  'API 참조': 'API 문서',
+  'Components API': 'API 문서',
+  'Components API 참조': 'API 문서',
   '공개 API {{count}}개': 'API {{count}}개',
   '공개 API 검색': 'API 검색',
   '공개 API를 불러오는 중…': 'API를 불러오는 중…',

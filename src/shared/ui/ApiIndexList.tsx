@@ -97,7 +97,7 @@ export function ApiIndexList({
         <span>{t('설명')}</span>
         <span>{t('항목 유형')}</span>
       </div>
-      <ul className="api-index-list" aria-label={t('공개 API')}>
+      <ul className="api-index-list" aria-label={t('API 문서')}>
         {filtered.map((item) => (
           <li key={item.id}>
             <PlaygroundLink className="api-index-row" href={item.href}>

@@ -6,6 +6,7 @@ import { GettingStartedHeader } from '../../../shared/ui/GettingStartedHeader';
 import { McpGettingStarted } from '../../../features/mcp/McpGettingStarted';
 import { PlaygroundLink } from '../../../shared/ui/PlaygroundLink';
 import { packageGuideEntry } from '../../introductions';
+import { tailwindConfigPackage } from '../../packages';
 import tailwindConfig from '../../../../tailwind.config.cjs?raw';
 import tailwindStyles from '../../../app/styles/tailwind.css?raw';
 
@@ -61,14 +62,14 @@ function ClassTable({ rows }: { readonly rows: readonly (readonly [string, strin
 
 export function TailwindGettingStarted() {
   const { t, i18n } = useOwpTranslation();
-  const example = packageGuideEntry({ id: 'tailwind-config', name: '@owp/tailwind-config' });
+  const example = packageGuideEntry(tailwindConfigPackage);
   return (
     <section className="workspace getting-started" aria-label={t('Tailwind 시작하기')}>
       <GettingStartedHeader example={example} packageId="tailwind-config" />
       <div className="guide-sections">
         <McpGettingStarted
-          packageName="@owp/tailwind-config"
-          version="4.0.0"
+          packageName={tailwindConfigPackage.name}
+          version={tailwindConfigPackage.version}
           headingId="tailwind-config-mcp"
         />
         <section aria-labelledby="tailwind-config-registry">

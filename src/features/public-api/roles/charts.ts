@@ -1,7 +1,7 @@
 export const chartRoles: Readonly<Record<string, readonly [string, string]>> = {
   CHART_SIDE_ZOOM_SLIDER_PADDING: ['확대 슬라이더 여백', 'Zoom slider padding'],
   CHART_SERIES_INDICATOR_VARIANT: ['차트 시리즈 표시 형태', 'Chart series indicator variants'],
-  appendLivePoints: ['실시간 차트 데이터 추가', 'Append live chart points'],
+  appendLivePoints: ['실시간 차트에 데이터 추가', 'Append live chart points'],
   captureChartScrollState: ['차트 스크롤 위치 보관', 'Capture chart scroll position'],
   restoreChartScrollState: ['차트 스크롤 위치 복원', 'Restore chart scroll position'],
   ChartFrame: ['차트 공통 프레임', 'Shared chart frame'],

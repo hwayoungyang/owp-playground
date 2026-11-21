@@ -3,6 +3,8 @@
 Core·Charts·DataGrid의 예제 진입 파일, 공용 설정, JSX spread와 실제 수신 API를 대조한 검토본.
 패키지 버전과 declaration/runtime hash는 `reviewed-packages.json`에 기록한 실제 설치본을 기준으로 한다. 코드 위치 검토는 공개 API와 소스의 연결 근거이며 브라우저 실행 검증을 대신하지 않는다.
 
+2026-11-18 DataGrid 4.2.0 연동: 행 편집 툴바 예제의 `createRow`, `addPlacement`, `scrollOnAdd`를 공개 선언과 실제 설정 줄에 연결했습니다. 패키지 갱신 뒤 관련 API 링크가 크게 줄면 컴포넌트 분류부터 확인합니다. DataGrid는 호출 시그니처가 있는 인터페이스로 공개되므로 이를 상수로 분류하면 JSX props 연결이 누락됩니다. 선언 수집 테스트와 예제 링크 검사가 이 경로를 확인합니다.
+
 2026-11-03 외부 의존성 정리: Core Query와 Charts 타입 import를 설치된 공개 re-export 경로로 전환한 4개 검토 소스를 다시 대조했습니다. QueryClient·useQueryClient의 모듈 동일성과 차트 타입 검사를 확인했고, 기존 API 전달 구간과 고유 anchor는 유지됩니다. 관련 예제 hash만 갱신하며 기존 검토 결론과 제외 항목은 보존합니다.
 
 2026-10-30 Core 10.3.0·Charts 6.1.0·DataGrid 3.5.4 연동: Core의 Query·i18n re-export와 Charts의 공개 타입·event helper를 설치된 declaration과 대조합니다. API를 제공하는 원본 패키지와 re-export 경로를 기록하며, Core의 동명 QueryKey는 import 경로별로 구분합니다. DataGrid는 공개 선언·runtime 변경 없이 의존성이 갱신됐습니다. Components 4.0.1은 기존 참조 범위와 같은 declaration/runtime hash를 유지하며 버전만 반영합니다. Date Picker 2.1.1은 직접 설치본과 각 패키지가 참조하는 설치본을 함께 확인합니다. Components의 Playground·Knowledge 지원 확장은 포함하지 않습니다.

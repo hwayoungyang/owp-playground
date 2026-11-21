@@ -14,7 +14,7 @@ export function ApiLinks({ example }: { readonly example: ExampleMetadata }) {
           label: name,
           packageId,
         }))
-      : exampleApiLinks(packageId, example.id);
+      : exampleApiLinks(packageId, example.id, example.api);
   if (references.length === 0) return null;
   return (
     <nav className="workspace-api-reference" aria-label={t('관련 API')}>

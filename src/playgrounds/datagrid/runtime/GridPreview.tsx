@@ -1,5 +1,5 @@
 import { useOwpTranslation, useResponsiveDevice } from '@owp/components/hooks';
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { GridExample } from '../catalog';
 import { gridRegistry } from '../model/gridRegistry';
 import type { GridViewProps } from '../model/gridTypes';
@@ -25,6 +25,18 @@ export function GridPreview({
   const gridHost = useRef<HTMLElement>(null);
   const GridView = gridRegistry[example.id].Component;
   const fitRows = controller.configuration.visibleRowCount !== undefined;
+  const configuration = controller.configuration;
+  const layout = useMemo(
+    () => ({ ...configuration.layout, filterRow: settings.filter }),
+    [configuration.layout, settings.filter],
+  );
+  const virtualization = useMemo(
+    () =>
+      configuration.visibleRowCount
+        ? (false as const)
+        : { ...configuration.virtualization, rowHeight: settings.compact ? 32 : 40 },
+    [configuration.visibleRowCount, configuration.virtualization, settings.compact],
+  );
   useLayoutEffect(() => {
     if (example.id !== 'worksheet' || isTabletOrDown) return;
     const host = gridHost.current;
@@ -105,7 +117,7 @@ export function GridPreview({
           columns={controller.columns}
           height={fitRows ? 'auto' : '100%'}
           radius={themeRadius ?? settings.radius}
-          layout={{ ...controller.configuration.layout, filterRow: settings.filter }}
+          layout={layout}
           rowSelectionMode={settings.selection}
           rowSelectionModel={controller.selected}
           onRowSelectionModelChange={controller.onSelection}
@@ -123,14 +135,7 @@ export function GridPreview({
                 }
               : undefined
           }
-          virtualization={
-            controller.configuration.visibleRowCount
-              ? false
-              : {
-                  ...controller.configuration.virtualization,
-                  rowHeight: settings.compact ? 32 : 40,
-                }
-          }
+          virtualization={virtualization}
           onChangesChange={controller.onChanges}
           onCellValueCommit={handleCommit}
           onCellClick={({ rowId, column }) =>

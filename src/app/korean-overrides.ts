@@ -12,13 +12,13 @@ export const koreanOverrides: Readonly<Record<string, string>> = {
   '아이콘을 확인하고 선택하면 API 상세로 이동합니다.':
     '아이콘을 선택하면 API 상세를 볼 수 있습니다.',
   'API 목록에서 사용할 항목을 선택하면 공개 import 경로, 타입과 사용 코드를 확인할 수 있습니다.':
-    'API 목록에서 항목을 선택하면 import 경로, 타입, 사용 예제를 볼 수 있습니다.',
+    "API 목록에서 항목을 선택하면 import 경로, 타입, 사용 예제를 볼 수 있습니다.",
   '항목을 선택하면 기본 정보와 수량 내역을 표로 표시합니다.':
     '항목을 선택하면 기본 정보와 수량 내역을 표로 표시합니다.',
   '사용자를 선택하면 샘플 인증 정보와 메뉴가 바로 바뀝니다. Core는 메뉴의 C/R/U/D 플래그로 권한을 판단합니다.':
     '사용자를 선택하면 샘플 인증 정보와 메뉴가 바로 바뀝니다. Core는 메뉴의 C/R/U/D 플래그로 권한을 판단합니다.',
   'Super admin·Admin·PM 샘플 사용자를 선택하면 페이지별 생성·조회·수정·삭제 권한이 O/X로 바로 바뀝니다.':
-    '샘플 사용자를 선택하면 페이지별 생성·조회·수정·삭제 권한이 O/X로 표시됩니다.',
+    "샘플 사용자를 선택하면 페이지별 생성·조회·수정·삭제 권한이 O/X로 표시됩니다.",
   '이 창의 버튼을 누르면 응답을 Data에 기록합니다.':
     '버튼을 누른 결과는 데이터 탭에서 확인할 수 있습니다.',
   '정적 option의 단일·다중·전체 선택을 비교합니다.':
@@ -28,7 +28,7 @@ export const koreanOverrides: Readonly<Record<string, string>> = {
   'field·getRowId로 API 필드와 행 ID를 연결합니다. 문자열의 숫자·boolean 변환과 트리 행 연결은 model/apiData.ts를 참고해 주세요.':
     'field·getRowId로 API 필드와 행 ID를 연결합니다. 문자열을 숫자·boolean으로 변환하는 방법과 트리 행을 연결하는 방법은 model/apiData.ts를 참고해 주세요.',
   'responseMode: "raw"는 HTTP 2xx의 파싱한 JSON body를 false·0·빈 문자열·null·배열·객체 그대로 반환하며 빈 HTTP 200·204 body는 null로 정규화합니다. JSON 문자열을 담은 원본 text를 반환하는 옵션이 아닙니다. init의 parseAs는 생략하거나 json만 지정하며 text·blob·stream·arrayBuffer와 함께 사용하지 않습니다. 업무 코드·인증 오류 검사와 mutation 성공 snackbar는 생략합니다. raw에서는 allowMissingResultCode 값도 무시합니다. HTTP·network 오류 안내와 취소 시 무알림, 원본 fetch 오류 전달, Inspector 기록은 기존 정책을 따릅니다.':
-    'responseMode: "raw"는 HTTP 2xx 응답의 JSON body를 파싱해 false·0·빈 문자열·null·배열·객체 그대로 반환하며 빈 HTTP 200·204 body는 null로 정규화합니다. JSON 문자열을 담은 원본 text를 반환하는 옵션이 아닙니다. init의 parseAs는 생략하거나 json만 지정하며 text·blob·stream·arrayBuffer와 함께 사용하지 않습니다. 업무 코드·인증 오류 검사와 mutation 성공 snackbar는 생략합니다. raw에서는 allowMissingResultCode 값도 무시합니다. HTTP·network 오류 안내와 취소 시 무알림, 원본 fetch 오류 전달, Inspector 기록은 기존 정책을 따릅니다.',
+    'responseMode: "raw"는 HTTP 2xx 응답의 JSON body를 파싱해 false·0·빈 문자열·null·배열·객체 그대로 반환하며 빈 HTTP 200·204 body는 null로 정규화합니다. JSON 문자열을 담은 원본 text를 반환하는 옵션이 아닙니다. init의 parseAs는 생략하거나 json만 지정하며 text·blob·stream·arrayBuffer와 함께 사용하지 않습니다. 업무 코드·인증 오류 검사와 mutation 성공 snackbar는 생략합니다. raw에서는 allowMissingResultCode 값도 무시합니다. HTTP·network 오류 안내와 취소 시 안내 생략, 원본 fetch 오류 전달, Inspector 기록은 기존 정책을 따릅니다.',
   '공용 MCP 주소': 'MCP 서버 주소',
   '설정 후 기대효과': '적용 결과',
   '앱에서 연결할 부분': '앱 연동 방법',
@@ -60,7 +60,7 @@ export const koreanOverrides: Readonly<Record<string, string>> = {
   'maximized로 viewport 안의 가용 공간을 사용하고 보조 작업을 추가합니다.':
     'maximized로 다이얼로그를 viewport에 맞게 확장하고 보조 버튼을 추가합니다.',
   'Core가 직접 구현한 기능을 역할별로 정리했습니다. 각 기능의 설정 방법과 기대효과를 확인하고 문서·실행 예제·공개 API로 이동할 수 있습니다.':
-    'Core의 기능별 사용법과 설정을 확인합니다. 각 항목에서 가이드·예제·API 문서로 이동할 수 있습니다.',
+    "Core의 기능별 사용법과 설정을 확인합니다. 각 항목에서 가이드·예제·API 문서로 이동할 수 있습니다.",
   'Core·Style·UI 프로바이더와 useInitApp을 앱 진입점에 연결합니다. 페이지들이 같은 환경·테마·공통 UI를 사용합니다.':
     '앱 초기화 코드에 Core·Style·UI Provider와 useInitApp을 추가합니다. 각 페이지는 같은 앱 설정·테마·공통 UI를 사용합니다.',
   'OwpCoreProvider: 앱 환경과 상태의 시작점': 'OwpCoreProvider: 앱 환경과 상태 초기화',
@@ -82,7 +82,7 @@ export const koreanOverrides: Readonly<Record<string, string>> = {
   'false와 true를 그대로 반환합니다. 평가 때문에 입력값이나 저장 기준을 바꾸지 않습니다.':
     'false와 true를 그대로 반환합니다. 평가 과정에서 입력값이나 저장한 내용을 바꾸지 않습니다.',
   '현재 dirty 평가': '현재 변경 여부 확인',
-  '저장 기준 갱신': '현재 메모를 비교 기준으로 설정',
+  '저장 기준 갱신': "현재 메모를 비교 기준으로 설정",
   '다른 셀에도 도움말 높이 확보': '도움말이 없는 셀에도 여백 추가',
   '도움말이 없는 콘텐츠에 after 여백을 추가합니다. 도움말이 있는 콘텐츠에는 중복 추가하지 않습니다.':
     '도움말이 없는 콘텐츠에도 같은 높이의 여백을 추가합니다. 도움말이 있는 콘텐츠에는 중복 추가하지 않습니다.',
@@ -109,11 +109,11 @@ export const koreanOverrides: Readonly<Record<string, string>> = {
   'Hook과 Ref는 같은 Grid API를 제공하며 연결 방식만 다름.':
     'Hook과 Ref는 같은 Grid API를 제공하며 연결 방식이 다릅니다.',
   '안정적인 API 객체로 연결된 Grid 제어 가능. 연결 전·해제 후 호출 시 ReferenceError 발생.':
-    '안정적인 API 객체로 연결된 Grid를 제어할 수 있습니다. 연결 전·해제 후 호출하면 ReferenceError가 발생합니다.',
+    '안정적인 API 객체로 연결된 Grid를 제어할 수 있습니다. 연결 전이나 해제 후에 호출하면 ReferenceError가 발생합니다.',
   'ref.current로 연결된 Grid 제어 가능. 연결 전·해제 후 current는 null.':
-    'ref.current로 연결된 Grid를 제어할 수 있습니다. 연결 전·해제 후 current는 null입니다.',
+    'ref.current로 연결된 Grid를 제어할 수 있습니다. 연결 전이나 해제 후에는 current가 null입니다.',
   'hasUnsavedChanges()로 미확정 입력까지 감지 가능. getChanges()는 working-copy 변경만 반환. 현재 변경 상태 조회 버튼은 편집을 확정하지 않으며, 결과는 조회 시점 기준.':
-    'hasUnsavedChanges()로 미확정 입력까지 감지할 수 있습니다. getChanges()는 working-copy 변경만 반환합니다. 현재 변경 상태 조회 버튼은 편집을 확정하지 않으며, 결과는 조회 시점을 기준으로 합니다.',
+    'hasUnsavedChanges()로 아직 확정하지 않은 입력까지 감지할 수 있습니다. getChanges()는 working-copy의 변경 내용만 반환합니다. 현재 변경 내용 확인 버튼은 편집을 확정하지 않으며, 결과는 조회 시점을 기준으로 합니다.',
   '업로드 payload 준비': '업로드 데이터 준비',
   '저장소 경계': '설정 저장 위치',
   '화면 잠금 로딩 정책': '로딩 중 화면 잠금',
@@ -165,7 +165,7 @@ export const koreanOverrides: Readonly<Record<string, string>> = {
   'API 선택': 'API 연동 선택 필드',
   '공통코드 선택': '공통코드 Select·Radio',
   '다이얼로그 상태 관리': '다이얼로그 열기와 저장',
-  '미저장 변경 확인': '저장하지 않은 변경 내용 확인',
+  '미저장 변경 확인': "저장하지 않은 변경 내용 확인",
   '공통코드 hook으로 그룹 목록을 읽고 설정하며 필터링합니다. selector는 이 상태와 조회를 연결합니다.':
     '공통코드 Hook으로 코드 목록을 읽거나 갱신하고 조건에 맞는 코드를 필터링합니다. OwpCommonCodeSelector·OwpCommonCodeRadioGroup·OwpCommonCodeQuerySelector로 공통코드 선택 UI를 구성합니다.',
   '현재·기본 설정, 레이아웃, 영역별 테마와 스크롤 설정을 구독합니다. 설정 hook으로 변경·초기화하면 관련 화면이 함께 갱신됩니다.':
@@ -195,7 +195,7 @@ export const koreanOverrides: Readonly<Record<string, string>> = {
   'Core는 앱 전체에서 공유하는 사용자·메뉴·설정 상태를 관리합니다. 페이지의 입력·선택 값은 React 로컬 상태에, 서버 조회 결과는 QueryClient 캐시에 두어 상태의 수명과 갱신 경로를 분명히 합니다.':
     'Core는 앱 전체에서 사용하는 사용자 정보·메뉴·설정을 store에 보관합니다. 페이지에서 입력하거나 선택한 값은 컴포넌트의 state로 관리하고, API 조회 결과는 QueryClient의 cache로 관리합니다.',
   'useGetCurrentUser·useGetNavigationList·useGetCurrentSettings로 필요한 상태를 구독합니다. 변경은 useApplyAuthenticatedUser·useSetNavigationList·useSetSettings 같은 공개 hook으로 수행합니다. OwpCoreProvider가 store를 제공하므로 페이지마다 새 OwpStoreProvider를 만들지 않습니다. 공개 atom이 필요한 경우에는 @owp/core/store를 사용하며 Jotai를 직접 import할 앱은 Jotai 의존성도 선언합니다.':
-    'useGetCurrentUser·useGetNavigationList·useGetCurrentSettings로 각각 사용자 정보·메뉴·현재 설정을 가져옵니다. 이 값이 변경되면 Hook을 사용하는 컴포넌트에도 반영됩니다. 변경할 때는 useApplyAuthenticatedUser·useSetNavigationList·useSetSettings를 사용합니다. OwpCoreProvider가 제공하는 store를 사용하므로 페이지마다 OwpStoreProvider를 추가하지 않습니다. 공개 atom은 @owp/core/store에서 가져옵니다. 앱에서 Jotai를 직접 import한다면 Jotai도 dependencies에 추가합니다.',
+    'useGetCurrentUser·useGetNavigationList·useGetCurrentSettings로 각각 사용자 정보·메뉴·현재 설정을 조회하면, 값이 변경될 때 해당 Hook을 사용하는 컴포넌트에도 반영됩니다. 값을 변경할 때는 useApplyAuthenticatedUser·useSetNavigationList·useSetSettings를 사용합니다. OwpCoreProvider가 제공하는 store를 사용하므로 페이지마다 OwpStoreProvider를 추가하지 마세요. 공개 atom은 @owp/core/store에서 가져오며, 프로젝트에서 Jotai를 직접 import한다면 Jotai도 dependencies에 추가해 주세요.',
   'settings·navbar의 일반 변경은 메모리 상태이며 새로고침 후 자동 복원을 보장하지 않습니다. 반면 인증 정보와 navigation 등은 해당 hook이 storage와 연결합니다. store를 분리해도 브라우저 storage까지 분리되는 것은 아닙니다. 사용자별 설정 저장이 필요하면 앱이 저장 key·형식 검증·로그아웃 처리·초기화 이후 복원 시점을 정해야 합니다. useStorage의 getEnv·setEnv는 환경 설정 API로, 사용자 settings 저장 함수가 아닙니다.':
     'settings·navbar 변경은 메모리의 store에 반영되며 새로고침 후 자동 복원을 보장하지 않습니다. 인증 정보와 navigation 등은 관련 Hook을 통해 storage에도 저장됩니다. store를 분리해도 같은 origin의 브라우저 storage까지 분리되지는 않습니다. 사용자별 설정을 저장하려면 앱에서 저장 key·데이터 형식 검증·로그아웃 시 처리·설정 초기화 후 복원 시점을 정해야 합니다. useStorage의 getEnv·setEnv는 환경 설정용 API이며 사용자 settings를 저장하는 함수가 아닙니다.',
   'Core는 프로바이더·상태 관리·API·테마를 연결하는 앱의 기반입니다. 프로바이더는 <strong>공유 실행 환경</strong>을 만들고, 상태 hook은 사용자·메뉴·설정을, API hook은 요청과 캐시를, 테마 설정은 앱의 공통 스타일을 관리합니다.':

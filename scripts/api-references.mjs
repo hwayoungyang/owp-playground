@@ -44,6 +44,9 @@ const explicit = {
 
 const exampleTargets = {
   datagrid: {
+    'row-actions': {
+      scrollOnAdd: '@owp/datagrid:OwpDataGridRowEditToolbarOptions.scrollOnAdd',
+    },
     'hook-connection': {
       getRows: '@owp/datagrid:OwpDataGridApi.getRows',
       focusCell: '@owp/datagrid:OwpDataGridApi.focusCell',

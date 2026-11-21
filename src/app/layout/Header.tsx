@@ -100,7 +100,7 @@ export function Header({
             <li>{playground.title}</li>
             {example && (
               <>
-                <li>{t(categoryLabel)}</li>
+                {categoryLabel !== example.title && <li>{t(categoryLabel)}</li>}
                 <li aria-current="page">{t(example.title)}</li>
               </>
             )}

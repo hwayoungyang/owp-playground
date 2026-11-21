@@ -1,4 +1,7 @@
 export const foundationEnglish: Readonly<Record<string, string>> = {
+  '첫 알림과 표시 위치': 'First notification and placement',
+  '하위 컴포넌트가 useFeedback으로 받은 notify를 첫 Effect에서 호출하면 현재 SnackbarProvider에 표시됩니다. Core의 기본 위치는 상단 중앙이며, 아래 예제는 snackbarProviderProps.anchorOrigin으로 상단 왼쪽을 지정합니다. 다이얼로그 상태 관리 예제에서 두 Provider의 위치와 재마운트 후 첫 알림을 비교할 수 있습니다. Snackbar를 끄거나 OwpDialogsProvider만 사용하는 경우 상위 feedback이 있으면 이를 따르고, 없으면 로컬 Snackbar를 사용합니다.':
+    'A descendant can call the notify function from useFeedback in its first effect. The current SnackbarProvider displays the message. Core defaults to top center. The example below explicitly selects top left using snackbarProviderProps.anchorOrigin. In the dialog example, compare the two providers and remount them to see the first notification again. With Snackbar disabled or OwpDialogsProvider alone, notifications use the parent feedback context if present and a local Snackbar otherwise.',
   '연속 네트워크 실패':
     'Repeated network failure',
   '오류 분류: {{kind}}':
@@ -27,8 +30,8 @@ export const foundationEnglish: Readonly<Record<string, string>> = {
     'Selecting only the names from an OpenAPI response gives the hook data the inferred type string[] | undefined. Pass the same queryOptions to useQuery, fetchQuery, and prefetchQuery. Reuse its queryKey to read or invalidate the cache. select transforms the hook result; fetchQuery and the cache retain the complete response.',
   '세션 전환과 요청 전송':
     'Session changes and request transport',
-  'Core 인증 흐름에서 세션이 바뀌면 이전 세션의 Core API 요청과 캐시를 정리합니다. Core 밖에서 getAccessToken의 반환값만 교체하는 앱은 캐시 수명을 직접 관리해야 합니다. bearer 모드에서는 Authorization 헤더를 사용하고 URL에 직접 넣은 TOKEN도 제거합니다. multipart 요청은 FormData의 필드와 파일을 유지하며 브라우저가 boundary를 설정하도록 Content-Type을 직접 지정하지 않습니다. 실제 인증·업로드가 필요한 동작이므로 이 예제에서는 안내만 제공합니다.':
-    'The Core authentication flow clears the previous session’s Core API requests and cache on session change. Apps that only change the value returned by getAccessToken outside Core must manage the cache lifetime. Bearer mode uses the Authorization header and removes TOKEN even if it is present in the supplied URL. Multipart requests preserve FormData fields and files; let the browser set the Content-Type boundary. These behaviors are documented here without performing real authentication or uploads.',
+  'Core 인증 흐름에서 세션이 바뀌면 이전 세션의 API 요청과 캐시를 정리합니다. 사용자별 페이지 권한 예제에서 샘플 조회를 저장한 뒤 사용자를 바꿔 확인할 수 있습니다. Core 밖에서 getAccessToken의 반환값만 교체하는 앱은 캐시 수명을 직접 관리합니다. 파일 업로드 예제는 예제 전용 fetch에서 Authorization 헤더, URL의 TOKEN 제거, FormData 필드와 파일을 보여 줍니다. 브라우저가 multipart boundary를 설정하도록 Content-Type을 생략합니다.':
+    'When the session changes, the Core authentication flow clears API requests and cache entries from the previous session. Cache a sample query and switch users in the Page permissions by user example. Apps that only replace the value returned by getAccessToken outside Core manage their own cache lifetime. The File upload example intercepts the request to show the Authorization header, TOKEN removal from the URL, and preserved FormData fields and files. Omit Content-Type so the browser can set the multipart boundary.',
   'validateResponse 검증': 'Validate with validateResponse',
   '검증 fixture': 'Validation fixture',
   '선택한 응답': 'Selected response',

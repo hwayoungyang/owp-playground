@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { locateExampleCode } from './api-example-locations.mjs';
 
-const sourcePath = z.string().regex(/^playgrounds\/(datagrid|charts|core)\/[\w/-]+\.tsx?$/);
+const sourcePath = z.string().regex(/^playgrounds\/(datagrid|charts|core|components)\/[\w/-]+\.tsx?$/);
 const anchor = z.object({ file: sourcePath, snippet: z.string().trim().min(1) }).strict();
 const identity = {
   exampleId: z.string().min(1), apiId: z.string().min(1), label: z.string().min(1),

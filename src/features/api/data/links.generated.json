@@ -6,13 +6,33 @@
       "packageId": "datagrid"
     },
     {
+      "label": "aria-label",
+      "id": "@owp/datagrid:OwpDataGridProps.aria-label",
+      "packageId": "datagrid"
+    },
+    {
       "label": "columns",
       "id": "@owp/datagrid:OwpDataGridProps.columns",
       "packageId": "datagrid"
     },
     {
+      "label": "duplicateRowIdPolicy",
+      "id": "@owp/datagrid:OwpDataGridProps.duplicateRowIdPolicy",
+      "packageId": "datagrid"
+    },
+    {
       "label": "getRowId",
       "id": "@owp/datagrid:OwpDataGridProps.getRowId",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "height",
+      "id": "@owp/datagrid:OwpDataGridProps.height",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "layout",
+      "id": "@owp/datagrid:OwpDataGridProps.layout",
       "packageId": "datagrid"
     },
     {
@@ -23,6 +43,16 @@
     {
       "label": "rows",
       "id": "@owp/datagrid:OwpDataGridProps.rows",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "rowSelectionMode",
+      "id": "@owp/datagrid:OwpDataGridProps.rowSelectionMode",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "onRowSelectionModelChange",
+      "id": "@owp/datagrid:OwpDataGridProps.onRowSelectionModelChange",
       "packageId": "datagrid"
     }
   ],
@@ -1657,6 +1687,11 @@
     {
       "label": "rowSelectionModel",
       "id": "@owp/datagrid:OwpDataGridProps.rowSelectionModel",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "OwpDataGridProps.rowSelectionScope",
+      "id": "@owp/datagrid:OwpDataGridProps.rowSelectionScope",
       "packageId": "datagrid"
     },
     {
@@ -3932,6 +3967,16 @@
       "packageId": "datagrid"
     },
     {
+      "label": "scrollOnAdd",
+      "id": "@owp/datagrid:OwpDataGridRowEditToolbarOptions.scrollOnAdd",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "addPlacement",
+      "id": "@owp/datagrid:OwpDataGridRowEditToolbarOptions.addPlacement",
+      "packageId": "datagrid"
+    },
+    {
       "label": "api",
       "id": "@owp/datagrid:OwpDataGridExportExcelButtonProps.api",
       "packageId": "datagrid"
@@ -3949,6 +3994,11 @@
     {
       "label": "columns",
       "id": "@owp/datagrid:OwpDataGridProps.columns",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "createRow",
+      "id": "@owp/datagrid:OwpDataGridRowEditToolbarOptions.createRow",
       "packageId": "datagrid"
     },
     {
@@ -4074,6 +4124,11 @@
       "packageId": "datagrid"
     },
     {
+      "label": "OwpDataGridAddRowOptions.scrollOnAdd",
+      "id": "@owp/datagrid:OwpDataGridAddRowOptions.scrollOnAdd",
+      "packageId": "datagrid"
+    },
+    {
       "label": "api",
       "id": "@owp/datagrid:OwpDataGridExportExcelButtonProps.api",
       "packageId": "datagrid"
@@ -4124,6 +4179,11 @@
       "packageId": "datagrid"
     },
     {
+      "label": "OwpDataGridAddRowOptions",
+      "id": "@owp/datagrid:OwpDataGridAddRowOptions",
+      "packageId": "datagrid"
+    },
+    {
       "label": "position",
       "id": "@owp/datagrid:OwpDataGridRowPlacement.position",
       "packageId": "datagrid"
@@ -4136,6 +4196,11 @@
     {
       "label": "rowDeletion",
       "id": "@owp/datagrid:OwpDataGridProps.rowDeletion",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "rowReordering",
+      "id": "@owp/datagrid:OwpDataGridProps.rowReordering",
       "packageId": "datagrid"
     },
     {
@@ -4179,8 +4244,28 @@
       "packageId": "datagrid"
     },
     {
+      "label": "OwpDataGridApi.acceptChanges",
+      "id": "@owp/datagrid:OwpDataGridApi.acceptChanges",
+      "packageId": "datagrid"
+    },
+    {
       "label": "addRow",
       "id": "@owp/datagrid:OwpDataGridApi.addRow",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "OwpDataGridApi.getChanges",
+      "id": "@owp/datagrid:OwpDataGridApi.getChanges",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "OwpDataGridApi.moveRow",
+      "id": "@owp/datagrid:OwpDataGridApi.moveRow",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "OwpDataGridApi.moveRows",
+      "id": "@owp/datagrid:OwpDataGridApi.moveRows",
       "packageId": "datagrid"
     },
     {
@@ -4211,6 +4296,11 @@
     {
       "label": "onSortModelChange",
       "id": "@owp/datagrid:OwpDataGridProps.onSortModelChange",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "OwpDataGridApi.resetChanges",
+      "id": "@owp/datagrid:OwpDataGridApi.resetChanges",
       "packageId": "datagrid"
     }
   ],
@@ -6862,8 +6952,33 @@
   ],
   "datagrid/large-data": [
     {
+      "label": "allowSelectAll",
+      "id": "@owp/datagrid:OwpDataGridProps.allowSelectAll",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "canTotalCountRow",
+      "id": "@owp/datagrid:OwpDataGridProps.canTotalCountRow",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "hideChildHeaderSortButtons",
+      "id": "@owp/datagrid:OwpDataGridProps.hideChildHeaderSortButtons",
+      "packageId": "datagrid"
+    },
+    {
       "label": "loading",
       "id": "@owp/datagrid:OwpDataGridProps.loading",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "multiSort",
+      "id": "@owp/datagrid:OwpDataGridProps.multiSort",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "rowAnimation",
+      "id": "@owp/datagrid:OwpDataGridProps.rowAnimation",
       "packageId": "datagrid"
     },
     {
@@ -6877,13 +6992,43 @@
       "packageId": "datagrid"
     },
     {
+      "label": "OwpDataGridResetChangesButtonProps.api",
+      "id": "@owp/datagrid:OwpDataGridResetChangesButtonProps.api",
+      "packageId": "datagrid"
+    },
+    {
       "label": "aria-label",
       "id": "@owp/datagrid:OwpDataGridProps.aria-label",
       "packageId": "datagrid"
     },
     {
+      "label": "className",
+      "id": "@owp/datagrid:OwpDataGridProps.className",
+      "packageId": "datagrid"
+    },
+    {
       "label": "columns",
       "id": "@owp/datagrid:OwpDataGridProps.columns",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "defaultRowSelectionModel",
+      "id": "@owp/datagrid:OwpDataGridProps.defaultRowSelectionModel",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "defaultSortModel",
+      "id": "@owp/datagrid:OwpDataGridProps.defaultSortModel",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "detailPanel",
+      "id": "@owp/datagrid:OwpDataGridProps.detailPanel",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "enterKeyAction",
+      "id": "@owp/datagrid:OwpDataGridProps.enterKeyAction",
       "packageId": "datagrid"
     },
     {
@@ -6897,13 +7042,33 @@
       "packageId": "datagrid"
     },
     {
+      "label": "filteringMode",
+      "id": "@owp/datagrid:OwpDataGridProps.filteringMode",
+      "packageId": "datagrid"
+    },
+    {
       "label": "filterModel",
       "id": "@owp/datagrid:OwpDataGridProps.filterModel",
       "packageId": "datagrid"
     },
     {
+      "label": "getCellRowSpanKey",
+      "id": "@owp/datagrid:OwpDataGridProps.getCellRowSpanKey",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "getCellSpan",
+      "id": "@owp/datagrid:OwpDataGridProps.getCellSpan",
+      "packageId": "datagrid"
+    },
+    {
       "label": "getRowId",
       "id": "@owp/datagrid:OwpDataGridProps.getRowId",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "headerRows",
+      "id": "@owp/datagrid:OwpDataGridProps.headerRows",
       "packageId": "datagrid"
     },
     {
@@ -6917,8 +7082,53 @@
       "packageId": "datagrid"
     },
     {
+      "label": "maxSortColumns",
+      "id": "@owp/datagrid:OwpDataGridProps.maxSortColumns",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "noDataMessage",
+      "id": "@owp/datagrid:OwpDataGridProps.noDataMessage",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "overflowHint",
+      "id": "@owp/datagrid:OwpDataGridProps.overflowHint",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "ref",
+      "id": "@owp/datagrid:OwpDataGridRef",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "pinnedBottomRows",
+      "id": "@owp/datagrid:OwpDataGridProps.pinnedBottomRows",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "pinnedBottomRowStyle",
+      "id": "@owp/datagrid:OwpDataGridProps.pinnedBottomRowStyle",
+      "packageId": "datagrid"
+    },
+    {
       "label": "radius",
       "id": "@owp/datagrid:OwpDataGridProps.radius",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "rowDeletion",
+      "id": "@owp/datagrid:OwpDataGridProps.rowDeletion",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "rowEditToolbar",
+      "id": "@owp/datagrid:OwpDataGridProps.rowEditToolbar",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "rowReordering",
+      "id": "@owp/datagrid:OwpDataGridProps.rowReordering",
       "packageId": "datagrid"
     },
     {
@@ -6937,6 +7147,16 @@
       "packageId": "datagrid"
     },
     {
+      "label": "rowSelectionPropagation",
+      "id": "@owp/datagrid:OwpDataGridProps.rowSelectionPropagation",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "rowSelectionScope",
+      "id": "@owp/datagrid:OwpDataGridProps.rowSelectionScope",
+      "packageId": "datagrid"
+    },
+    {
       "label": "saveMode",
       "id": "@owp/datagrid:OwpDataGridExportExcelButtonProps.saveMode",
       "packageId": "datagrid"
@@ -6947,13 +7167,53 @@
       "packageId": "datagrid"
     },
     {
+      "label": "sortingMode",
+      "id": "@owp/datagrid:OwpDataGridProps.sortingMode",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "sortInteraction",
+      "id": "@owp/datagrid:OwpDataGridProps.sortInteraction",
+      "packageId": "datagrid"
+    },
+    {
       "label": "sortModel",
       "id": "@owp/datagrid:OwpDataGridProps.sortModel",
       "packageId": "datagrid"
     },
     {
+      "label": "summaryRows",
+      "id": "@owp/datagrid:OwpDataGridProps.summaryRows",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "sx",
+      "id": "@owp/datagrid:OwpDataGridProps.sx",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "treeOptions",
+      "id": "@owp/datagrid:OwpDataGridProps.treeOptions",
+      "packageId": "datagrid"
+    },
+    {
       "label": "virtualization",
       "id": "@owp/datagrid:OwpDataGridProps.virtualization",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "visibleRowCount",
+      "id": "@owp/datagrid:OwpDataGridProps.visibleRowCount",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "OwpDataGridApi.addRow",
+      "id": "@owp/datagrid:OwpDataGridApi.addRow",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "onAfterReset",
+      "id": "@owp/datagrid:OwpDataGridResetChangesButtonProps.onAfterReset",
       "packageId": "datagrid"
     },
     {
@@ -6977,6 +7237,11 @@
       "packageId": "datagrid"
     },
     {
+      "label": "onRowClick",
+      "id": "@owp/datagrid:OwpDataGridProps.onRowClick",
+      "packageId": "datagrid"
+    },
+    {
       "label": "onRowSelectionModelChange",
       "id": "@owp/datagrid:OwpDataGridProps.onRowSelectionModelChange",
       "packageId": "datagrid"
@@ -6984,6 +7249,11 @@
     {
       "label": "onSortModelChange",
       "id": "@owp/datagrid:OwpDataGridProps.onSortModelChange",
+      "packageId": "datagrid"
+    },
+    {
+      "label": "OwpDataGridApi.resetChanges",
+      "id": "@owp/datagrid:OwpDataGridApi.resetChanges",
       "packageId": "datagrid"
     }
   ],
@@ -14105,6 +14375,11 @@
       "packageId": "core"
     },
     {
+      "label": "snackbarProviderProps",
+      "id": "@owp/core:OwpUiProviderProps.snackbarProviderProps",
+      "packageId": "core"
+    },
+    {
       "label": "styledEngineProviderProps",
       "id": "@owp/core:OwpCoreProviderProps.styledEngineProviderProps",
       "packageId": "core"
@@ -14206,6 +14481,11 @@
     {
       "label": "createOwpApiHooks",
       "id": "@owp/core:createOwpApiHooks",
+      "packageId": "core"
+    },
+    {
+      "label": "createOwpApiQueryRetry",
+      "id": "@owp/core:createOwpApiQueryRetry",
       "packageId": "core"
     },
     {
@@ -14318,6 +14598,11 @@
       "packageId": "core"
     },
     {
+      "label": "classifyOwpApiQueryError",
+      "id": "@owp/core:classifyOwpApiQueryError",
+      "packageId": "core"
+    },
+    {
       "label": "configs",
       "id": "@owp/core:OwpCoreProviderProps.configs",
       "packageId": "core"
@@ -14325,6 +14610,11 @@
     {
       "label": "createOwpApiHooks",
       "id": "@owp/core:createOwpApiHooks",
+      "packageId": "core"
+    },
+    {
+      "label": "createOwpApiQueryRetry",
+      "id": "@owp/core:createOwpApiQueryRetry",
       "packageId": "core"
     },
     {
@@ -14432,8 +14722,18 @@
       "packageId": "components"
     },
     {
+      "label": "CreateOwpApiHooksOptions.accessTokenTransport",
+      "id": "@owp/core:CreateOwpApiHooksOptions.accessTokenTransport",
+      "packageId": "core"
+    },
+    {
       "label": "configs",
       "id": "@owp/core:OwpCoreProviderProps.configs",
+      "packageId": "core"
+    },
+    {
+      "label": "createOwpApiHooks",
+      "id": "@owp/core:createOwpApiHooks",
       "packageId": "core"
     },
     {
@@ -14606,6 +14906,11 @@
       "packageId": "core"
     },
     {
+      "label": "createOwpApiHooks",
+      "id": "@owp/core:createOwpApiHooks",
+      "packageId": "core"
+    },
+    {
       "label": "env",
       "id": "@owp/core:OwpCoreProviderProps.env",
       "packageId": "core"
@@ -14725,6 +15030,11 @@
       "packageId": "core"
     },
     {
+      "label": "features",
+      "id": "@owp/core:OwpUiProviderProps.features",
+      "packageId": "core"
+    },
+    {
       "label": "isDirty",
       "id": "@owp/components:OwpDialogProps.isDirty",
       "packageId": "components"
@@ -14740,9 +15050,24 @@
       "packageId": "components"
     },
     {
+      "label": "OwpDialogsProvider",
+      "id": "@owp/components:OwpDialogsProvider",
+      "packageId": "components"
+    },
+    {
       "label": "OwpFieldTable",
       "id": "@owp/components:OwpFieldTable",
       "packageId": "components"
+    },
+    {
+      "label": "OwpUiProvider",
+      "id": "@owp/core:OwpUiProvider",
+      "packageId": "core"
+    },
+    {
+      "label": "providers",
+      "id": "@owp/core:OwpUiProviderProps.providers",
+      "packageId": "core"
     },
     {
       "label": "queryCancellation",
@@ -14752,6 +15077,11 @@
     {
       "label": "queryClientConfig",
       "id": "@owp/core:OwpCoreProviderProps.queryClientConfig",
+      "packageId": "core"
+    },
+    {
+      "label": "OwpUiProviderProps.snackbarProviderProps",
+      "id": "@owp/core:OwpUiProviderProps.snackbarProviderProps",
       "packageId": "core"
     },
     {
@@ -14767,6 +15097,11 @@
     {
       "label": "titleWidth",
       "id": "@owp/components:OwpFieldTableProps.titleWidth",
+      "packageId": "components"
+    },
+    {
+      "label": "useFeedback",
+      "id": "@owp/components:useFeedback",
       "packageId": "components"
     },
     {
@@ -16606,6 +16941,26 @@
     {
       "label": "OwpFieldTable",
       "id": "@owp/components:OwpFieldTable",
+      "packageId": "components"
+    },
+    {
+      "label": "OwpFieldTableProps",
+      "id": "@owp/components:OwpFieldTableProps",
+      "packageId": "components"
+    },
+    {
+      "label": "OwpNumberFieldProps",
+      "id": "@owp/components:OwpNumberFieldProps",
+      "packageId": "components"
+    },
+    {
+      "label": "OwpSectionProps",
+      "id": "@owp/components:OwpSectionProps",
+      "packageId": "components"
+    },
+    {
+      "label": "OwpTextMaskFieldProps",
+      "id": "@owp/components:OwpTextMaskFieldProps",
       "packageId": "components"
     },
     {

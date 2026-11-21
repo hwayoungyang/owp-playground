@@ -92,7 +92,7 @@ function ProfileStatus({
   );
   useEffect(() => {
     document.documentElement.lang = i18n.language;
-    document.title = `${t(profile ? '배포 준비 상태' : '배포 프로필을 사용할 수 없습니다.')} — OWP Playground`;
+    document.title = `${t(profile ? '배포 준비 상태' : '배포 구성을 사용할 수 없습니다.')} — OWP Playground`;
   }, [i18n.language, profile, t]);
   return (
     <Provider mode={mode}>
@@ -135,10 +135,10 @@ function ProfileStatus({
           </div>
         </header>
         <main className="distribution-status" id="main-content" tabIndex={-1}>
-          <h1>{t(profile ? '배포 준비 상태' : '배포 프로필을 사용할 수 없습니다.')}</h1>
+          <h1>{t(profile ? '배포 준비 상태' : '배포 구성을 사용할 수 없습니다.')}</h1>
           {!profile ? (
             <Alert severity="error">
-              {t('배포 설정이 유효하지 않습니다. 대상을 다시 선택해 주세요.')}
+              {t('배포 설정을 적용할 수 없습니다. 배포 구성을 다시 선택해 주세요.')}
             </Alert>
           ) : (
             <>

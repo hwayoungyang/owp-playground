@@ -221,9 +221,12 @@ export async function readDeclarations(directory, { externalPackages = [], exter
     if (seen.has(node)) return undefined;
     seen.add(node);
     const annotation = node.type === 'VariableDeclarator' ? node.id.typeAnnotation?.typeAnnotation : node.typeAnnotation;
-    if (node.type === 'TSDeclareFunction' || annotation?.type === 'TSFunctionType') return { module, node };
-    if (annotation?.type === 'TSTypeQuery' && annotation.exprName?.type === 'Identifier') {
-      const target = resolve(module.file, annotation.exprName.name);
+    if (node.type === 'TSDeclareFunction' || annotation?.type === 'TSFunctionType'
+      || (node.type === 'TSInterfaceDeclaration' && node.body.body.some((member) => member.type === 'TSCallSignatureDeclaration'))) return { module, node };
+    const reference = annotation?.type === 'TSTypeQuery' ? annotation.exprName
+      : annotation?.type === 'TSTypeReference' ? annotation.typeName : undefined;
+    if (reference?.type === 'Identifier') {
+      const target = resolve(module.file, reference.name);
       if (target) return callableTarget(target.module, target.node, seen);
     }
     return undefined;

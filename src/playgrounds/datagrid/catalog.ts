@@ -101,8 +101,9 @@ export const gridCatalog = [
   }),
   entry('auto-span', '자동 행 병합', {
     category: 'span',
-    description: '프로젝트 컬럼에서 같은 값이 연속된 셀을 세로로 자동 병합할 수 있습니다.',
-    api: ['getCellRowSpanKey'],
+    description:
+      '프로젝트와 담당자별로 셀을 병합합니다. 담당자 셀을 누르면 프로젝트 전체가 같은 배경색으로 선택됩니다.',
+    api: ['getCellRowSpanKey', '@owp/datagrid:OwpDataGridProps.rowSelectionScope'],
   }),
   entry('column-span', '열 병합', {
     category: 'span',
@@ -216,13 +217,34 @@ export const gridCatalog = [
   }),
   entry('row-actions', '행 편집 툴바', {
     category: 'rows',
-    description: '행 편집 툴바에서 행을 추가·삭제합니다.',
-    api: ['rowEditToolbar', 'rowDeletion', 'resetChanges'],
+    description:
+      '툴바에서 동기·비동기 행 생성과 자동 스크롤을 비교하고, 선택한 행을 삭제하거나 복구합니다.',
+    api: [
+      'rowEditToolbar',
+      'createRow',
+      'addPlacement',
+      'scrollOnAdd',
+      'rowDeletion',
+      'resetChanges',
+    ],
   }),
   entry('row-insertion', '행 추가 위치', {
     category: 'rows',
-    description: '맨 위·맨 아래 또는 선택 행 다음에 새 행을 추가합니다.',
-    api: ['addRow', 'position', 'targetRowId'],
+    description:
+      '맨 위·맨 아래·선택 행 앞뒤에 행을 추가하고, 실제로 이동한 행의 표시와 변경 목록을 비교합니다.',
+    api: [
+      'addRow',
+      'position',
+      'targetRowId',
+      '@owp/datagrid:OwpDataGridAddRowOptions',
+      '@owp/datagrid:OwpDataGridAddRowOptions.scrollOnAdd',
+      'rowReordering',
+      '@owp/datagrid:OwpDataGridApi.moveRow',
+      '@owp/datagrid:OwpDataGridApi.moveRows',
+      '@owp/datagrid:OwpDataGridApi.getChanges',
+      '@owp/datagrid:OwpDataGridApi.acceptChanges',
+      '@owp/datagrid:OwpDataGridApi.resetChanges',
+    ],
   }),
   entry('row-deletion', '삭제·복구', {
     category: 'rows',
@@ -342,8 +364,14 @@ export const gridCatalog = [
   }),
   entry('large-data', '대용량 데이터', {
     category: 'data',
-    description: '1만~100만 행 데이터를 생성하고 가상 스크롤 동작을 확인할 수 있습니다.',
-    api: ['virtualization', 'loading'],
+    description:
+      '100행부터 100만 행까지 생성하고, 행 추가·셀 편집·변경 초기화 직후의 가상 스크롤을 확인합니다.',
+    api: [
+      'virtualization',
+      'loading',
+      '@owp/datagrid:OwpDataGridApi.addRow',
+      '@owp/datagrid:OwpDataGridApi.resetChanges',
+    ],
   }),
   entry('excel', 'Excel 내보내기', {
     category: 'export',

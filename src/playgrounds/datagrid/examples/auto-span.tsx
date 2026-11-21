@@ -19,6 +19,7 @@ export function AutomaticRowSpanGrid(props: TaskGridProps = {}) {
       rowSelectionMode={automaticRowSpanConfiguration.rowSelectionMode}
       height={automaticRowSpanConfiguration.height}
       getCellRowSpanKey={automaticRowSpanConfiguration.getCellRowSpanKey}
+      rowSelectionScope={automaticRowSpanConfiguration.rowSelectionScope}
       layout={automaticRowSpanConfiguration.layout}
       {...gridProps}
     />

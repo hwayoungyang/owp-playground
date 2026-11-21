@@ -48,6 +48,7 @@ export function PageRuntime() {
     <OwpUiProvider
       // 서버 인증과 공통코드 API를 사용하지 않는 예제입니다.
       features={{ accessTokenGuard: false, commonCodes: false, autoLogout: false }}
+      snackbarProviderProps={{ anchorOrigin: { vertical: 'top', horizontal: 'left' } }}
       queryCancellation={{ routeChange: true, pageExit: true }}
     >
       <Outlet />

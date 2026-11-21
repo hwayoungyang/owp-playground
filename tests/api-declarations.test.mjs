@@ -227,6 +227,14 @@ export type CallableType = (value: string) => string;
 declare const WithRef: (props: DemoGridProps) => unknown;
 /** Public component contract. */
 export declare const DemoGrid: typeof WithRef;
+export interface ReadOnlyGridProps { rows: readonly string[] }
+interface GridComponent {
+  (props: ReadOnlyGridProps): unknown;
+  (props: DemoGridProps): unknown;
+}
+export declare const OverloadedGrid: GridComponent;
+interface GridMetadata { rows: number }
+export declare const Metadata: GridMetadata;
 export declare const Dialog: import('react').ForwardRefExoticComponent<DemoGridProps>;
 export declare const Carded: import('react').NamedExoticComponent<DemoGridProps> & { displayName?: string };
 export declare const NonReact: import('other').NamedExoticComponent<DemoGridProps>;
@@ -259,6 +267,14 @@ declare module 'chart.js' { interface ChartTypeRegistry { custom: {} } }
       expect(inherited.get('@example/chart:DemoGrid')?.related).toContain(
         '@example/chart:DemoGridProps',
       );
+      expect(inherited.get('@example/chart:OverloadedGrid')).toMatchObject({
+        kind: 'component',
+        related: expect.arrayContaining([
+          '@example/chart:ReadOnlyGridProps',
+          '@example/chart:DemoGridProps',
+        ]),
+      });
+      expect(inherited.get('@example/chart:Metadata')?.kind).toBe('constant');
       expect(inherited.get('@example/chart:CallableType')?.kind).toBe('type');
       expect(inherited.get('@example/chart:Dialog')?.kind).toBe('component');
       expect(inherited.get('@example/chart:Carded')?.kind).toBe('component');

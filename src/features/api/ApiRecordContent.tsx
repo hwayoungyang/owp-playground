@@ -1,4 +1,5 @@
 import { useOwpTranslation } from '@owp/components/hooks';
+import { polishApiDescription } from '../../shared/i18n/reference-copy';
 import { PlaygroundLink } from '../../shared/ui/PlaygroundLink';
 import type { ApiDataset, ApiRecord } from './model/knowledge';
 import { useApiKnowledge } from './ApiKnowledgeContext';
@@ -93,7 +94,7 @@ export function ApiDescription({ record }: { readonly record: ApiRecord }) {
   return (
     <div className="api-description-block">
       <p className="api-description" lang={record.locale}>
-        {record.description}
+        {polishApiDescription(record.description)}
       </p>
       {showSource && (
         <div className="api-description-sources">

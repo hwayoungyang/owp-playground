@@ -132,7 +132,7 @@ adapter는 포함된 `example`의 정확한 entry와 named export를 지정합�
 
 빌드는 설치된 React·React DOM·Vite를 도구로 재사용하고 의존성을 설치하지 않습니다. `configFile: false`, `publicDir: false`로 별도 entry를 빌드하며 원래 Vite config·`src/app/App`·전체 catalog·CodeViewer glob·Knowledge 생성 index·public 디렉터리를 로드하지 않습니다. 모든 `@owp/*` import는 transitive import까지 명시적인 한금 package root의 exact export로만 resolve합니다. 미제공 package, wildcard/미등록 export, 설치된 전체 OWP 선언 fallback, package 밖 상대 import, 동적 runtime target, unresolved output을 거부합니다. Vite alias가 검토 specifier를 먼저 바꾸지 않도록 한금 전용 resolver 안에서 검토 후 도구 경로를 결정합니다.
 
-출력에는 `index.html`·실제 build assets·제공 manifest·포함 materials·정규화한 API JSON·검색 index·실제 module inventory·`playground-build.json`만 들어갑니다. viewer는 package/version/build, 검색, 포함 계약과 source, 검증된 adapter가 있을 때 실행 영역을 보여 줍니다. 배포 대상 선택기·다른 고객·공급자·이력 자료는 포함하지 않습니다. 출력의 `deliveryStatus`와 `installStatus`는 항상 `pending`입니다.
+출력에는 `index.html`·실제 build assets·제공 manifest·포함 materials·정규화한 API JSON·검색 index·실제 module inventory·`playground-build.json`만 들어갑니다. viewer는 package/version/build, 검색, 포함 계약과 source, 검증된 adapter가 있을 때 실행 영역을 보여 줍니다. 배포 구성 메뉴·다른 고객·공급자·이력 자료는 포함하지 않습니다. 출력의 `deliveryStatus`와 `installStatus`는 항상 `pending`입니다.
 
 module 경계는 실제 build graph의 각 module에서 검사합니다. 고객에게 기록하는 inventory는 `viewer-entry`, `reviewed-material`, `company-runtime`, `public-tooling`, `bundler-runtime` origin class만 사용합니다. 원래 runtime 구현의 디렉터리나 절대 경로를 inventory에 넣지 않으며 sourcemap과 원본 경로 주석도 출력하지 않습니다.
 
@@ -227,7 +227,7 @@ HTML과 Markdown 안의 HTML은 정적 quoted 속성과 resource가 아닌 boole
 
 bundle과 준비 자료는 각 파일을 한 번 읽은 snapshot의 bytes로 inventory hash·길이, manifest, module graph와 API record를 검증합니다. 후속 조회와 prepare 복사도 그 snapshot을 사용합니다. 실행 build는 projected declaration의 전체 record 비교와 타입 검사에 앞서 각 company package를 한 번 읽고 snapshot의 artifact digest를 제공 manifest와 비교합니다. exact export의 `package.json`, TypeScript host의 company 파일·해석 metadata, runtime JS·CSS는 같은 snapshot에서 읽습니다. 출력 asset도 그 bytes와 일치해야 합니다. 기존 disk 기반 projected declaration reader의 전체 결과와 bundle 비교는 유지하며, reader 결과가 달라지면 build를 거부합니다. 원래 package 파일이 이후 변경되어도 선언이나 export를 바꿔 실행 범위를 넓힐 수 없습니다.
 
-실행·타입 검사에서 공개 dependency는 folder나 npm alias가 아니라 설치 metadata의 실제 package 이름과 검토된 공개 dependency closure로 판별합니다. 비공개 OWP package는 정확한 company root만 허용하며 alias·transitive import·type reference를 통한 전체판 fallback을 거부합니다.
+실행·타입 검사에서 공개 dependency는 folder나 npm alias가 아니라 설치 metadata의 실제 package 이름과 검토된 공개 dependency closure로 판별합니다. 비공개 OWP package는 정확한 company root만 허용하며 alias·transitive import·type reference를 통한 내부 배포 패키지로 연결되는 fallback을 거부합니다.
 
 타입 검사의 검토 material은 bundle에 고정된 bytes를 사용하며, 생성 진입점도 고정 spec의 adapter와 props에서 직접 만듭니다. 상대 import는 검토 목록의 가상 파일·디렉터리로 해석하므로 스테이징 복사본의 변경·삭제나 진입점 교체로 검사할 코드와 props를 바꿀 수 없습니다. 스테이징 source root의 미등록 파일도 타입 검사에 포함하지 않습니다.
 

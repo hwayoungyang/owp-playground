@@ -84,6 +84,10 @@ describe('Core 10.2.0 & Components 4.0.0 policy contracts', () => {
       '@owp/components:useOwpDialogs',
       '@owp/components:OwpDialog',
       '@owp/components:OwpFieldTable',
+      '@owp/core:OwpUiProvider',
+      '@owp/core:OwpUiProviderProps.snackbarProviderProps',
+      '@owp/components:useFeedback',
+      '@owp/components:OwpDialogsProvider',
     ]);
     expect(findCoreEntry('loading').api).toEqual([
       '@owp/components:OwpLoading',

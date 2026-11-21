@@ -1,7 +1,7 @@
 import { OwpTable } from '@owp/components';
 import { useOwpTranslation } from '@owp/components/hooks';
 import { useId } from 'react';
-import { formatApiDescription } from '../../../shared/i18n/reference-copy';
+import { displayApiDescription } from '../../../shared/i18n/reference-copy';
 import type { ComponentsApiMember, ComponentsApiPropsVariant } from './types';
 
 const requirementLabels = {
@@ -24,7 +24,7 @@ export function PropsTable({
   const hasDefault = members.some(
     (member) => member.defaultValue !== null && member.defaultValue.trim() !== '',
   );
-  const hasDescription = members.some((member) => formatApiDescription(member.description).trim());
+  const hasDescription = members.some((member) => displayApiDescription(member.description).trim());
   return (
     <OwpTable
       containerProps={{
@@ -63,7 +63,7 @@ export function PropsTable({
           member.defaultValue === null ? t('Not specified') : <code>{member.defaultValue}</code>,
         description: (
           <span className="components-api-original">
-            {formatApiDescription(member.description) || '—'}
+            {displayApiDescription(member.description) || '—'}
           </span>
         ),
       }))}

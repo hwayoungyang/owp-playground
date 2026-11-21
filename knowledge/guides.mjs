@@ -22,7 +22,7 @@ export const guides = [
     'charts',
     'public-exports',
     '차트 타입·event helper 공개 경로',
-    'Charts 7.0.1의 공개 타입과 외부 API re-export 경로.',
+    'Charts 7.0.3의 공개 타입과 외부 API re-export 경로.',
     [
       'ChartData',
       'ChartOptions',
@@ -182,7 +182,7 @@ Grid 전체 높이는 height, 가상 스크롤의 기본·최소 행 높이는 v
 
 멀티 선택의 저장값·draft·valueSetter.nextValue·onCellValueCommit의 value는 선택 순서의 콤마 구분 문자열. 새 option value는 콤마 없는 비어 있지 않은 문자열이어야 하고, 빈 선택은 빈 문자열. 기존 unknown·disabled 값은 임의로 지우지 않음.
 
-일반 멀티 메뉴의 선택·해제는 draft와 메뉴를 유지. 메뉴 밖 Enter·Tab·외부 blur로 확정하고 Escape로 취소. 자동완성 목록이 열린 Enter는 highlight 항목을 선택하고 닫으며 다음 Enter가 draft를 확정. 자유 입력을 저장하지 않음.
+일반 멀티 메뉴의 선택·해제는 draft와 메뉴를 유지. 메뉴 밖 Enter·Tab·외부 blur로 확정하고 Escape로 취소. 자동완성 목록이 열린 상태에서 Enter를 누르면 highlight 항목을 선택하고 목록을 닫으며, 다음 Enter가 draft를 확정. 자유 입력을 저장하지 않음.
 
 편집 중에는 개별 칩과 +N 요약을 표시. 조회 시에는 전체 label을 연결하되 폭이 부족하면 앞 항목과 생략 개수를 표시. overflowHint를 끄지 않았다면 긴 텍스트 힌트로 전체 label 확인 가능. 복사·Excel에는 +N 요약을 저장하지 않음.
 
@@ -303,16 +303,32 @@ discardAddedRows는 지정 신규행만 취소. soft-delete·전체 reset·저�
   guide(
     'datagrid',
     'rows',
-    '행 이동·삭제와 순서 저장',
-    '행 ID·표시 순서·저장 순번 관리.',
+    '행 추가·이동·삭제와 순서 저장',
+    '행 추가 위치와 자동 스크롤, 표시 순서와 저장 순번을 설정합니다.',
     [
+      'OwpDataGridProps.rowEditToolbar',
+      'OwpDataGridRowEditToolbarOptions.createRow',
+      'OwpDataGridRowEditToolbarOptions.addPlacement',
+      'OwpDataGridRowEditToolbarOptions.scrollOnAdd',
+      'OwpDataGridApi.addRow',
+      'OwpDataGridAddRowOptions.scrollOnAdd',
+      'OwpDataGridApi.acceptChanges',
+      'OwpDataGridApi.resetChanges',
       'OwpDataGridProps.rowReordering',
       'OwpDataGridApi.moveRows',
       'createDataGridSequenceUpdatePlan',
       'OwpDataGridProps.rowDeletion',
     ],
-    ['reordering', 'row-actions'],
-    `rowReordering은 기본 비활성이고 dragMode 기본값은 single. selected는 정규화한 선택 root row를 한 block으로 이동. 대화형 요소의 조작은 drag를 시작하지 않음. 정렬·필터 중 built-in 이동은 비활성화됨.
+    ['reordering', 'row-actions', 'row-insertion', 'large-data'],
+    `내장 행 편집 툴바에서 행을 추가하려면 rowEditToolbar.createRow를 설정합니다. createRow는 새 행 또는 Promise를 반환할 수 있으며, 비동기 생성이 끝날 때까지 추가 버튼으로 같은 요청을 중복 실행할 수 없습니다.
+
+addPlacement에 추가 위치나 새 행의 추가 위치를 계산하는 함수를 지정. 값을 생략하거나 함수가 undefined를 반환하면 최상위 목록 끝(root-last)에 추가. scrollOnAdd는 기본적으로 꺼져 있음. 켜면 정렬과 필터를 적용한 목록에 새 행이 있을 때 해당 행으로 스크롤.
+
+API에서 addRow(row)만 호출하면 최상위 목록 끝에 추가하고 스크롤을 유지합니다. 두 번째 인자로 위치를 지정하면 새 행이 정렬·필터를 반영한 표시 목록에 있을 때 해당 위치로 이동합니다. 세 번째 인자인 OwpDataGridAddRowOptions에서 scrollOnAdd를 지정해 자동 스크롤을 제어할 수 있습니다.
+
+행 추가로 순번만 밀린 기존 행에는 변경 배경색이 생기지 않습니다. 실제로 이동한 행의 표시와 getChanges 결과는 행 추가 위치 예제에서 확인할 수 있습니다. acceptChanges로 기준 상태를 갱신하고 resetChanges로 마지막 기준 상태를 복원합니다. 대용량 데이터 예제에서 행 추가·셀 편집·변경 초기화 직후 스크롤을 비교할 수 있습니다.
+
+rowReordering은 기본 비활성이고 dragMode 기본값은 single. selected는 정규화한 선택 root row를 한 block으로 이동. 대화형 요소의 조작은 drag를 시작하지 않음. 정렬·필터 중 built-in 이동은 비활성화됨.
 
 이동 후 callback에서는 이미 갱신된 getRows의 topology를 읽음. createDataGridSequenceUpdatePlan은 밀려난 row를 포함한 변경 순번과 전체 orderedRowIds를 제공. row ID와 편집 가능한 sequence는 별개.
 

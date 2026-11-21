@@ -143,7 +143,7 @@ function ManagedFocusSample({ id, report, onRecord }: SectionObserver) {
   }
 
   return (
-    <Stack spacing={2} alignItems="flex-start">
+    <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
       <Button variant="outlined" onClick={() => void request()}>{t('Dialog 열기')}</Button>
       <ExampleResult value={{ events }} />
     </Stack>

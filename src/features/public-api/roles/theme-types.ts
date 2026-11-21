@@ -35,7 +35,7 @@ export const themeTypeRoles: Readonly<Record<string, readonly [string, string]>>
   OwpThemeType: ['OWP 테마', 'OWP theme'],
   ConfigType: ['dayjs에 전달할 날짜 값', 'dayjs date input'],
   DatePickerValue: ['날짜 선택 값', 'Date picker value'],
-  Dayjs: ['dayjs 날짜 타입', 'dayjs date type'],
+  Dayjs: ['dayjs 날짜 객체', 'dayjs date type'],
   OpUnitType: ['날짜·시간 연산 단위', 'Date and time operation unit'],
   OwpTimePickerTimeSteps: ['시간 선택 간격', 'Time picker step sizes'],
   OwpTimePickerValue: ['시간 선택 값', 'Time picker value'],

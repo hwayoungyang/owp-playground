@@ -22,7 +22,7 @@ test('Given a clean stable bundle, When prepared, Then private copies and every 
   await writeFile(path.join(fixture.bundle, 'app.tar.gz'), 'changed after freezing');
   assert.equal(sha256(await readFile(path.join(prepared.directory, 'app.tar.gz'))), prepared.metadata.files['app.tar.gz'].sha256);
 });
-for (const mutation of ['forged-hash', 'draft', 'dirty', 'wrong-comment', 'missing-cli', 'changed-manifest']) {
+for (const mutation of ['forged-hash', 'draft', 'dirty', 'wrong-comment', 'missing-cli', 'changed-manifest', 'unsupported-node-engine']) {
   test(`Given ${mutation}, When preparing the bundle, Then validation fails before networking`, async (t) => {
     const fixture = await mcpFixture(t);
     const release = JSON.parse(await readFile(path.join(fixture.bundle, 'release.json')));
@@ -35,8 +35,16 @@ for (const mutation of ['forged-hash', 'draft', 'dirty', 'wrong-comment', 'missi
       release.files['app.tar.gz'] = { bytes: bytes.length, sha256: sha256(bytes) };
     }
     if (mutation === 'changed-manifest') release.packages[0].version = '9.0.0';
+    if (mutation === 'unsupported-node-engine') {
+      const entries = fixture.sourceEntries.map((entry) => entry.name === 'package.json'
+        ? { ...entry, content: JSON.stringify({ ...JSON.parse(entry.content), engines: { node: '^24.22.3' } }) }
+        : entry);
+      const bytes = tarBytes(entries, release.head);
+      await writeFile(path.join(fixture.bundle, 'app.tar.gz'), bytes);
+      release.files['app.tar.gz'] = { bytes: bytes.length, sha256: sha256(bytes) };
+    }
     await writeFixtureMetadata(fixture.bundle, release);
-    await assert.rejects(prepareMcpBundle(fixture.bundle));
+    await assert.rejects(prepareMcpBundle(fixture.bundle), mutation === 'unsupported-node-engine' ? /engines\.node/ : undefined);
   });
 }
 for (const [name, entries] of [

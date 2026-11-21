@@ -1,8 +1,47 @@
 import { describe, expect, it } from 'vitest';
-import { harness, receivedHeaders } from './helpers/core-api-http';
+import { harness, receivedHeaders, renderApiHook } from './helpers/core-api-http';
 import { createApiResponseObserver } from '../src/playgrounds/core/model/api-response-observation';
 
 describe('Core API response observation', () => {
+  it('uses Bearer headers and preserves the multipart request without its legacy TOKEN', async () => {
+    const { api, client } = harness({
+      accessTokenTransport: 'bearer',
+      getAccessToken: () => 'example-access-token',
+    });
+    const mutation = renderApiHook(client, () =>
+      api.useApiMutation('post', '/response?TOKEN=legacy&keep=value', { retry: false }),
+    );
+    const file = new File(['fixture'], 'sample.txt', { type: 'text/plain' });
+    const body = new FormData();
+    body.set('file', file);
+    body.set('category', 'DEMO');
+    let observed: Request | undefined;
+
+    await mutation.mutateAsync({
+      body,
+      params: { query: { TOKEN: 'legacy-query' } },
+      fetch: (request: Request) => {
+        observed = request;
+        return Promise.resolve(Response.json({ resultCode: 'STATUS_1' }));
+      },
+    });
+
+    if (!observed) throw new TypeError('Missing captured request');
+    const url = new URL(observed.url);
+    expect(url.searchParams.has('TOKEN')).toBe(false);
+    expect(url.searchParams.get('keep')).toBe('value');
+    expect(observed.headers.get('Authorization')).toBe('Bearer example-access-token');
+    expect(observed.headers.get('Content-Type')).toMatch(/^multipart\/form-data;\s*boundary=/);
+    const form = await observed.formData();
+    expect(form.get('category')).toBe('DEMO');
+    const uploaded = form.get('file');
+    expect(uploaded).toBeInstanceOf(File);
+    if (!(uploaded instanceof File)) throw new TypeError('Missing uploaded file');
+    expect(uploaded.name).toBe(file.name);
+    expect(await uploaded.text()).toBe('fixture');
+    expect(receivedHeaders).toHaveLength(0);
+  });
+
   it.each([false, 0, '', null, [], {}, { resultCode: 'STATUS_0', resultData: [] }])(
     'preserves the original response and JSON value %j',
     async (body) => {

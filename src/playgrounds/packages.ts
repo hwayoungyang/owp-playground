@@ -59,6 +59,8 @@ export const componentsPackage = {
 const available = <T extends string>(id: T, version: string) =>
   ({ id, title: `owp/${id}`, name: `@owp/${id}`, version, status: 'available' }) as const;
 
+export const tailwindConfigPackage = available('tailwind-config', tailwindManifest.version);
+
 export const packageCatalog = [
   ...completedPlaygroundPackages,
   componentsPackage,
@@ -67,7 +69,7 @@ export const packageCatalog = [
   available('pdf', pdfManifest.version),
   available('theme', themeManifest.version),
   available('utils', utilsManifest.version),
-  available('tailwind-config', tailwindManifest.version),
+  tailwindConfigPackage,
 ] as const;
 
 /** 설치본의 공개 API와 가이드를 검증해 Knowledge로 제공하는 패키지입니다. */

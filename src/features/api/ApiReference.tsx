@@ -3,6 +3,8 @@ import { useOwpTranslation } from '@owp/components/hooks';
 import { Alert, Button, TextField } from '@mui/material';
 import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import publicApiIndex from 'virtual:public-api/index';
+import { PublicApiWorkspace } from '../public-api/PublicApiWorkspace';
 import { ApiDetail } from './ApiDetail';
 import { ApiKnowledgeContext } from './ApiKnowledgeContext';
 import {
@@ -93,10 +95,23 @@ export function ApiReference({
   const lastPage = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
   const activePage = Math.min(page, lastPage);
   const shown = filtered.slice(activePage * pageSize, (activePage + 1) * pageSize);
+  const installedPackage = publicApiIndex.find((entry) => entry.id === packageId);
+  const ownerId = symbol?.includes('.') ? symbol.split('.', 1)[0] : undefined;
+  if (
+    dataset &&
+    !selected &&
+    installedPackage &&
+    ownerId &&
+    installedPackage.entries.some((entry) => entry.id === ownerId)
+  ) {
+    return (
+      <PublicApiWorkspace key={ownerId} packageId={installedPackage.id} symbol={ownerId} />
+    );
+  }
   return (
-    <section className="workspace api-workspace" aria-label="API" aria-busy={!dataset && !failed}>
+    <section className="workspace api-workspace" aria-label={t('API 문서')} aria-busy={!dataset && !failed}>
       <div className="workspace-heading">
-        <h1>API</h1>
+        <h1>{t('API 문서')}</h1>
         <p>{t('공개 API의 타입과 동작을 살펴보고 사용 예제를 확인합니다.')}</p>
       </div>
       {!dataset ? (

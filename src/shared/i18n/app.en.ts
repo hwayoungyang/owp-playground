@@ -2,14 +2,14 @@ import { workbenchEnglish } from './workbench.en.ts';
 import { packageGuidesEnglish } from './package-guides.en.ts';
 
 export const appEnglish: Readonly<Record<string, string>> = {
-  전체판: 'Full edition',
-  '배포 대상 선택': 'Select distribution target',
-  '배포 대상': 'Distribution target',
+  '전체 기능': 'All features',
+  '배포 구성 선택': 'Choose a distribution profile',
+  '배포 구성 · {{name}}': 'Distribution profile · {{name}}',
   '사용 불가': 'Unavailable',
   '배포 준비 상태': 'Distribution readiness',
-  '배포 프로필을 사용할 수 없습니다.': 'Distribution profile unavailable',
-  '배포 설정이 유효하지 않습니다. 대상을 다시 선택해 주세요.':
-    'Distribution settings are invalid. Select a target again.',
+  '배포 구성을 사용할 수 없습니다.': 'Distribution profile unavailable',
+  '배포 설정을 적용할 수 없습니다. 배포 구성을 다시 선택해 주세요.':
+    'Could not apply the distribution settings. Choose a distribution profile again.',
   고객사: 'Customer',
   '제공 빌드': 'Provided build',
   런타임: 'Runtime',
@@ -112,7 +112,7 @@ export const appEnglish: Readonly<Record<string, string>> = {
   ...packageGuidesEnglish,
   'MCP 서버 연결': 'Connect to the MCP server',
   'MCP는 지원이 완료된 패키지의 공개 API·가이드·실행 예제를 제공합니다. AI가 설치 버전에 맞는 설정과 사용 방법을 같은 스냅샷에서 확인할 수 있습니다.':
-    'MCP provides public APIs, guides, and executable examples for supported packages. AI can use the same snapshot to check setup and usage for the installed version.',
+    'The MCP server provides public API documentation, guides, and executable examples for supported packages. Your MCP-enabled development tool can query the same snapshot to check setup and usage matching the installed package version.',
   '사용하는 앱의 MCP 설정에 아래 서버 정보를 등록합니다. 설정 위치와 형식은 앱마다 다릅니다.':
     'Add the server details below in your app’s MCP settings. The settings location and format vary by app.',
   '서버 이름: owp': 'Server name: owp',
@@ -121,7 +121,7 @@ export const appEnglish: Readonly<Record<string, string>> = {
   '<OWP_MCP_URL>에 팀 공용 서버의 기본 주소를 입력합니다. /mcp는 MCP 연결 경로입니다. 주소·인증·접근 권한은 Impix SmartBiz 팀에 확인해 주세요.':
     'Replace <OWP_MCP_URL> with the team’s shared server base URL. /mcp is the MCP connection path. Confirm the URL, authentication, and access permissions with the Impix SmartBiz team.',
   '연결 정보를 등록한 뒤 아래 예시로 요청합니다. 예시는 Playground에 설치된 정확한 패키지 버전을 사용하므로, 프로젝트의 설치 버전이 다르면 해당 버전으로 바꾸어 요청하세요.':
-    'Once connected to MCP, send the prompt below to your AI assistant. Set the package version to the version installed in your project.',
+    'Enter the prompt example below into your connected MCP-enabled development tool. If the package version installed in your project is different, please change it to match your installed version.',
   '프롬프트 예시': 'Example prompt',
   '{{packageName}} {{version}} 기준으로 MCP에서 공개 API·가이드·사용 예제를 찾아 구현해 주세요. 응답의 packageVersion을 확인하고, 후속 조회에는 그 값을 version으로 지정하고 같은 releaseId를 사용해 주세요.':
     'Use MCP to find public APIs, guides, and usage examples for {{packageName}} {{version}}, then implement the feature. Check packageVersion in the response, pass that value as version in subsequent lookups, and reuse the same releaseId.',

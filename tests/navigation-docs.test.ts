@@ -193,14 +193,18 @@ for (const [playground, examples, categories] of [
     expect(model.currentCategoryLabel).toBe('문서');
     expect(model.exampleCount).toBe(examples.filter((entry) => entry.kind !== 'guide').length);
     const docs = model.groups.find((group) => group.type === 'docs');
-    expect(docs?.items.map((item) => item.title)).toEqual(['시작하기', 'API']);
+    expect(docs?.items.map((item) => item.title)).toEqual(['시작하기', 'API 문서']);
     const api = docs?.items.find((item) => item.id === 'api');
     expect(api?.active).toBe(true);
     expect(readPlaygroundRoute(new URL(api?.url ?? '').search).status).toBe('api');
     const samples = model.groups.find((group) => group.type === 'examples');
     for (const item of samples?.categories.flatMap((category) => category.items) ?? [])
       expect(item.api).toEqual(
-        exampleApiLinks(playground.id, item.id).map((reference) => reference.label),
+        exampleApiLinks(
+          playground.id,
+          item.id,
+          examples.find((entry) => entry.id === item.id)?.api,
+        ).map((reference) => reference.label),
       );
     expect(
       samples?.categories

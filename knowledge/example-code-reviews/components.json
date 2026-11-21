@@ -1,0 +1,54 @@
+[
+  {
+    "exampleId": "field-table",
+    "apiId": "@owp/components:OwpFieldTableProps",
+    "label": "OwpFieldTableProps",
+    "action": "unlocated",
+    "reason": "설명용 코드에 공개 타입의 import를 표시하며 예제 실행 모듈에서는 이 타입을 직접 가져오지 않습니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/components/examples/field-table.tsx",
+        "snippet": "OwpFieldTableProps,"
+      }
+    ]
+  },
+  {
+    "exampleId": "field-table",
+    "apiId": "@owp/components:OwpNumberFieldProps",
+    "label": "OwpNumberFieldProps",
+    "action": "unlocated",
+    "reason": "설명용 코드에 공개 타입의 import를 표시하며 예제 실행 모듈에서는 이 타입을 직접 가져오지 않습니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/components/examples/field-table.tsx",
+        "snippet": "OwpNumberFieldProps,"
+      }
+    ]
+  },
+  {
+    "exampleId": "field-table",
+    "apiId": "@owp/components:OwpTextMaskFieldProps",
+    "label": "OwpTextMaskFieldProps",
+    "action": "unlocated",
+    "reason": "설명용 코드에 공개 타입의 import를 표시하며 예제 실행 모듈에서는 이 타입을 직접 가져오지 않습니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/components/examples/field-table.tsx",
+        "snippet": "OwpTextMaskFieldProps,"
+      }
+    ]
+  },
+  {
+    "exampleId": "field-table",
+    "apiId": "@owp/components:OwpSectionProps",
+    "label": "OwpSectionProps",
+    "action": "unlocated",
+    "reason": "설명용 코드에 공개 타입의 import를 표시하며 예제 실행 모듈에서는 이 타입을 직접 가져오지 않습니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/components/examples/field-table.tsx",
+        "snippet": "OwpSectionProps,"
+      }
+    ]
+  }
+]

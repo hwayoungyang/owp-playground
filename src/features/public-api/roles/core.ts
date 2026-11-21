@@ -102,7 +102,7 @@ export const coreRoles: Readonly<Record<string, readonly [string, string]>> = {
   useGetOwpSettings: ['앱 설정 상태 조회', 'Read application settings state'],
   useGetPageLockLoading: ['페이지 잠금 로딩 상태 조회', 'Read page lock loading state'],
   useGetToolbarTheme: ['툴바 테마 조회', 'Read the toolbar theme'],
-  useInitApp: ['앱 시작 시 초기화', 'Initialize the application entry'],
+  useInitApp: ['앱 진입점 초기화', 'Initialize the application entry'],
   useIsFetching: ['진행 중인 Query 수', 'Active query count'],
   useIsMutating: ['진행 중인 Mutation 수', 'Active mutation count'],
   useMutation: ['데이터 변경 요청', 'Data mutation'],

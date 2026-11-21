@@ -1,7 +1,7 @@
 import { useOwpTranslation } from '@owp/components/hooks';
 import { ApiIndexList } from '../../../shared/ui/ApiIndexList';
 import { publicApiKindLabels } from '../../../features/public-api/kind-labels';
-import { formatApiDescription } from '../../../shared/i18n/reference-copy';
+import { displayApiDescription } from '../../../shared/i18n/reference-copy';
 import { componentsApiGroups, componentsApiHref } from './navigation';
 import type { ComponentsApiEntry } from './types';
 import { componentGroupId, componentGroups } from '../model/componentGroups';
@@ -21,7 +21,7 @@ export function ComponentsApiIndex({
       items={entries.map((entry) => ({
         id: entry.id,
         name: entry.name,
-        description: formatApiDescription(entry.description),
+        description: displayApiDescription(entry.description),
         kind: publicApiKindLabels[entry.kind],
         group:
           entry.group === 'components' ? componentGroupId(entry.name, entry.imports) : entry.group,

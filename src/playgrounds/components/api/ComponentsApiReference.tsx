@@ -5,7 +5,7 @@ import { PlaygroundLink } from '../../../shared/ui/PlaygroundLink';
 import { WorkspaceHeading } from '../../../shared/ui/WorkspaceHeading';
 import { componentsCatalog } from '../catalog';
 import { ApiDeclaration } from './ApiDeclaration';
-import { formatApiDescription } from '../../../shared/i18n/reference-copy';
+import { displayApiDescription } from '../../../shared/i18n/reference-copy';
 import { ApiProps } from './ApiProps';
 import { ApiSignatures } from './ApiSignatures';
 import { ComponentsApiIndex } from './ComponentsApiIndex';
@@ -92,7 +92,7 @@ function SymbolArticle({
     <article className="components-api-article">
       {entry.description && (
         <p className="components-api-original components-api-description">
-          {formatApiDescription(entry.description)}
+          {displayApiDescription(entry.description)}
         </p>
       )}
       <section aria-label="Import">

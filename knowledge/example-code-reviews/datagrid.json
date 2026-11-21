@@ -409,7 +409,55 @@
       },
       {
         "file": "playgrounds/datagrid/examples/row-actions.tsx",
-        "snippet": "          rowEditToolbar={taskRowActionsConfiguration.rowEditToolbar}"
+        "snippet": "      ...taskRowActionsConfiguration.rowEditToolbar,"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-actions",
+    "apiId": "@owp/datagrid:OwpDataGridRowEditToolbarOptions.createRow",
+    "label": "createRow",
+    "action": "locate",
+    "mode": "direct",
+    "reason": "내장 툴바의 추가 버튼에 새 작업 행을 생성하는 함수를 직접 전달합니다.",
+    "file": "playgrounds/datagrid/examples/row-actions.tsx",
+    "snippet": "      createRow: asyncCreate",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-actions.tsx",
+        "snippet": "      createRow: asyncCreate"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-actions",
+    "apiId": "@owp/datagrid:OwpDataGridRowEditToolbarOptions.addPlacement",
+    "label": "addPlacement",
+    "action": "locate",
+    "mode": "direct",
+    "reason": "내장 툴바의 새 행을 최상위 목록 맨 앞에 삽입하도록 지정합니다.",
+    "file": "playgrounds/datagrid/examples/row-actions.tsx",
+    "snippet": "      addPlacement: placeByRow",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-actions.tsx",
+        "snippet": "      addPlacement: placeByRow"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-actions",
+    "apiId": "@owp/datagrid:OwpDataGridRowEditToolbarOptions.scrollOnAdd",
+    "label": "scrollOnAdd",
+    "action": "locate",
+    "mode": "direct",
+    "reason": "내장 툴바에서 추가한 행이 표시 목록에 있을 때 그 위치로 스크롤하도록 설정합니다.",
+    "file": "playgrounds/datagrid/examples/row-actions.tsx",
+    "snippet": "      scrollOnAdd,\n    };",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-actions.tsx",
+        "snippet": "      scrollOnAdd,\n    };"
       }
     ]
   },
@@ -420,16 +468,16 @@
     "action": "locate",
     "mode": "forwarded",
     "file": "playgrounds/datagrid/examples/row-insertion.tsx",
-    "snippet": "      handleAddRow({ position: 'after', targetRowId: id }, '선택 행 다음에 추가');",
+    "snippet": "    if (targetId !== undefined) handleAddRow(label, { position, targetRowId: targetId });",
     "reason": "after placement 객체가 OwpDataGridRowPlacement 인자에 들어가고 addRow의 두 번째 인자로 전달된다.",
     "evidence": [
       {
         "file": "playgrounds/datagrid/examples/row-insertion.tsx",
-        "snippet": "      handleAddRow({ position: 'after', targetRowId: id }, '선택 행 다음에 추가');"
+        "snippet": "    if (targetId !== undefined) handleAddRow(label, { position, targetRowId: targetId });"
       },
       {
         "file": "playgrounds/datagrid/examples/row-insertion.tsx",
-        "snippet": "  const handleAddRow = (placement: OwpDataGridRowPlacement, label: string) => {\n    const row = { ...seedTask, id: crypto.randomUUID(), task: t(label) };\n    publish('addRow', {\n      success: gridApi.addRow(row, placement),\n      rowId: row.id,\n      placement,\n    });"
+        "snippet": "      success: placement ? gridApi.addRow(row, placement, options) : gridApi.addRow(row),"
       }
     ]
   },
@@ -440,20 +488,52 @@
     "action": "locate",
     "mode": "forwarded",
     "file": "playgrounds/datagrid/examples/row-insertion.tsx",
-    "snippet": "      handleAddRow({ position: 'after', targetRowId: id }, '선택 행 다음에 추가');",
+    "snippet": "    if (targetId !== undefined) handleAddRow(label, { position, targetRowId: targetId });",
     "reason": "선택된 row ID를 placement.targetRowId로 지정하며 같은 객체가 helper를 거쳐 addRow의 두 번째 인자로 전달된다.",
     "evidence": [
       {
         "file": "playgrounds/datagrid/examples/row-insertion.tsx",
-        "snippet": "      handleAddRow({ position: 'after', targetRowId: id }, '선택 행 다음에 추가');"
+        "snippet": "    if (targetId !== undefined) handleAddRow(label, { position, targetRowId: targetId });"
       },
       {
         "file": "playgrounds/datagrid/examples/row-insertion.tsx",
-        "snippet": "  const handleInsertAfterSelection = () => {\n    const id = selected[0];\n    if (id !== undefined)\n      handleAddRow({ position: 'after', targetRowId: id }, '선택 행 다음에 추가');\n  };"
+        "snippet": "      success: placement ? gridApi.addRow(row, placement, options) : gridApi.addRow(row),"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-insertion",
+    "apiId": "@owp/datagrid:OwpDataGridAddRowOptions.scrollOnAdd",
+    "label": "OwpDataGridAddRowOptions.scrollOnAdd",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+    "snippet": "              handleAddRow('스크롤 없이 추가', { position: 'root-last' }, { scrollOnAdd: false })",
+    "reason": "행을 추가할 위치를 지정하고 세 번째 인자의 scrollOnAdd로 자동 스크롤을 끕니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+        "snippet": "              handleAddRow('스크롤 없이 추가', { position: 'root-last' }, { scrollOnAdd: false })"
       },
       {
         "file": "playgrounds/datagrid/examples/row-insertion.tsx",
-        "snippet": "  const handleAddRow = (placement: OwpDataGridRowPlacement, label: string) => {\n    const row = { ...seedTask, id: crypto.randomUUID(), task: t(label) };\n    publish('addRow', {\n      success: gridApi.addRow(row, placement),\n      rowId: row.id,\n      placement,\n    });"
+        "snippet": "      success: placement ? gridApi.addRow(row, placement, options) : gridApi.addRow(row),"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-insertion",
+    "apiId": "@owp/datagrid:OwpDataGridApi.acceptChanges",
+    "label": "OwpDataGridApi.acceptChanges",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+    "snippet": "              const accepted = gridApi.acceptChanges();",
+    "reason": "확정 버튼이 현재 변경을 기준 상태로 반영하고 명령 결과와 변경 목록을 기록합니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+        "snippet": "              const accepted = gridApi.acceptChanges();"
       }
     ]
   },
@@ -490,7 +570,7 @@
       },
       {
         "file": "playgrounds/datagrid/runtime/useGridController.ts",
-        "snippet": "  const onChanges = useCallback(\n    (next: readonly OwpDataGridChange<Task>[]) => {\n      setChangeCount(next.length);\n      setRowCount(gridApi.getRows().length);\n      record('changes', {\n        count: next.length,\n        rows: next.slice(0, 10).map((change) => ({ rowId: change.rowId, type: change.type })),\n      });"
+        "snippet": "        setRowCount(gridApi.getRows().length);\n      }\n      record('changes', {\n        count: next.length,"
       },
       {
         "file": "playgrounds/datagrid/runtime/GridPreview.tsx",
@@ -670,7 +750,7 @@
       },
       {
         "file": "playgrounds/datagrid/examples/large-data.tsx",
-        "snippet": "      rowSelectionMode={taskLargeDataConfiguration.rowSelectionMode}\n      height={taskLargeDataConfiguration.height}\n      virtualization={taskLargeDataConfiguration.virtualization}\n      {...gridProps}\n    />"
+        "snippet": "<OwpDataGrid {...taskLargeDataConfiguration} {...gridProps} api={gridApi} height=\"100%\" />"
       }
     ]
   },
@@ -1408,6 +1488,102 @@
       {
         "file": "playgrounds/datagrid/examples/text-input-policy.tsx",
         "snippet": "        <OwpDataGrid\n          api={gridApi}"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-insertion",
+    "apiId": "@owp/datagrid:OwpDataGridApi.getChanges",
+    "label": "OwpDataGridApi.getChanges",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+    "snippet": "          <Button onClick={() => publish('getChanges', gridApi.getChanges())}>",
+    "reason": "변경 목록 버튼에서 Grid의 미확정 변경을 조회해 이벤트로 기록합니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+        "snippet": "          <Button onClick={() => publish('getChanges', gridApi.getChanges())}>"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-insertion",
+    "apiId": "@owp/datagrid:OwpDataGridApi.moveRow",
+    "label": "OwpDataGridApi.moveRow",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+    "snippet": "              publish('moveRow', gridApi.moveRow(targetId, { position: 'root-first' }))",
+    "reason": "대상 행을 최상위 목록의 처음으로 이동합니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+        "snippet": "              publish('moveRow', gridApi.moveRow(targetId, { position: 'root-first' }))"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-insertion",
+    "apiId": "@owp/datagrid:OwpDataGridApi.moveRows",
+    "label": "OwpDataGridApi.moveRows",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+    "snippet": "              publish('moveRows', gridApi.moveRows(selected, { position: 'root-last' }))",
+    "reason": "선택한 여러 행을 최상위 목록의 끝으로 이동합니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+        "snippet": "              publish('moveRows', gridApi.moveRows(selected, { position: 'root-last' }))"
+      }
+    ]
+  },
+  {
+    "exampleId": "row-insertion",
+    "apiId": "@owp/datagrid:OwpDataGridApi.resetChanges",
+    "label": "OwpDataGridApi.resetChanges",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+    "snippet": "              gridApi.resetChanges();",
+    "reason": "변경 초기화 버튼에서 마지막으로 확정한 기준 상태로 돌아갑니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/row-insertion.tsx",
+        "snippet": "              gridApi.resetChanges();"
+      }
+    ]
+  },
+  {
+    "exampleId": "large-data",
+    "apiId": "@owp/datagrid:OwpDataGridApi.addRow",
+    "label": "OwpDataGridApi.addRow",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/large-data.tsx",
+    "snippet": "    gridApi.addRow({ ...seedTask, id: crypto.randomUUID(), task: t('새 작업') }, { position });",
+    "reason": "대량 데이터 예제에서 지정한 위치에 새 행을 추가합니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/large-data.tsx",
+        "snippet": "    gridApi.addRow({ ...seedTask, id: crypto.randomUUID(), task: t('새 작업') }, { position });"
+      }
+    ]
+  },
+  {
+    "exampleId": "large-data",
+    "apiId": "@owp/datagrid:OwpDataGridApi.resetChanges",
+    "label": "OwpDataGridApi.resetChanges",
+    "action": "locate",
+    "mode": "direct",
+    "file": "playgrounds/datagrid/examples/large-data.tsx",
+    "snippet": "            onClick={() => gridApi.resetChanges()}",
+    "reason": "대량 데이터 예제의 변경 초기화 버튼에서 변경 내용을 되돌립니다.",
+    "evidence": [
+      {
+        "file": "playgrounds/datagrid/examples/large-data.tsx",
+        "snippet": "            onClick={() => gridApi.resetChanges()}"
       }
     ]
   }

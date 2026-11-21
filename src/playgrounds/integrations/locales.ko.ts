@@ -106,7 +106,7 @@ export const integrationsKorean: Readonly<Record<string, string>> = {
   '다음 CSS를 만들고 앱 entry에서 import해 주세요. OWP 공통 CSS는 Preflight를 제외하므로 기존 MUI 스타일과 함께 사용할 수 있습니다.':
     '다음 CSS 파일을 만들고 앱 entry에서 import해 주세요. OWP 공통 CSS에는 Preflight가 포함되지 않아 기존 MUI 스타일과 함께 사용할 수 있습니다.',
   '기본 class의 사용법은 공식 Tailwind 문서에서 확인할 수 있습니다.':
-    '기본 class 사용법은 공식 Tailwind 문서를 참고하세요.',
+    '기본 class 사용법은 공식 Tailwind 문서를 참고해 주세요.',
   '다음 별칭은 위 tailwind.config.cjs에서 등록합니다. 다른 앱에서 사용하려면 해당 설정과 테마 변수도 함께 적용해 주세요.':
     '다음 별칭은 위 tailwind.config.cjs에 등록한 값입니다. 다른 앱에서 사용하려면 해당 설정과 테마 변수도 함께 적용해 주세요.',
   '가용 너비를 사용하고 좁은 화면에서 줄어들 수 있게 합니다.':
@@ -117,4 +117,5 @@ export const integrationsKorean: Readonly<Record<string, string>> = {
     'OWP에서 숫자로 지정하는 radius입니다. 각각 0.2rem·0.4rem·0.6rem입니다.',
   'Playground 간격 별칭: field=8px, control=16px, panel=24px.':
     'Playground의 간격 별칭은 field=8px, control=16px, panel=24px입니다.',
+  '시간 뒤에는 대문자 Z 또는 ±HH:mm·±HHmm을 붙일 수 있습니다. offset은 시 00~23·분 00~59이며, 잘못된 날짜나 지원하지 않는 형식은 null입니다.': '시간 뒤에는 대문자 Z 또는 ±HH:mm·±HHmm을 붙일 수 있습니다. offset은 시 00~23·분 00~59이며, 잘못된 날짜나 지원하지 않는 형식은 null을 반환합니다.',
 };

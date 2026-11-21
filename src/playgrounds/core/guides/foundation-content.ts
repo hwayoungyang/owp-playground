@@ -39,6 +39,11 @@ export const coreFoundations = [
         body: 'providers의 snackbar·dialogs·pageLeaveGuard로 내부 Provider를 선택합니다. false로 지정한 Provider는 생성하지 않고 상위 context를 그대로 사용합니다. 예를 들어 상위 dialog context를 재사용하려면 providers.dialogs를 false로 지정합니다.',
       },
       {
+        title: '첫 알림과 표시 위치',
+        level: 3,
+        body: '하위 컴포넌트가 useFeedback으로 받은 notify를 첫 Effect에서 호출하면 현재 SnackbarProvider에 표시됩니다. Core의 기본 위치는 상단 중앙이며, 아래 예제는 snackbarProviderProps.anchorOrigin으로 상단 왼쪽을 지정합니다. 다이얼로그 상태 관리 예제에서 두 Provider의 위치와 재마운트 후 첫 알림을 비교할 수 있습니다. Snackbar를 끄거나 OwpDialogsProvider만 사용하는 경우 상위 feedback이 있으면 이를 따르고, 없으면 로컬 Snackbar를 사용합니다.',
+      },
+      {
         title: 'runtime 기능 선택',
         level: 3,
         body: 'features의 accessTokenGuard·commonCodes·queryCancellation·dialogRouteSync·pageLockLoading·autoLogout으로 실행할 기능을 선택합니다. 생략하면 기존 env·실행 조건을 따르고, false로 지정하면 해당 runtime을 생성하지 않습니다.',
@@ -166,7 +171,7 @@ export const coreFoundations = [
       },
       {
         title: '세션 전환과 요청 전송',
-        body: 'Core 인증 흐름에서 세션이 바뀌면 이전 세션의 Core API 요청과 캐시를 정리합니다. Core 밖에서 getAccessToken의 반환값만 교체하는 앱은 캐시 수명을 직접 관리해야 합니다. bearer 모드에서는 Authorization 헤더를 사용하고 URL에 직접 넣은 TOKEN도 제거합니다. multipart 요청은 FormData의 필드와 파일을 유지하며 브라우저가 boundary를 설정하도록 Content-Type을 직접 지정하지 않습니다. 실제 인증·업로드가 필요한 동작이므로 이 예제에서는 안내만 제공합니다.',
+        body: 'Core 인증 흐름에서 세션이 바뀌면 이전 세션의 API 요청과 캐시를 정리합니다. 사용자별 페이지 권한 예제에서 샘플 조회를 저장한 뒤 사용자를 바꿔 확인할 수 있습니다. Core 밖에서 getAccessToken의 반환값만 교체하는 앱은 캐시 수명을 직접 관리합니다. 파일 업로드 예제는 예제 전용 fetch에서 Authorization 헤더, URL의 TOKEN 제거, FormData 필드와 파일을 보여 줍니다. 브라우저가 multipart boundary를 설정하도록 Content-Type을 생략합니다.',
       },
       {
         title: '수동 mutation의 판정과 표시 옵션',

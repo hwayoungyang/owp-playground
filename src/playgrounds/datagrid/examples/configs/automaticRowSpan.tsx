@@ -7,17 +7,23 @@ import { taskColumns } from './taskList';
 export const automaticRowSpanProjectSpanKey: OwpDataGridCellRowSpanKeyGetter<Task> = ({
   row,
   column,
-}) => (column.id === 'project' && row.parentId === null ? row.project : undefined);
+}) => {
+  if (column.id === 'project') return row.project;
+  if (column.id === 'owner') return `${row.project}/${row.owner}`;
+  return undefined;
+};
 
 export const automaticRowSpanConfiguration: OwpDataGridProps<Task, Task> = {
   rows: initialTasks.map((row, index) => ({
     ...row,
-    project: index < 2 ? '웹 서비스' : index < 7 ? '모바일 앱' : '업무 시스템',
+    project: index < 4 ? '웹 서비스' : index < 8 ? '모바일 앱' : '업무 시스템',
+    owner: index % 4 < 2 ? '김서윤' : '박민재',
   })),
   columns: taskColumns,
   getRowId,
   rowSelectionMode: 'multiple',
   height: 420,
   getCellRowSpanKey: automaticRowSpanProjectSpanKey,
+  rowSelectionScope: { type: 'panelRowSpan', columnId: 'project' },
   layout: { filterRow: true },
 };

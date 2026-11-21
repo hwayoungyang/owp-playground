@@ -6,7 +6,13 @@ import { apiRoles, publicApiSearchText } from '../src/features/public-api/roles'
 import { parameterLabel } from '../src/playgrounds/components/api/parameter-label';
 import { describeApiKind } from '../src/features/public-api/description-kind';
 import { publicApiGroups } from '../src/features/public-api/types';
-import { formatApiDescription, normalizeAppTerminology } from '../src/shared/i18n/reference-copy';
+import {
+  displayApiDescription,
+  formatApiDescription,
+  normalizeAppTerminology,
+  polishApiDescription,
+  toReferenceStyle,
+} from '../src/shared/i18n/reference-copy';
 import { coreCatalog } from '../src/playgrounds/core/catalog';
 import { formatKoreanGuidance } from '../src/shared/i18n/guidance-copy';
 
@@ -18,6 +24,16 @@ afterEach(async () => {
 });
 
 describe('공개 API의 표시 문구', () => {
+  it('검토한 Props 설명을 화면에 표시하고 원래 조건과 기본값을 유지한다', () => {
+    const original = '기본값: false. 조회 버튼을 취소 버튼으로 표시한다.';
+    expect(formatApiDescription(original)).toBe(original);
+    expect(displayApiDescription(original)).toBe(
+      '기본값은 false입니다. true이면 조회 버튼이 취소 버튼으로 바뀝니다.',
+    );
+    expect(polishApiDescription(toReferenceStyle(original))).toBe(displayApiDescription(original));
+    expect(polishApiDescription('Keep the existing value.')).toBe('Keep the existing value.');
+  });
+
   it.each([
     ['Enter를 누르세요. 변경을 확정하세요.', 'Enter를 눌러 주세요. 변경을 확정해 주세요.'],
     ['조회하세요. 전달하세요.', '조회해 주세요. 전달해 주세요.'],
@@ -112,7 +128,11 @@ describe('공개 API의 표시 문구', () => {
     );
     expect(
       normalizeAppTerminology('공개 atom과 공개 API를 사용하고 비공개 API는 제외합니다.'),
-    ).toBe('public atom과 public API를 사용하고 비공개 API는 제외합니다.');
+    ).toBe('public atom과 공개 API를 사용하고 비공개 API는 제외합니다.');
+    expect(normalizeAppTerminology('패키지의 public API를 확인합니다.')).toBe(
+      '패키지의 공개 API를 확인합니다.',
+    );
+    expect(normalizeAppTerminology('Use the public API.')).toBe('Use the public API.');
     const publicIdentifiers = '`공개 atom` "공개 API" <code>공개 타입</code> {{공개 API}}';
     expect(normalizeAppTerminology(publicIdentifiers)).toBe(publicIdentifiers);
     const identifiers = '`cache`와 `options.tooltip`, "캐시", {{툴팁}}';
@@ -127,17 +147,43 @@ describe('공개 API의 표시 문구', () => {
     expect(publicApiGroups.find((group) => group.id === 'values')?.label).toBe('Values');
     expect(i18next.t('프로바이더 구성')).toBe('Provider 구성');
     expect(i18next.t('다른 import 경로')).toBe('다른 import 경로');
+    expect(i18next.t('배포 구성 · {{name}}', { name: i18next.t('전체 기능') })).toBe(
+      '배포 구성 · 전체 기능',
+    );
     expect(i18next.t('호출 형식 {{number}}', { number: 2 })).toBe('Signature 2');
     expect(i18next.t('사용자와 페이지 권한')).toBe('사용자별 페이지 권한');
     expect(i18next.t('{{name}}의 API를 re-export합니다.', { name: 'chart.js' })).toBe(
       'chart.js의 API를 re-export합니다.',
     );
     await i18next.changeLanguage('en');
+    expect(i18next.t('배포 구성 · {{name}}', { name: i18next.t('전체 기능') })).toBe(
+      'Distribution profile · All features',
+    );
     expect(i18next.t('다른 import 경로')).toBe('Other import paths');
     expect(i18next.t('호출 형식 {{number}}', { number: 2 })).toBe('Signature 2');
     expect(i18next.t('사용자별 페이지 권한')).toBe('Page permissions by user');
     expect(i18next.t('{{name}}의 API를 re-export합니다.', { name: 'chart.js' })).toBe(
       'Re-exports an API from chart.js.',
+    );
+  });
+
+  it.each([
+    'addRow 명령의 추가 후 스크롤 동작 설정',
+    'addRow 명령의 추가 후 스크롤 동작 설정.',
+  ])('행 추가 옵션의 화면 설명을 다듬고 패키지 주석을 보존한다: %s', async (description) => {
+    const entry = {
+      name: 'OwpDataGridAddRowOptions',
+      kind: 'type' as const,
+      modules: ['@owp/datagrid/types'],
+      description,
+    };
+    expect(formatApiDescription(description)).toBe(description);
+    expect(displayPublicDescription(entry, translate)).toBe(
+      'addRow로 행을 추가한 뒤 새 행으로 스크롤할지 설정합니다.',
+    );
+    await i18next.changeLanguage('en');
+    expect(displayPublicDescription(entry, translate)).toBe(
+      'Controls whether addRow scrolls to the newly inserted row.',
     );
   });
 

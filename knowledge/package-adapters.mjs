@@ -58,7 +58,6 @@ const adapters = new Map([
 ]);
 
 adapters.set('components', {
-  manualCodeReviews: false,
   catalog: componentsCatalog,
   sourcePolicy: () => ({ core: [] }),
   runtimeFiles: [],

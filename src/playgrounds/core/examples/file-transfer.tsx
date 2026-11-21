@@ -2,13 +2,40 @@ import { useEffect, useState } from 'react';
 import { Button, Stack, Typography } from '@mui/material';
 import { OwpFilePickerButton } from '@owp/components';
 import { useOwpTranslation } from '@owp/components/hooks';
-import { useFormDataUploadMutation } from '@owp/core/hooks';
+import { createOwpApiHooks, useFormDataUploadMutation } from '@owp/core/hooks';
 import { normalizeFormDataUploadParams } from '@owp/core/utils';
 import type { CoreExampleProps } from '../model/types';
 import { describeFormData } from '../model/file-transfer';
 import { CoreDemo, DemoSection } from '../runtime/Demo';
 import { CoreChoice } from '../runtime/Controls';
 import { CoreResultTable } from '../runtime/CoreResultTable';
+
+const sampleAccessToken = 'playground-upload-sample';
+type PreviewPaths = {
+  readonly '/playground-file-preview': {
+    readonly post: {
+      readonly requestBody: {
+        readonly content: { readonly 'multipart/form-data': FormData };
+      };
+      readonly responses: {
+        readonly 200: {
+          readonly content: {
+            readonly 'application/json': {
+              readonly resultCode: string;
+              readonly resultData: readonly [];
+            };
+          };
+        };
+      };
+    };
+  };
+};
+const { useApiMutation } = createOwpApiHooks<PreviewPaths>({
+  baseUrl: window.location.origin,
+  accessTokenTransport: 'bearer',
+  getAccessToken: () => sampleAccessToken,
+  successResultCode: 'STATUS_1',
+});
 
 export function CoreExample({ onRecord, onData }: CoreExampleProps) {
   const { t } = useOwpTranslation();
@@ -18,17 +45,32 @@ export function CoreExample({ onRecord, onData }: CoreExampleProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [payloadRows, setPayloadRows] = useState<ReturnType<typeof describeFormData>>([]);
   const [normalizedKeys, setNormalizedKeys] = useState<string[]>([]);
+  const [requestInfo, setRequestInfo] = useState<{
+    readonly usesBearer: boolean;
+    readonly hasTokenParameter: boolean;
+    readonly multipart: boolean;
+  } | null>(null);
   const fileNameFieldName = fileNameMode === 'ORIGINAL_NAME 지정' ? 'ORIGINAL_NAME' : undefined;
+  const mutation = useApiMutation('post', '/playground-file-preview', { retry: false });
   const upload = useFormDataUploadMutation({
     fileNameFieldName,
-    mutation: {
-      mutate: ({ body }: { readonly body: FormData }) => {
-        const rows = describeFormData(body);
+    mutation,
+    createVariables: ({ formData }) => ({
+      body: formData,
+      params: { query: { TOKEN: sampleAccessToken } },
+      fetch: async (request: Request) => {
+        const rows = describeFormData(await request.formData());
+        const info = {
+          usesBearer: request.headers.get('Authorization') === `Bearer ${sampleAccessToken}`,
+          hasTokenParameter: new URL(request.url).searchParams.has('TOKEN'),
+          multipart: !!request.headers.get('Content-Type')?.startsWith('multipart/form-data;'),
+        };
         setPayloadRows(rows);
-        onRecord('upload.payload.preview', JSON.stringify(rows));
+        setRequestInfo(info);
+        onRecord('upload.payload.preview', JSON.stringify({ rows, ...info }));
+        return Response.json({ resultCode: 'STATUS_1', resultData: [] });
       },
-    },
-    createVariables: ({ formData }) => ({ body: formData }),
+    }),
   });
 
   useEffect(() => {
@@ -39,8 +81,9 @@ export function CoreExample({ onRecord, onData }: CoreExampleProps) {
       fileNameMode,
       normalizedKeys,
       payloadRows,
+      requestInfo,
     });
-  }, [selectedFile, fileNameMode, normalizedKeys, payloadRows, onData]);
+  }, [selectedFile, fileNameMode, normalizedKeys, payloadRows, requestInfo, onData]);
 
   return (
     <CoreDemo
@@ -49,29 +92,35 @@ export function CoreExample({ onRecord, onData }: CoreExampleProps) {
           label="파일명 필드 지정 방식"
           value={fileNameMode}
           options={['기본값', 'PAGEID·TABLENAME 사용', 'ORIGINAL_NAME 지정'] as const}
+          disabled={mutation.isPending}
           onChange={(value) => {
             setFileNameMode(value);
             setPayloadRows([]);
             setNormalizedKeys([]);
+            setRequestInfo(null);
+            mutation.reset();
           }}
         />
       }
     >
       <DemoSection
         title="파일 선택과 요청 미리보기"
-        description="로컬 파일 하나를 선택하고 추가하면 업로드 요청의 FormData를 확인할 수 있습니다. 요청은 로컬에서만 미리 보며 서버에 전송하지 않습니다."
+        description="파일을 추가하면 Core가 구성한 FormData와 Bearer 요청을 확인할 수 있습니다. 예제 전용 fetch가 요청을 받아 로컬 응답을 반환합니다."
       >
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           <OwpFilePickerButton
             variant="outlined"
             tabIndex={0}
             accept=""
+            disabled={mutation.isPending}
             onChange={(event) => {
               const file = event.target.files?.[0];
               if (!file) return;
               setSelectedFile(file);
               setPayloadRows([]);
               setNormalizedKeys([]);
+              setRequestInfo(null);
+              mutation.reset();
               onRecord(
                 'upload.file.select',
                 JSON.stringify({ name: file.name, size: file.size, type: file.type }),
@@ -83,7 +132,7 @@ export function CoreExample({ onRecord, onData }: CoreExampleProps) {
           </OwpFilePickerButton>
           <Button
             variant="contained"
-            disabled={!selectedFile}
+            disabled={!selectedFile || mutation.isPending}
             onClick={() => {
               if (!selectedFile) return;
               const params = {
@@ -115,6 +164,23 @@ export function CoreExample({ onRecord, onData }: CoreExampleProps) {
             {t('파일을 추가했습니다. 아래 표에서 FormData에 담긴 필드를 확인하세요.')}
           </Typography>
         )}
+        {requestInfo && (
+          <Typography variant="body2">
+            {t(
+              'Authorization 헤더 {{bearer}} · URL의 TOKEN {{token}} · multipart {{multipart}}',
+              {
+                bearer: t(requestInfo.usesBearer ? '확인됨' : '확인되지 않음'),
+                token: t(requestInfo.hasTokenParameter ? '확인됨' : '확인되지 않음'),
+                multipart: t(requestInfo.multipart ? '확인됨' : '확인되지 않음'),
+              },
+            )}
+          </Typography>
+        )}
+        {mutation.isError && (
+          <Typography role="alert" color="error">
+            {t('업로드 요청을 미리 볼 수 없습니다.')}
+          </Typography>
+        )}
         <Typography variant="body2" color="text.secondary">
           {t(
             'file에는 선택한 파일의 바이너리가 담깁니다. 표에는 파일 내용 대신 이름·크기·MIME을 표시하며, 나머지 행은 함께 전달되는 파일명과 추가 필드입니다.',
@@ -141,7 +207,7 @@ export function CoreExample({ onRecord, onData }: CoreExampleProps) {
         </Typography>
         <Typography variant="body2" color="text.secondary">
           {t(
-            '실제 업로드는 mutation을 앱의 API mutation으로 교체하고, createVariables에서 formData를 해당 API의 요청 변수에 연결합니다.',
+            '실제 업로드에서는 예제 전용 fetch를 제거하고 앱의 업로드 API 경로를 지정합니다. 브라우저가 multipart boundary를 설정하도록 Content-Type은 직접 지정하지 않습니다.',
           )}
         </Typography>
       </DemoSection>

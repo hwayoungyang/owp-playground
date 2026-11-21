@@ -85,7 +85,7 @@ export function buildNavigationModel({
     const apiItem = apiEntry(playground);
     docItems.push({
       id: apiItem.id,
-      title: 'API',
+      title: apiItem.title,
       url: getExampleUrl(apiItem.id),
       active: isApi,
       kind: apiItem.kind,
@@ -96,7 +96,7 @@ export function buildNavigationModel({
   if (publicEntries.length)
     docItems.push({
       id: 'exports',
-      title: 'API',
+      title: 'API 문서',
       url: getExampleUrl('exports'),
       active: currentId === 'exports' || (isApi && currentId === 'api'),
       kind: 'reference',
@@ -115,7 +115,7 @@ export function buildNavigationModel({
           api:
             playground.id === 'components'
               ? entry.api
-              : exampleApiLinks(playground.id, entry.id).map((reference) => reference.label),
+              : exampleApiLinks(playground.id, entry.id, entry.api).map((reference) => reference.label),
           description: entry.description,
         }));
       return {
@@ -167,7 +167,7 @@ export function buildNavigationModel({
     groups.push({
       type: 'examples',
       id: 'reference',
-      label: publicEntries.length ? '공개 API' : '컴포넌트·Hooks·Utils',
+      label: publicEntries.length ? 'API 문서' : '컴포넌트·Hooks·Utils',
       categories: referenceCategories,
     });
 
@@ -175,7 +175,7 @@ export function buildNavigationModel({
 
   let currentCategoryLabel = '';
   if (currentId.startsWith('export:') || currentId === 'exports') {
-    currentCategoryLabel = '공개 API';
+    currentCategoryLabel = 'API 문서';
   } else if (isApi || guideEntries.some((entry) => currentId === entry.id)) {
     currentCategoryLabel = '문서';
   } else {

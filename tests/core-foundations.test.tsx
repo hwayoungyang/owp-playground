@@ -132,11 +132,11 @@ describe('Core foundation guides', () => {
       'OwpI18nProvider',
       '앱에 Provider 연결',
     ]);
-    expect([...html.matchAll(/<h3 id="[^"]+">/g)]).toHaveLength(9);
+    expect([...html.matchAll(/<h3 id="[^"]+">/g)]).toHaveLength(10);
     for (const [owner, children] of [
       ['OwpCoreProvider', ['내부 Provider 선택', '페이지별 로딩 Skeleton']],
       ['OwpStyleProvider', ['내부 Provider 선택']],
-      ['OwpUiProvider', ['내부 Provider 선택', 'runtime 기능 선택']],
+      ['OwpUiProvider', ['내부 Provider 선택', 'runtime 기능 선택', '첫 알림과 표시 위치']],
       ['OwpI18nProvider', ['다국어 리소스 로딩과 오류 처리']],
       ['앱에 Provider 연결', ['설정 방법', '적용 결과', '앱 연동 방법']],
     ] as const) {

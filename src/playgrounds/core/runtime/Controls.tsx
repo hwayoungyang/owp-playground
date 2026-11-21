@@ -3,11 +3,13 @@ import { useOwpTranslation } from '@owp/components/hooks';
 import { useId } from 'react';
 
 export function CoreChoice<T extends string | number>({
+  disabled,
   label,
   value,
   options,
   onChange,
 }: {
+  readonly disabled?: boolean;
   readonly label: string;
   readonly value: T;
   readonly options: readonly T[];
@@ -16,7 +18,7 @@ export function CoreChoice<T extends string | number>({
   const { t } = useOwpTranslation();
   const id = useId();
   return (
-    <FormControl size="small" className="core-control-field">
+    <FormControl disabled={disabled} size="small" className="core-control-field">
       <span id={id} className="core-control-label">
         {t(label)}
       </span>

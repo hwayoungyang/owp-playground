@@ -1,4 +1,17 @@
 export const basicEnglish: Readonly<Record<string, string>> = {
+  '왼쪽 위': 'Top left',
+  '두 Provider 비교': 'Compare two providers',
+  'Snackbar 비활성': 'Snackbar disabled',
+  'OwpDialogsProvider 단독': 'OwpDialogsProvider only',
+  '알림 Provider': 'Notification provider',
+  'Provider 다시 마운트': 'Remount provider',
+  '{{scope}} 영역 알림 보내기': 'Notify from scope {{scope}}',
+  '{{scope}} 영역의 첫 알림': 'First notification from scope {{scope}}',
+  '{{scope}} 영역에서 보낸 알림': 'Notification from scope {{scope}}',
+  '창 안에서 알림': 'Notify from dialog',
+  '편집 창 안에서 보낸 알림입니다. ({{name}})': 'Notification from the edit dialog ({{name}})',
+  '다이얼로그에서 입력값을 저장하고, 첫 알림과 편집 창의 알림이 어느 Provider에 표시되는지 비교합니다.':
+    'Save an edited value and compare which provider displays the first notification and notifications from the dialog.',
   '저장된 항목명': 'Saved item name',
   이름: 'Name',
   '항목 편집': 'Edit item',

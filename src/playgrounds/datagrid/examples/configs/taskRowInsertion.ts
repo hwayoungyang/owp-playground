@@ -10,5 +10,6 @@ export const taskRowInsertionConfiguration = {
   rowSelectionMode: 'multiple',
   height: 420,
   rowDeletion: true,
-  layout: { rowPanel: { allowAddedRowSelection: true } },
+  rowReordering: { dragMode: 'selected' },
+  layout: { filterRow: true, rowPanel: { allowAddedRowSelection: true } },
 } satisfies OwpDataGridProps<Task, Task>;

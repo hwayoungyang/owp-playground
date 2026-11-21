@@ -355,8 +355,8 @@ describe('shared knowledge resources', () => {
   });
 
   it('retains the current Enter contract and conditional Treemap accessor requirement', () => {
-    expect(recordsById.get('@owp/datagrid:OwpDataGridProps.enterKeyAction')?.description).toContain(
-      '기본값 nextEditableCell',
+    expect(recordsById.get('@owp/datagrid:OwpDataGridProps.enterKeyAction')?.description).toMatch(
+      /기본값인 nextEditableCell은 다음 .* cell로 이동/,
     );
     expect(
       recordsById.get('@owp/datagrid:OwpDataGridProps.enterKeyAction')?.defaultDescription,

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Box, Link, Typography } from '@mui/material';
+import { Alert, Box, Button, Link, Typography } from '@mui/material';
 import { OwpTable } from '@owp/components';
 import { OwpStoreProvider } from '@owp/core/contexts';
 import { STORAGE_ACCESS_TOKEN_KEY, STORAGE_KEYS } from '@owp/core/constants';
 import {
+  createOwpApiHooks,
   useApplyAuthenticatedUser,
   useGetCurrentSettings,
   useGetCurrentUser,
@@ -23,6 +24,15 @@ import {
   permissionRoles,
   type PermissionRole,
 } from '../model/permission-presets';
+
+const { useApiQuery } = createOwpApiHooks<Record<string, never>>({
+  baseUrl: window.location.origin,
+  getAccessToken: () => undefined,
+  successResultCode: 'STATUS_1',
+});
+const sessionQueryInit = {
+  fetch: () => Promise.resolve(Response.json({ resultCode: 'STATUS_1', resultData: [] })),
+};
 
 const storageKeys = [
   STORAGE_ACCESS_TOKEN_KEY,
@@ -55,6 +65,12 @@ function UserPermissionsDemo({
 }: CoreExampleProps & { readonly settings: OwpSettingsConfigType }) {
   const { t } = useOwpTranslation();
   const applyAuthenticatedUser = useApplyAuthenticatedUser();
+  const cache = useApiQuery<{ readonly id: string }>(
+    'get',
+    '/playground-session-preview',
+    sessionQueryInit,
+    { enabled: false, retry: false },
+  );
   const currentUser = useGetCurrentUser<(typeof permissionPresets)[PermissionRole]['user']>();
   const setNavigationList = useSetNavigationList();
   const setSettings = useSetSettings();
@@ -174,6 +190,23 @@ function UserPermissionsDemo({
           </Typography>
         )}
         <Typography variant="body2">{t('현재 페이지: {{path}}', { path: pathname })}</Typography>
+        <Button
+          variant="outlined"
+          disabled={!applied}
+          loading={cache.isFetching}
+          onClick={() => void cache.refetch()}
+        >
+          {t('샘플 조회를 캐시에 저장')}
+        </Button>
+        <Typography variant="body2" role="status">
+          {t(
+            cache.isError
+              ? '샘플 조회에 실패했습니다.'
+              : cache.data
+                ? '샘플 조회 캐시가 있습니다. 다른 사용자를 선택해 보세요.'
+                : '샘플 조회 캐시가 비어 있습니다.',
+          )}
+        </Typography>
         <OwpTable
           aria-label={t('적용된 사용자의 페이지 권한')}
           size="small"

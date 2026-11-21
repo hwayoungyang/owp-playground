@@ -1,4 +1,9 @@
 export const sessionEnglish: Readonly<Record<string, string>> = {
+  '샘플 조회를 캐시에 저장': 'Cache sample query',
+  '샘플 조회에 실패했습니다.': 'Could not fetch the sample query.',
+  '샘플 조회 캐시가 있습니다. 다른 사용자를 선택해 보세요.':
+    'The sample query is cached. Try selecting another user.',
+  '샘플 조회 캐시가 비어 있습니다.': 'The sample query cache is empty.',
   '사용자를 선택하면 샘플 인증 정보와 메뉴가 바로 바뀝니다. Core는 메뉴의 C/R/U/D 플래그로 권한을 판단합니다.':
     'Selecting a user immediately applies their sample identity and navigation. Core evaluates the menu C/R/U/D flags to determine permissions.',
   '조회 결과가 없습니다.': 'No results found.',

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  fetchFailureMessage,
   harness,
   receivedHeaders,
   renderApiHook,
@@ -229,7 +230,7 @@ describe('installed Core response modes over HTTP', () => {
         responseData: body,
         message: body.resultMessage,
       });
-      expect(snackbars).toEqual(isServerErrorMessageEnabled ? [body.resultMessage] : []);
+      expect(snackbars).toEqual(isServerErrorMessageEnabled ? [fetchFailureMessage] : []);
     },
   );
 });

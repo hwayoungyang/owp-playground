@@ -1,4 +1,30 @@
 export const catalogEnglish: Readonly<Record<string, string>> = {
+  '추가 시 스크롤': 'Scroll to the added row',
+  '지연 비동기 행 생성': 'Create rows asynchronously',
+  '행 상태로 추가 위치 결정': 'Place rows by status',
+  '배치 함수는 활성 상태인 동기 생성 행을 맨 위에 놓습니다. 비동기 생성 행에는 위치를 반환하지 않아 맨 아래에 추가합니다.':
+    'The placement callback inserts active rows created synchronously at the top. Asynchronously created rows get no explicit position, so the grid appends them.',
+  '행을 추가한 뒤 기존 행을 옮기고 변경 목록을 확인해 보세요. 변경 확정은 현재 상태를 기준으로 삼고, 변경 초기화는 마지막으로 확정한 상태로 돌아갑니다.':
+    'Add a row, move an existing row, and inspect the changes. Accepting changes sets a new baseline. Resetting restores the last accepted state.',
+  '프로젝트와 담당자별로 셀을 병합합니다. 담당자 셀을 누르면 프로젝트 전체가 같은 배경색으로 선택됩니다.':
+    'Rows merge by project and assignee. Selecting an assignee cell highlights the whole project in one color.',
+  '기본 위치에 추가': 'Add at the default position',
+  '선택 행 이전에 추가': 'Insert before the selected row',
+  '스크롤 없이 추가': 'Append without scrolling',
+  '변경 목록 조회': 'Inspect changes',
+  '변경 초기화': 'Reset changes',
+  '툴바에서 동기·비동기 행 생성과 자동 스크롤을 비교하고, 선택한 행을 삭제하거나 복구합니다.':
+    'Compare synchronous and asynchronous row creation and scrolling, then delete or restore selected rows.',
+  '맨 위·맨 아래·선택 행 앞뒤에 행을 추가하고, 실제로 이동한 행의 표시와 변경 목록을 비교합니다.':
+    'Insert at either end or beside a selected row. Compare move indicators with the change list.',
+  '100행부터 100만 행까지 생성하고, 행 추가·셀 편집·변경 초기화 직후의 가상 스크롤을 확인합니다.':
+    'Generate 100 to 1,000,000 rows and check virtual scrolling immediately after adding rows, editing cells, and resetting changes.',
+  '툴바의 기본 추가 위치는 맨 아래이고 자동 스크롤은 꺼져 있습니다. 이 예제는 맨 위에 추가하고 자동 스크롤을 켭니다. 비동기 생성을 켠 뒤 추가 버튼을 연달아 눌러 한 행만 생기는지 확인해 주세요.':
+    'The toolbar defaults to appending without scrolling. This example starts with insertion at the top and scrolling enabled. Turn on asynchronous creation and click Add repeatedly while it is pending. Only one row should appear.',
+  '위치를 지정하면 새 행의 정렬·필터 적용 위치로 이동합니다. 위치를 생략하면 끝에 추가하고 현재 화면을 유지합니다. 계획 열을 정렬하거나 작업 필터에 설계를 입력한 뒤 비교해 주세요.':
+    'Specifying a position scrolls to the new row if it is visible after sorting and filtering. Omitting the position appends without scrolling. Try sorting Planned or entering 설계 in the task filter.',
+  '작업 셀을 두 번 눌러 편집하고 Esc로 취소하거나 Enter로 확정해 주세요. 행을 추가한 뒤 변경을 초기화하고, 그리드에서 첫 세로·가로 휠 스크롤을 확인해 주세요.':
+    'Double-click a task cell to edit. Press Esc to cancel or Enter to commit. Add a row, reset changes, then try the first vertical and horizontal wheel movement over the grid.',
   '설비 일상 점검': 'Routine equipment inspection',
   '센서 교정': 'Sensor calibration',
   '생산 품질 검사': 'Production quality inspection',
@@ -380,7 +406,8 @@ export const catalogEnglish: Readonly<Record<string, string>> = {
     'Compare validation on commit with manual checks and error handling when cells are edited.',
   '필수값, 숫자 범위와 완료 수량 검사 가능.':
     'Validate required fields, numeric ranges and completed quantities.',
-  '행 편집 툴바에서 행을 추가·삭제합니다.': 'Add and delete rows using the row editing toolbar.',
+  '새 행을 맨 위에 추가하면 그 위치로 스크롤합니다. 툴바에서 행 삭제와 복구도 할 수 있습니다.':
+    'Adding a row at the top scrolls to it. Use the toolbar to delete and restore rows.',
   '맨 위·맨 아래 또는 선택 행 다음에 새 행을 추가합니다.':
     'Insert a new row at the top, bottom, or after the selected row.',
   '기존 행 삭제·복구와 새 행 취소 동작을 비교할 수 있습니다.':

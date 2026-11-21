@@ -12,6 +12,12 @@ import { hookCatalog } from '../src/playgrounds/components/model/hookCatalog';
 import { utilCatalog } from '../src/playgrounds/components/model/utilCatalog';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const fieldTableTypes = [
+  'OwpFieldTableProps',
+  'OwpNumberFieldProps',
+  'OwpTextMaskFieldProps',
+  'OwpSectionProps',
+] as const;
 let data: ComponentsApiData;
 
 function entry(name: string): ComponentsApiEntry {
@@ -40,7 +46,9 @@ describe('설치된 Components 공개 API projection', () => {
     expect(data.packageVersion).toBe(manifest.version);
     expect(data.entries).toHaveLength(50);
     for (const { group, catalog, count } of groups) {
-      const names = [...new Set(catalog.flatMap((item) => item.api))];
+      const typeNames = new Set<string>(fieldTableTypes);
+      const names = [...new Set(catalog.flatMap((item) => item.api))]
+        .filter((name) => !typeNames.has(name));
       expect(names).toHaveLength(count);
       expect(
         data.entries
@@ -189,10 +197,16 @@ describe('설치된 Components 공개 API projection', () => {
         expect(publicDeclaration).toMatch(new RegExp(`\\b${type.name}\\b`));
         expect(statement).toBe(`import type { ${type.name} } from '@owp/components/${module}';`);
       }
-      expect(data.entries.some((item) => item.relatedTypeIds.includes(type.id))).toBe(true);
+      expect(
+        data.entries.some((item) => item.relatedTypeIds.includes(type.id)) ||
+          componentsCatalog.some((example) => example.api.includes(type.name)),
+      ).toBe(true);
     }
     expect(data.supportingTypes.some((type) => type.name === 'OwpPageCardedRef')).toBe(true);
-    expect(data.supportingTypes.some((type) => type.name === 'OwpSectionProps')).toBe(false);
+    for (const name of fieldTableTypes)
+      expect(data.supportingTypes.find((type) => type.name === name)?.imports).toEqual([
+        `import type { ${name} } from '@owp/components/types';`,
+      ]);
     for (const item of data.entries)
       expect(item.exampleIds).toEqual(
         componentsCatalog

@@ -1,9 +1,12 @@
-import { formatApiDescription } from '../../shared/i18n/reference-copy';
+import { displayApiDescription } from '../../shared/i18n/reference-copy';
 import { apiRoles } from './roles';
 import { describeApiKind } from './description-kind';
 import type { PublicApiKind } from './types';
 
+const addRowOptionsDescription = 'addRow로 행을 추가한 뒤 새 행으로 스크롤할지 설정합니다.';
+
 const descriptions: Readonly<Record<string, string>> = {
+  OwpDataGridAddRowOptions: addRowOptionsDescription,
   OwpAlertDialog: '알림 내용을 다이얼로그에 표시하고 사용자가 확인할 수 있게 합니다.',
   ChartFrame: '차트와 범례·제목·내보내기 기능을 하나의 프레임에 배치합니다.',
   ChartLegend: '차트 데이터의 범례 항목과 표시 상태를 렌더링합니다.',
@@ -50,7 +53,7 @@ const descriptions: Readonly<Record<string, string>> = {
   resolveOwpFixedImageAssetRoot: 'Core 고정 이미지의 실제 리소스 디렉터리를 찾습니다.',
   resolveOwpFontAssetRoot: 'Core 폰트의 실제 리소스 디렉터리를 찾습니다.',
   resolveOwpIconAssetRoot: 'Core 아이콘의 실제 리소스 디렉터리를 찾습니다.',
-  Canvas: 'PDF 페이지에서 사용자 지정 Canvas 그리기 작업을 제공합니다.',
+  Canvas: 'PDF 페이지에서 원하는 내용을 직접 그릴 수 있습니다.',
   Note: 'PDF 문서에 주석 요소를 추가합니다.',
   StyleSheet: 'PDF 요소에 적용할 스타일을 정의하는 공개 객체입니다.',
   defaultFieldTableTheme: 'OwpFieldTable에 사용하는 기본 테마 설정입니다.',
@@ -59,6 +62,7 @@ const descriptions: Readonly<Record<string, string>> = {
 };
 
 const english: Readonly<Record<string, string>> = {
+  OwpDataGridAddRowOptions: 'Controls whether addRow scrolls to the newly inserted row.',
   OwpAlertDialog: 'Displays an alert dialog with a confirmation action.',
   ChartFrame: 'Arranges a chart with its legend, title, and export actions.',
   ChartLegend: 'Renders chart legend entries and their visibility state.',
@@ -128,6 +132,12 @@ function roleDescription(
   },
   translate: (key: string, values?: Readonly<Record<string, string>>) => string,
 ): string {
+  if (
+    entry.name === 'OwpDataGridAddRowOptions' &&
+    /^addRow 명령의 추가 후 스크롤 동작 설정\.?$/.test(entry.description)
+  ) {
+    return translate(addRowOptionsDescription);
+  }
   const formatRole = (description: string) => describeApiKind(description, entry.kind, translate);
   const role = apiRoles[entry.name];
   if (role) return formatRole(translate(role[0]));
@@ -152,7 +162,7 @@ function roleDescription(
     ? translate(entry.description)
     : entry.description;
   const paragraph = text.split(/\n\s*\n/)[0] ?? text;
-  return formatApiDescription(paragraph);
+  return displayApiDescription(paragraph);
 }
 
 export function displayPublicDescription(

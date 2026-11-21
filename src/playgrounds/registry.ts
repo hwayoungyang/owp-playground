@@ -37,7 +37,7 @@ export function apiEntry(playground: ApiPackage) {
   return {
     id: 'api',
     kind: 'reference',
-    title: 'API',
+    title: 'API 문서',
     package: playground.name,
     category: 'docs',
     description: '공개 API의 타입·동작·사용법과 관련 예제 코드',
@@ -134,7 +134,7 @@ export function getPlaygroundRoute(
       symbol: symbol || null,
       example: {
         id: symbol ? `export:${symbol}` : 'exports',
-        title: symbol ? (symbol.split(':').at(-1) ?? symbol) : '공개 API',
+        title: symbol ? (symbol.split(':').at(-1) ?? symbol) : 'API 문서',
         package: playground.name,
         category: 'reference',
         description: '',

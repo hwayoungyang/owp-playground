@@ -3,7 +3,7 @@ export const integrationRoles: Readonly<Record<string, readonly [string, string]
   defaultDataGridTheme: ['DataGrid 기본 테마', 'Default DataGrid theme'],
   defaultTreeGridTheme: ['TreeGrid 기본 테마', 'Default TreeGrid theme'],
   createDataGridRows: ['Grid 행에 고유 ID 부여', 'Assign unique IDs to grid rows'],
-  createDataGridSequenceUpdatePlan: ['Grid 행 순서 변경 계산', 'Calculate grid row order changes'],
+  createDataGridSequenceUpdatePlan: ['Grid 행 순번 변경 계산', 'Calculate grid row order changes'],
   OwpDataGrid: ['데이터 Grid', 'Data grid'],
   OwpDataGridExportExcelButton: ['Excel 내려받기 버튼', 'Download Excel button'],
   OwpDataGridResetChangesButton: ['Grid 변경 초기화 버튼', 'Reset grid changes button'],

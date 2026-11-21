@@ -186,7 +186,11 @@ export function CoreProviders({
             <CorePolicyRouter>{children}</CorePolicyRouter>
           ) : (
             <MemoryRouter>
-              <OwpDialogsProvider>{children}</OwpDialogsProvider>
+              {exampleId === 'dialog' ? (
+                children
+              ) : (
+                <OwpDialogsProvider>{children}</OwpDialogsProvider>
+              )}
             </MemoryRouter>
           )}
         </CoreLanguageBridge>

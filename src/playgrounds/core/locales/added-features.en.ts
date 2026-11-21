@@ -1,4 +1,15 @@
 export const addedFeaturesEnglish: Readonly<Record<string, string>> = {
+  '로컬 파일을 선택하고 업로드 요청의 FormData와 Bearer 전송 방식을 확인합니다.':
+    'Select a local file and inspect the upload request’s FormData and Bearer transport.',
+  '파일을 추가하면 Core가 구성한 FormData와 Bearer 요청을 확인할 수 있습니다. 예제 전용 fetch가 요청을 받아 로컬 응답을 반환합니다.':
+    'Add a file to inspect the FormData and Bearer request prepared by Core. The example intercepts the request and returns a local response.',
+  'Authorization 헤더 {{bearer}} · URL의 TOKEN {{token}} · multipart {{multipart}}':
+    'Authorization header {{bearer}} · TOKEN in URL {{token}} · multipart {{multipart}}',
+  확인됨: 'present',
+  '확인되지 않음': 'absent',
+  '업로드 요청을 미리 볼 수 없습니다.': 'Could not preview the upload request.',
+  '실제 업로드에서는 예제 전용 fetch를 제거하고 앱의 업로드 API 경로를 지정합니다. 브라우저가 multipart boundary를 설정하도록 Content-Type은 직접 지정하지 않습니다.':
+    'For an actual upload, remove the example fetch override and set the app’s upload API path. Let the browser set Content-Type with the multipart boundary.',
   '날짜 범위': 'Date range',
   '요청 파라미터': 'Request parameters',
   '날짜 범위와 JSON 값을 API 요청 형식으로 변환하고 입력·출력을 비교합니다.':

@@ -23,20 +23,20 @@ export function ProfileSelector({
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const id = useId();
   const profileLabel = (profile: DistributionProfile) =>
-    profile.audience === 'full' && profile.label === profile.id ? t('전체판') : profile.label;
+    profile.audience === 'full' && profile.label === profile.id ? t('전체 기능') : profile.label;
   if (context.mode !== 'internal') return null;
   return (
     <>
       <Button
         className="distribution-selector"
-        aria-label={t('배포 대상 선택')}
+        aria-label={t('배포 구성 선택')}
         aria-haspopup="menu"
         aria-controls={anchor ? id : undefined}
         aria-expanded={Boolean(anchor)}
         endIcon={<CaretDownIcon size={12} />}
         onClick={(event) => setAnchor(event.currentTarget)}
       >
-        {t('배포 대상')}: {selected ? profileLabel(selected) : t('사용 불가')}
+        {t('배포 구성 · {{name}}', { name: selected ? profileLabel(selected) : t('사용 불가') })}
       </Button>
       <Menu id={id} anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)}>
         {context.profiles.map((profile) => (

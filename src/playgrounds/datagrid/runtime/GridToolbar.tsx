@@ -10,7 +10,7 @@ import type { GridExample } from '../catalog';
 import type { GridController } from './useGridController';
 import { GridStatusBar } from './GridStatusBar';
 
-const counts = [10000, 50000, 100000, 300000, 500000, 1000000] as const;
+const counts = [100, 197, 1000, 10000, 50000, 100000, 300000, 500000, 1000000] as const;
 const countSchema = z.coerce.number().refine((value) => counts.some((count) => count === value));
 
 export function GridToolbar({

@@ -87,13 +87,23 @@ export function useGridController(example: GridExample) {
   const onChanges = useCallback(
     (next: readonly OwpDataGridChange<Task>[]) => {
       setChangeCount(next.length);
-      setRowCount(gridApi.getRows().length);
+      if (example.id === 'large-data') {
+        // 이 예제의 기준 데이터는 부모·자식 관계가 없는 행 목록입니다.
+        const delta = next.reduce((count, change) => {
+          if (change.type === 'added') return count + 1;
+          if (change.type === 'deleted') return count - 1;
+          return count;
+        }, 0);
+        setRowCount(rows.length + delta);
+      } else {
+        setRowCount(gridApi.getRows().length);
+      }
       record('changes', {
         count: next.length,
         rows: next.slice(0, 10).map((change) => ({ rowId: change.rowId, type: change.type })),
       });
     },
-    [gridApi, record],
+    [example.id, gridApi, record, rows.length],
   );
 
   const reset = () => {

@@ -52,9 +52,9 @@ export const componentsKoreanClarity: Readonly<Record<string, string>> = {
   '하위 입력': '하위 입력 컴포넌트',
   'provider를 켜고 세로 목록의 끝 도달 이벤트를 받습니다. 터치·작은 화면은 기본 scrollbar를 사용합니다.':
     'provider를 켜고 세로 목록 끝에 도달했을 때 이벤트를 받습니다. 터치 환경과 작은 화면에서는 기본 scrollbar를 사용합니다.',
-  '경고 색상 확인 버튼 열기': '경고 색상의 확인 버튼이 있는 창 열기',
+  '경고 색상 확인 버튼 열기': "경고 색상의 확인 버튼이 있는 창 열기",
   '경고 색상 확인 버튼': '경고 색상의 확인 버튼',
-  '하위 render 오류 발생': '하위 컴포넌트의 render 오류 발생',
+  '하위 render 오류 발생': '하위 컴포넌트 render 오류 발생',
   '하위 render 오류를 fallback에 표시하고 새 key로 boundary를 다시 mount합니다.':
     '하위 컴포넌트의 render 오류를 fallback으로 표시하고 새 key로 boundary를 다시 mount합니다.',
   'controlled·defaultValue 바코드 입력과 모바일 키보드 차단을 비교합니다.':
@@ -104,4 +104,8 @@ export const componentsKoreanClarity: Readonly<Record<string, string>> = {
     '조건을 입력한 뒤 검색을 누르면 아래 목록에 검색 결과가 반영됩니다.',
   '저장은 이 예제의 상태에만 반영합니다. 편집 창에서 저장하지 않고 닫으면 변경 내용을 버릴지 확인합니다.':
     '저장한 값은 이 예제의 state에만 반영됩니다. 편집 창에서 저장하지 않고 닫으면 변경 내용을 버릴지 확인합니다.',
+  '오류 발생시키기': '오류 발생',
+  'Hook은 한 줄에 들어가는지 측정합니다. 예제는 isWrapped에 따라 flexWrap을 지정합니다.': '한 줄에 들어가는지 Hook으로 측정하고, isWrapped에 따라 flexWrap을 지정합니다.',
+  'fixedDecimalScale로 입력한 숫자의 소수점 아래 두 자리를 맞춰 0을 붙입니다.': 'fixedDecimalScale을 켜면 소수점 아래 두 자리까지 0으로 채웁니다.',
+  'undefined와 빈 배열은 항목을 추가하지 않습니다. 인수가 없으면 빈 배열입니다.': 'undefined와 빈 배열은 항목을 추가하지 않습니다. 인수가 없으면 빈 배열을 반환합니다.',
 };

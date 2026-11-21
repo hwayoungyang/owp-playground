@@ -52,6 +52,10 @@ export function readComponentsApiProjection(
     }
     const exported = requirePublicSymbol(compiler, name);
     const { symbol } = exported;
+    if (compiler.publicTypes.has(symbol) && !(symbol.flags & ts.SymbolFlags.Value)) {
+      related.set(name, supportingType(compiler, exported));
+      continue;
+    }
     const declaration = symbolDeclaration(symbol);
     const type = compiler.checker.getTypeOfSymbolAtLocation(symbol, declaration);
     if (type.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown))

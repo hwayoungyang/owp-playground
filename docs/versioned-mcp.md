@@ -120,6 +120,8 @@ SSH 연결 공유 방식을 재사용하며 서비스·잠금·릴리스 보관 
 
 예제나 관련 API 타입을 추가했다면 `pnpm knowledge:generate` 후 `tests/api-link-audit.test.ts`로 코드 연결을 확인합니다. 직접 import하지 않고 다른 타입이나 JSX에서 추론되는 타입은 임의의 사용 줄에 연결하지 않습니다. `knowledge/example-code-reviews/<package>.json`에 `unlocated` 판단과 실제 코드 근거를 남기고 `sources.json`의 해당 소스 SHA-256을 갱신합니다. Knowledge를 다시 생성한 뒤 검토 기록과 생성 자료를 함께 커밋합니다.
 
+두 타입에 같은 이름의 멤버가 추가되면 해당 예제의 연결 대상에 타입 이름까지 지정합니다. 예를 들어 행 편집 툴바의 `scrollOnAdd`와 `addRow` 옵션의 `scrollOnAdd`에는 서로 다른 API 연결을 사용합니다.
+
 검토와 커밋을 마친 clean Git tree에서 다음 명령을 실행합니다. 앞선 소스 변경으로 Knowledge가 바뀌었다면 검토 기록과 생성 자료를 갱신·커밋해야 합니다. 준비 명령은 자동 commit이나 운영 서버 배포를 하지 않습니다.
 
 ```sh
@@ -224,6 +226,8 @@ pnpm deploy:mcp
 MCP 준비 자료는 production 의존성만 설치한 독립 경로에서 CLI 모듈을 읽을 수 있어야 합니다. 묶음·파일의 SHA-256 검사와 별도로 이 기동 조건을 확인하고, 실제 MCP 조회도 production 의존성을 사용하는 클라이언트 연결로 검증합니다. MCP의 지원 패키지 ID는 UI의 설치 버전 조회와 분리한 순수 목록을 공유하며, 런타임에서 devDependency의 package.json을 요구하지 않습니다.
 
 Node.js `24.22.1`의 [공식 Linux x64 배포 파일](https://nodejs.org/en/blog/release/v24.22.1)과 pnpm `12.16.1`의 공식 Linux x64 배포 파일을 로컬에서 내려받아 고정된 SHA-256·integrity로 검사합니다. 압축 파일은 `.omo/evidence/mcp-offline/cache/`에 보관하며 재사용할 때도 검증합니다. 서버에서는 이 파일에서 추출한 실행 바이너리만 설치하므로 `tar`·`xz`·npm을 이용한 런타임 설치가 필요하지 않습니다.
+
+배포 묶음은 `engines.node`에 서버용 `24.22.1` 또는 `^24.22.1` 범위가 선언되어 있는지 확인합니다. 로컬 개발에서 사용하는 `devEngines.runtime`은 별도로 갱신할 수 있습니다.
 
 런타임 경로는 `/opt/owp-playground-mcp/runtime/node24.22.1-pnpm12.16.1-<node SHA-256>-<pnpm SHA-256>/bin/`이며 이 안에 `node`와 `pnpm`을 설치합니다. `/usr/local/bin`이나 전역 PATH를 변경하지 않습니다. 동일 경로의 파일이 검증값과 다르면 덮어쓰지 않고 중단합니다. 설치한 런타임은 앱 배포의 실패·복구 이후에도 재사용할 수 있도록 보존합니다.
 
