@@ -11,7 +11,7 @@ export const coreGuides = [
     id: '@owp/core:guide.public-exports',
     packageId: 'core',
     title: 'Query·다국어 API와 re-export',
-    description: 'Core 11.2.1의 다국어 초기화 Provider와 Query·i18n import 경로.',
+    description: 'Core 11.2.2의 다국어 초기화 Provider와 Query·i18n import 경로.',
     api: [
       'useQuery',
       'QueryClient',
@@ -60,7 +60,7 @@ re-export 항목에서는 OWP의 import 경로와 원본 module·symbol을 확�
     id: '@owp/core:guide.setup',
     packageId: 'core',
     title: 'Core 연결과 실행 조건',
-    description: 'Core 11.2.1의 앱 초기화·인증·라우팅·테마·설정 저장과 Provider 연결 조건.',
+    description: 'Core 11.2.2의 앱 초기화·인증·라우팅·테마·설정 저장과 Provider 연결 조건.',
     api: [
       'OwpCoreProvider',
       'OwpI18nProvider',
@@ -85,7 +85,7 @@ re-export 항목에서는 OWP의 import 경로와 원본 module·symbol을 확�
       'user-permissions',
       'language-switcher',
     ],
-    body: `Core는 앱 초기화·인증·라우팅·설정·API와 공통 UI를 연결하는 앱 정책을 소유한다. 공통 UI의 시각 구현은 Components, 테마 기본값과 해석은 Theme, 날짜 처리는 Date Picker의 공개 API를 사용한다. 설치본은 @owp/core 11.2.1, @owp/components 5.1.0, @owp/theme 4.0.2, @owp/date-picker 3.2.0이다. React·MUI·Emotion, react-router-dom, react-hook-form, notistack, @owp/excel의 peer 범위는 설치본 package.json을 따른다.
+    body: `Core는 앱 초기화·인증·라우팅·설정·API와 공통 UI를 연결하는 앱 정책을 소유한다. 공통 UI의 시각 구현은 Components, 테마 기본값과 해석은 Theme, 날짜 처리는 Date Picker의 공개 API를 사용한다. 설치본은 @owp/core 11.2.2, @owp/components 5.1.1, @owp/theme 4.0.3, @owp/date-picker 3.2.1이다. React·MUI·Emotion, react-router-dom, react-hook-form, notistack, @owp/excel의 peer 범위는 설치본 package.json을 따른다.
 
 OwpCoreProvider는 app config, 독립 Jotai store, QueryClient와 MUI StyledEngineProvider를 조합한다. configs에 routesConfig·navigationConfig·settingsConfig를 지정한다. QueryClient 설정과 storePreloadedState는 선택 사항. OwpStyleProvider는 Core settings의 테마 또는 명시한 MUI theme을 적용한다. Core·Style·UI의 providers에서 false로 지정한 내부 Provider는 생성하지 않는다. 필요한 context를 상위에서 제공할 때 해당 항목을 제외한다. OwpUiProvider의 features는 인증·공통코드·query 취소·dialog route 동기화·화면 잠금·자동 로그아웃 runtime을 각각 제어한다. useInitApp은 앱 진입 시 로고·title·navigation·page loading을 초기화한다. Provider 구성 가이드의 연결 예제와 Playground의 예제별 실행 환경을 구분한다.
 
@@ -93,7 +93,7 @@ createOwpApiHooks로 API base URL·성공 resultCode·오류 표시 정책을 �
 
 공통 alert/confirm hook은 OwpDialogsProvider 아래에서 사용한다. OwpUiProvider는 Data Router 안에서 dialog manager·snackbar·페이지 이탈 보호·query 취소·전역 loading lock을 연결한다. 기본 예제는 기존 MemoryRouter 환경을 사용하며, api-query·page-carded·loading·error-boundary의 정책 예제만 독립 Data Router와 OwpUiProvider를 사용한다. 이 runtime은 apiBaseUrl을 비워 공통코드 자동 요청을 막고 실제 인증·backend 초기화를 수행하지 않는다. 내부 경로를 전환할 때 Playground의 예제 URL은 유지한다.
 
-Core 11.2.1에서는 하위 컴포넌트가 첫 Effect에서 보낸 알림도 해당 SnackbarProvider에 표시됩니다. 다이얼로그 상태 관리 예제에서 Provider별 표시 위치, 첫 알림과 로컬 fallback을 비교할 수 있습니다.
+Core 11.2.2에서는 하위 컴포넌트가 첫 Effect에서 보낸 알림도 해당 SnackbarProvider에 표시됩니다. 다이얼로그 상태 관리 예제에서 Provider별 표시 위치, 첫 알림과 로컬 fallback을 비교할 수 있습니다.
 
 useSetSettings는 현재 settings를 기본 설정과 병합하고, Core 11.2.0의 useChangeOwpTheme는 main·navbar·toolbar·footer theme set을 기본·현재 설정에 반영하며, 그 시점의 layout·customScrollbars 등 현재 비테마 설정도 기본값에 반영한다. useResetSettings는 현재 설정을 기본 설정으로 되돌린다. 이 동작은 settings의 영속 저장을 보장하지 않는다. useStorage의 getEnv·setEnv는 앱 환경 저장 API이며 설정 저장 API가 아니다. resetStorage는 보존 대상 key를 제외한 storage를 초기화하므로 예제에서 호출하지 않는다. 앱에서 설정을 저장하려면 저장 위치·복원 시점·사용자별 범위를 별도로 지정한다.
 
@@ -103,7 +103,7 @@ useSetSettings는 현재 settings를 기본 설정과 병합하고, Core 11.2.0�
 
 Provider와 앱 초기화는 시작하기에서 확인한다. Hooks·Utils·Package Integration 분류에서 Core 앱 기능과 각 패키지의 연결 방법을 확인한다. 공통 Dialog·미저장 변경 UI·Table·PageCarded·PageContent·SearchFilter·ErrorBoundary는 Components, ZIP은 Utils, Excel workbook 생성은 Excel의 공개 API를 사용한다. Core는 공통 UI의 wrapper나 policy, 호환용 re-export를 제공하지 않는다. OwpQuerySelector·공통코드 선택·언어 전환·OwpRouteErrorElement는 앱 통합 기능으로 Core에 남는다.
 
-MCP에서 현재 설치본을 조회하려면 11.2.1이 등록된 릴리스를 사용합니다. version=11.2.1로 요청하고 응답의 packageVersion을 확인합니다. 후속 조회에는 같은 version과 releaseId를 지정합니다.`,
+MCP에서 현재 설치본을 조회하려면 11.2.2이 등록된 릴리스를 사용합니다. version=11.2.2로 요청하고 응답의 packageVersion을 확인합니다. 후속 조회에는 같은 version과 releaseId를 지정합니다.`,
   },
   ...coreFoundationGuides,
   {

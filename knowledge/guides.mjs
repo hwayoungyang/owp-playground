@@ -22,7 +22,7 @@ export const guides = [
     'charts',
     'public-exports',
     '차트 타입·event helper 공개 경로',
-    'Charts 7.0.3의 공개 타입과 외부 API re-export 경로.',
+    'Charts 7.0.4의 공개 타입과 외부 API re-export 경로.',
     [
       'ChartData',
       'ChartOptions',
