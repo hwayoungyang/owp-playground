@@ -26,7 +26,7 @@ describe('공개 Props 기본값의 실제 근거', () => {
     const declaredPackage: unknown = JSON.parse(
       readFileSync(join(installedRoot, 'package.json'), 'utf8'),
     );
-    const installedVersion = '4.3.2';
+    const installedVersion = '4.3.3';
     expect(declaredPackage).toMatchObject({ dependencies: { '@owp/datagrid': installedVersion } });
     expect(installedPackage).toMatchObject({ version: installedVersion });
     const expected = {
@@ -36,7 +36,7 @@ describe('공개 Props 기본값의 실제 근거', () => {
         saveMode: '"auto"',
       },
     };
-    const supportedVersions = [installedVersion] as const;
+    const supportedVersions = ['4.3.2', installedVersion] as const;
     expect(verifiedComponentDefaults(installedRoot, 'datagrid', installedVersion)).toEqual(expected);
     // 같은 기능 계약이어도 이전 버전의 index 지문을 새 버전으로 대체하지 않습니다.
     for (const version of ['4.0.0', '4.0.1', '4.0.2', '4.0.3', '4.2.0'])

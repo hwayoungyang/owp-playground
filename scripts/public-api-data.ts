@@ -14,11 +14,16 @@ import { componentsCatalog } from '../src/playgrounds/components/catalog.ts';
 import { coreCatalog } from '../src/playgrounds/core/catalog.ts';
 import { chartCatalog } from '../src/playgrounds/charts/catalog.ts';
 import { gridCatalog } from '../src/playgrounds/datagrid/catalog.ts';
+import { integrationCatalog } from '../src/playgrounds/integrations/catalog.ts';
+import { isPublicApiPackage } from '../src/features/public-api/types.ts';
 import type { PublicSymbol } from './components-api-compiler.ts';
 import type { PublicApiEntry, PublicApiGroup, PublicApiKind, PublicApiPackageData, PublicApiPackageId, PublicApiSignature } from '../src/features/public-api/types.ts';
 
 const manifestSchema = z.object({ exports: z.record(z.string(), z.union([z.string(), z.object({ types: z.string().optional(), import: z.string().optional() })])) });
-const catalogs = [...componentsCatalog, ...coreCatalog, ...chartCatalog, ...gridCatalog];
+const catalogs = [
+  ...componentsCatalog, ...coreCatalog, ...chartCatalog, ...gridCatalog,
+  ...integrationCatalog.filter((entry) => isPublicApiPackage(entry.package.replace('@owp/', ''))),
+];
 
 function exampleImports(root: string) {
   const cache = new Map<string, ReadonlySet<string>>();

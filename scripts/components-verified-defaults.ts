@@ -9,13 +9,15 @@ const gridFiles = {
   'dist/chunks/C8z2ndwY.js': 'de83161ff79c79adf5093200a3b857248ef5ad4cb15fe396c296ac1e68e90afd',
   'dist/chunks/COyRmcMd.js': '3273e18e07abb024b1d2c97915f050b42345b7bd276d5b36e351fedf5732e5d9',
 } as const;
+const grid43Files = { ...gridFiles, 'dist/index.js': '346c3bd8a11decff217e16f396ba48baf17d797a5c0b6d2a6dceaa3c1a332228' };
 const verifiedGridFiles: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   '4.0.0': gridFiles,
   '4.0.1': gridFiles,
   '4.0.2': { ...gridFiles, 'dist/index.js': 'ef72d50068fc60bda6590ca205b912c32fcfd07cb3dd0bfc0481ff5640c92623' },
   '4.0.3': { ...gridFiles, 'dist/index.js': 'f9700564215958894f91c033524bd16ee966a358ecf776dd93f169eb2cd28d9b' },
   '4.2.0': { ...gridFiles, 'dist/index.js': 'aa9e9716a3ea8ad57c210b7a663f08108b33c970e6d9496338c37910e68dd36a' },
-  '4.3.2': { ...gridFiles, 'dist/index.js': '346c3bd8a11decff217e16f396ba48baf17d797a5c0b6d2a6dceaa3c1a332228' },
+  '4.3.2': grid43Files,
+  '4.3.3': grid43Files,
 };
 
 export function verifiedComponentDefaults(root: string, packageId: string, version: string): VerifiedDefaults {
