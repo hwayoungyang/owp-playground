@@ -150,6 +150,8 @@ export function IntegrationExample({ onData, onRecord }: IntegrationExampleProps
   async function handlePdfAction(mode: 'blob' | 'download', requestedFileName = fileName) {
     if (pendingRef.current) return;
     setLastMode(mode);
+    revokeCurrentBlobUrl();
+    setBlobInfo(null);
     const targetFile = requestedFileName.trim();
     if (!targetFile) {
       setErrorMessage(t('다운로드할 PDF 파일명을 입력해 주세요.'));
@@ -165,10 +167,11 @@ export function IntegrationExample({ onData, onRecord }: IntegrationExampleProps
       const normalizedFile = targetFile.endsWith('.pdf') ? targetFile : `${targetFile}.pdf`;
       if (mode === 'download') {
         await downloadPdf(doc, normalizedFile);
+        if (mountedRef.current) onRecord('pdf.download.success', normalizedFile);
+        return;
       }
       const blob = await renderPdfToBlob(doc);
       if (!mountedRef.current) return;
-      revokeCurrentBlobUrl();
       const nextUrl = URL.createObjectURL(blob);
       blobUrlRef.current = nextUrl;
       const safeTitle = toAsciiText(documentTitle, 'OWP Service Summary');
