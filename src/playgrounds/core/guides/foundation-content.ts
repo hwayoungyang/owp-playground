@@ -97,7 +97,7 @@ export const coreFoundations = [
       },
       {
         title: '설정 후 기대효과',
-        body: '화면마다 사용자·메뉴·테마를 props로 전달하지 않고 같은 상태를 구독할 수 있습니다. 인증 성공 시 useApplyAuthenticatedUser가 사용자·token·사용자 ID·USERSEQ·navigation을 관련 상태와 storage에 반영합니다. canRead·canCreate·canUpdate·canDelete로 화면 동작을 제어할 수 있지만 실제 데이터 접근 권한은 서버도 검증해야 합니다.',
+        body: '화면마다 사용자·메뉴·테마를 props로 전달하지 않고 같은 상태를 구독할 수 있습니다. 인증에 성공하면 useApplyAuthenticatedUser가 사용자·token·사용자 ID·USERSEQ를 반영합니다. isBackendNavigationEnabled가 켜져 있으면 인증 응답의 navigation을, 꺼져 있으면 configs.navigationConfig를 메뉴로 사용합니다. canRead·canCreate·canUpdate·canDelete로 화면 동작을 제어할 수 있지만 실제 데이터 접근 권한은 서버도 검증해야 합니다.',
       },
       {
         title: '메모리와 저장 상태의 수명',
@@ -105,7 +105,7 @@ export const coreFoundations = [
       },
       {
         title: '앱 구성과 동작 확인',
-        body: '앱 구성 예시의 LoginForm은 인증 응답을 적용한 뒤 시작 페이지로 이동합니다. 공통코드 초기화가 필요한 앱은 실제 API 환경을 준비하고, 서버를 쓰지 않는 샘플만 skipCommonCodeInit을 사용합니다. 실행 예제의 사용자별 페이지 권한에서 사용자 선택·메뉴 권한·경로 변경을, 앱 설정에서 현재 설정과 기본 설정의 차이를 확인할 수 있습니다.',
+        body: '예제의 applyLogin은 인증 응답을 적용합니다. 로그인 후 시작 페이지로 이동하는 코드는 앱에서 연결합니다. 공통코드 초기화가 필요한 앱은 실제 API 환경을 준비하고, 서버를 쓰지 않는 샘플만 skipCommonCodeInit을 사용합니다. 실행 예제의 사용자별 페이지 권한에서 사용자 선택·메뉴 권한·경로 변경을, 앱 설정에서 현재 설정과 기본 설정의 차이를 확인할 수 있습니다.',
       },
     ],
   },

@@ -91,7 +91,7 @@ export function TailwindGettingStarted() {
           </p>
           <CodeSnippet
             label={t('터미널')}
-            code="pnpm add -D @owp/tailwind-config@4.0.0 tailwindcss@4.3.4 @tailwindcss/vite@4.3.4"
+            code={`pnpm add -D @owp/tailwind-config@${tailwindConfigPackage.version} tailwindcss@4.3.5 @tailwindcss/vite@4.3.5`}
           />
           <p>{t('Vite의 기존 plugins를 유지하면서 tailwindcss()를 추가해 주세요.')}</p>
           <CodeSnippet
@@ -161,7 +161,8 @@ export function TailwindGettingStarted() {
           <h2>{t('OWP 확장 class')}</h2>
           <p>
             {t(
-              '@owp/tailwind-config 4.0.0의 공통 preset과 icon-size plugin에서 제공하는 확장입니다.',
+              '@owp/tailwind-config {{version}}의 공통 preset과 icon-size plugin에서 제공하는 확장입니다.',
+              { version: tailwindConfigPackage.version },
             )}
           </p>
           <ClassTable rows={owpClasses} />

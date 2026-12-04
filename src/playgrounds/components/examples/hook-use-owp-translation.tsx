@@ -12,9 +12,22 @@ await i18next.use(initReactI18next).init({
   lng: 'ko',
   fallbackLng: 'ko',
   keySeparator: false,
+  interpolation: { escapeValue: false },
   resources: {
-    ko: { owp: { '안녕하세요, {{name}}님.': '안녕하세요, {{name}}님.' } },
-    en: { owp: { '안녕하세요, {{name}}님.': 'Hello, {{name}}.' } },
+    ko: {
+      owp: {
+        '안녕하세요, {{name}}님.': '안녕하세요, {{name}}님.',
+        '선택한 항목 {{count}}개': '선택한 항목 {{count}}개',
+        '번역이 없을 때 표시할 문장': '번역이 없을 때 표시할 문장',
+      },
+    },
+    en: {
+      owp: {
+        '안녕하세요, {{name}}님.': 'Hello, {{name}}.',
+        '선택한 항목 {{count}}개': 'Selected items: {{count}}',
+        '번역이 없을 때 표시할 문장': 'Text to show when a translation is missing',
+      },
+    },
   },
 });`;
 

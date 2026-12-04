@@ -37,8 +37,8 @@ export const tailwindEnglish = {
   '반응형 배치': 'Responsive design',
   '다크 모드': 'Dark mode',
   'OWP 확장 class': 'OWP utility extensions',
-  '@owp/tailwind-config 4.0.0의 공통 preset과 icon-size plugin에서 제공하는 확장입니다.':
-    'Extensions provided by the @owp/tailwind-config 4.0.0 preset and icon-size plugin.',
+  '@owp/tailwind-config {{version}}의 공통 preset과 icon-size plugin에서 제공하는 확장입니다.':
+    'Extensions provided by the @owp/tailwind-config {{version}} preset and icon-size plugin.',
   'OWP preset에서 값이 달라지는 기본 class': 'Standard utilities with OWP preset values',
   'rem 단위는 앱의 html 글자 크기를 기준으로 계산합니다. 이 Playground의 1rem은 10px입니다.':
     'Rem units depend on the app root font size. In this Playground, 1rem equals 10px.',
