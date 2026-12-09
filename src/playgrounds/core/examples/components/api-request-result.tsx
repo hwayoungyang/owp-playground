@@ -135,8 +135,12 @@ function ApiRequestOutcome({
           <div>{t('HTTP 상태: {{status}}', { status: outcome.response.status })}</div>
         )}
       </Alert>
-      {!httpFailure && body?.kind === 'json' && <JsonResult label="response.json" value={body.value} />}
-      {!httpFailure && body?.kind === 'text' && <CodeSnippet label="response.txt" code={body.value} />}
+      {!httpFailure && body?.kind === 'json' && (
+        <JsonResult label="response.json" value={body.value} />
+      )}
+      {!httpFailure && body?.kind === 'text' && (
+        <CodeSnippet label="response.txt" code={body.value} />
+      )}
     </>
   );
 }

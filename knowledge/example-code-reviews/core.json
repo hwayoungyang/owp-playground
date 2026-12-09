@@ -52,7 +52,7 @@
       },
       {
         "file": "playgrounds/core/guides/api-setup.tsx",
-        "snippet": "export const itemsQueryOptions = queryOptions('get', '/items', {}, {\n  ...itemQueryOptions,"
+        "snippet": "export const itemsQueryOptions = queryOptions(\n  'get',\n  '/items',\n  {},\n  {\n    ...itemQueryOptions,"
       },
       {
         "file": "playgrounds/core/guides/api-setup.tsx",

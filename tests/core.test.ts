@@ -1,4 +1,5 @@
 import { access } from 'node:fs/promises';
+import { getOwpApiSuccessMessage } from '@owp/core/utils';
 import { describe, expect, it } from 'vitest';
 import { coreCatalog, coreCategories, findCoreEntry } from '../src/playgrounds/core/catalog';
 import { createPlaygroundUrl, readPlaygroundRoute } from '../src/playgrounds/registry';
@@ -150,6 +151,29 @@ describe('Core Playground integration', () => {
     ).toBeUndefined();
     expect(
       readCodeLocation(new URLSearchParams('file=playgrounds/core/../../secret.ts&line=1'), 'core'),
+    ).toBeUndefined();
+  });
+});
+
+describe('Core success-message utility', () => {
+  it('keeps the server message intact only for the selected success code', () => {
+    const message = '  저장했습니다.\n';
+    expect(getOwpApiSuccessMessage({ resultCode: 'STATUS_1', resultMessage: message })).toBe(
+      message,
+    );
+    for (const response of [
+      undefined,
+      null,
+      [],
+      {},
+      { resultCode: 'STATUS_0', resultMessage: message },
+      { resultCode: 'STATUS_1', resultMessage: ' \n' },
+      { resultCode: 'STATUS_1', resultMessage: 1 },
+    ])
+      expect(getOwpApiSuccessMessage(response)).toBeUndefined();
+    expect(getOwpApiSuccessMessage({ resultCode: 'OK', resultMessage: '완료' }, 'OK')).toBe('완료');
+    expect(
+      getOwpApiSuccessMessage({ resultCode: 'STATUS_1', resultMessage: message }, 'OK'),
     ).toBeUndefined();
   });
 });

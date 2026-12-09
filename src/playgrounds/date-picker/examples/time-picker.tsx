@@ -204,9 +204,12 @@ export function IntegrationExample({ onData, onRecord }: IntegrationExampleProps
                 />
                 {disableFuture && (
                   <Typography variant="body2" color="text.secondary">
-                    {t('내일 날짜와 시간 {{dateTime}}을 입력해 보세요. 미래 날짜는 확정할 수 없습니다.', {
-                      dateTime: dayjs().add(1, 'day').format('YYYY-MM-DD [09:00:00]'),
-                    })}
+                    {t(
+                      '내일 날짜와 시간 {{dateTime}}을 입력해 보세요. 미래 날짜는 확정할 수 없습니다.',
+                      {
+                        dateTime: dayjs().add(1, 'day').format('YYYY-MM-DD [09:00:00]'),
+                      },
+                    )}
                   </Typography>
                 )}
               </div>

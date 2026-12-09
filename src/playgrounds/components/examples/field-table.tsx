@@ -106,7 +106,11 @@ export function ComponentsExample(props: ComponentsExampleProps) {
         title="제네릭 layout key와 공개 타입"
         description="OwpFieldTableProps의 두 번째 제네릭 인자는 layout의 key 후보입니다. 필드 props와 Section props 타입은 공개 import로 가져옵니다. 아래 코드는 설명용 문자열입니다."
       >
-        <CodeSnippet label="OwpFieldTableProps" code={fieldTableTypesSnippet} language="typescript" />
+        <CodeSnippet
+          label="OwpFieldTableProps"
+          code={fieldTableTypesSnippet}
+          language="typescript"
+        />
       </ExampleSection>
     </>
   );

@@ -17,7 +17,7 @@ export const interfaceKorean: Readonly<Record<string, string>> = {
     '파일 한 개 선택, 이미지 여러 개 선택, 버튼 비활성화 상태를 비교합니다.',
   '하위 화면을 늦게 표시하거나 바로 표시하고, resetKey로 초기화합니다.':
     '하위 컴포넌트를 지연 mount하거나 즉시 mount하고, resetKey로 초기화합니다.',
-  '입력란 늦게 표시하기': "입력 컴포넌트의 mount 지연",
+  '입력란 늦게 표시하기': '입력 컴포넌트의 mount 지연',
   '입력란 바로 표시하기': '입력 컴포넌트 즉시 mount',
   'defer를 켜면 입력란을 바로 만들지 않고 공통 대기열에서 나누어 준비합니다.':
     'defer를 켜면 입력 컴포넌트를 즉시 mount하지 않고 공통 batch queue에서 나누어 처리합니다.',

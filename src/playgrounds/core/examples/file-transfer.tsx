@@ -166,14 +166,11 @@ export function CoreExample({ onRecord, onData }: CoreExampleProps) {
         )}
         {requestInfo && (
           <Typography variant="body2">
-            {t(
-              'Authorization 헤더 {{bearer}} · URL의 TOKEN {{token}} · multipart {{multipart}}',
-              {
-                bearer: t(requestInfo.usesBearer ? '확인됨' : '확인되지 않음'),
-                token: t(requestInfo.hasTokenParameter ? '확인됨' : '확인되지 않음'),
-                multipart: t(requestInfo.multipart ? '확인됨' : '확인되지 않음'),
-              },
-            )}
+            {t('Authorization 헤더 {{bearer}} · URL의 TOKEN {{token}} · multipart {{multipart}}', {
+              bearer: t(requestInfo.usesBearer ? '확인됨' : '확인되지 않음'),
+              token: t(requestInfo.hasTokenParameter ? '확인됨' : '확인되지 않음'),
+              multipart: t(requestInfo.multipart ? '확인됨' : '확인되지 않음'),
+            })}
           </Typography>
         )}
         {mutation.isError && (

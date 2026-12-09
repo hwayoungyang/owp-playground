@@ -15,7 +15,7 @@ afterEach(() => {
 });
 
 describe('공개 Props 기본값의 실제 근거', () => {
-  it('검토한 DataGrid 버전과 세 구현 파일이 일치할 때만 export 기본값을 보완한다', () => {
+  it('검토한 DataGrid 버전과 네 구현 파일이 일치할 때만 export 기본값을 보완한다', () => {
     const root = mkdtempSync(join(tmpdir(), 'owp-verified-defaults-'));
     directories.push(root);
     const installed = fileURLToPath(new URL('../node_modules/@owp/datagrid/', import.meta.url));
@@ -26,7 +26,7 @@ describe('공개 Props 기본값의 실제 근거', () => {
     const declaredPackage: unknown = JSON.parse(
       readFileSync(join(installedRoot, 'package.json'), 'utf8'),
     );
-    const installedVersion = '4.3.3';
+    const installedVersion = '4.4.0';
     expect(declaredPackage).toMatchObject({ dependencies: { '@owp/datagrid': installedVersion } });
     expect(installedPackage).toMatchObject({ version: installedVersion });
     const expected = {
@@ -36,17 +36,25 @@ describe('공개 Props 기본값의 실제 근거', () => {
         saveMode: '"auto"',
       },
     };
-    const supportedVersions = ['4.3.2', installedVersion] as const;
-    expect(verifiedComponentDefaults(installedRoot, 'datagrid', installedVersion)).toEqual(expected);
+    const supportedVersions = [installedVersion] as const;
+    expect(verifiedComponentDefaults(installedRoot, 'datagrid', installedVersion)).toEqual(
+      expected,
+    );
     // 같은 기능 계약이어도 이전 버전의 index 지문을 새 버전으로 대체하지 않습니다.
-    for (const version of ['4.0.0', '4.0.1', '4.0.2', '4.0.3', '4.2.0'])
+    for (const version of ['4.0.0', '4.0.1', '4.0.2', '4.0.3', '4.2.0', '4.3.2', '4.3.3'])
       expect(verifiedComponentDefaults(installedRoot, 'datagrid', version), version).toEqual({});
     const packageRoot = join(root, 'node_modules/@owp/datagrid');
-    const files = ['dist/index.js', 'dist/chunks/C8z2ndwY.js', 'dist/chunks/COyRmcMd.js'];
+    const files = [
+      'dist/index.js',
+      'dist/chunks/C8z2ndwY.js',
+      'dist/chunks/Cxb60WWW.js',
+      'dist/chunks/CFdAvN1O.js',
+    ];
     const fingerprints = [
-      '346c3bd8a11decff217e16f396ba48baf17d797a5c0b6d2a6dceaa3c1a332228',
+      '174eea506053e48a1e05f06b5e93f95b1039bebd15b61d7604f77364625f6b8e',
       'de83161ff79c79adf5093200a3b857248ef5ad4cb15fe396c296ac1e68e90afd',
-      '3273e18e07abb024b1d2c97915f050b42345b7bd276d5b36e351fedf5732e5d9',
+      'c6f4e61e7151f6a3f9b637960057df479290686effd9a1838449beff83d57919',
+      '56bafbe28200487461afe7ccf0b04cc970d34f181e802c7633b348332386462c',
     ];
     expect(
       files.map((file) =>

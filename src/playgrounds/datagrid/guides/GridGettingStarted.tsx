@@ -51,7 +51,7 @@ export function GridGettingStarted({
           </p>
           <p>
             {t(
-              "getRowId를 지정하면 기본 strict는 중복 ID 오류를 표 안에 표시합니다. preserve는 중복 행도 모두 표시합니다. preserve 표에서 원본 ID 1과 2의 행을 선택하고 재조회하면 고유 ID 1의 선택은 유지되고 중복 ID 2에 속한 행의 선택은 해제됩니다.",
+              'getRowId를 지정하면 기본 strict는 중복 ID 오류를 표 안에 표시합니다. preserve는 중복 행도 모두 표시합니다. preserve 표에서 원본 ID 1과 2의 행을 선택하고 재조회하면 고유 ID 1의 선택은 유지되고 중복 ID 2에 속한 행의 선택은 해제됩니다.',
             )}
           </p>
           <GettingStartedGrid />

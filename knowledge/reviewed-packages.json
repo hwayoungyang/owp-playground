@@ -1,23 +1,23 @@
 {
   "@owp/core": {
-    "version": "11.2.2",
-    "declarationHash": "5efc321168f6e27509da490fb1be98141e736aea258228c83b10a017e67f4a44",
-    "runtimeHash": "a9068a773b72e2745b1b55d9e543567d67adb44a485578b2afc46cb11ee5b669"
+    "version": "11.3.0",
+    "declarationHash": "aa2ad3bac6c51ced2049f5c05df6b17e19b96ffb8e370a48f1b42be56467f551",
+    "runtimeHash": "84cd995fec9f96cb6c58f5dd432f2a256ece076c3f1e300647396c5818453e1a"
   },
   "@owp/datagrid": {
-    "version": "4.3.3",
-    "declarationHash": "371e048658c4b05549d34a469d234870aceb0f33c1817adda1735e552b077871",
-    "runtimeHash": "a22e661c04157bc42ff2a9c258bbe2b1c4e4eee5f5164a53cdd117a29ed85f73"
+    "version": "4.4.0",
+    "declarationHash": "55371324892e2ee53d0d7e9f6c1a39d824bf58537af6f6043b3a307ff65cd9a2",
+    "runtimeHash": "11fbac953e3032feefa05b21e08162aa916eaaf61a730564ffa3af56136b50ee"
   },
   "@owp/charts": {
-    "version": "7.0.4",
+    "version": "7.0.5",
     "declarationHash": "42cb14122175dc5f5c769936b1e427c8259f3716addd0d2d74575a501894a9f8",
-    "runtimeHash": "5720e823ed2028cf32dda99999bfdd91f25a7f0c9621567bc0a06d0f031d603b"
+    "runtimeHash": "e43cb0278f9ff11dc8cbf0405b8663b50443b65a6543664f5a6289295c6ed927"
   },
   "chart.js": {
-    "version": "4.6.2",
-    "declarationHash": "caa8e028fe41fd66bd104917051af67b9926a08d7fad45e43fcd0f367a7b5b12",
-    "runtimeHash": "54e3db609b09849fb606b15515a3df37549b2d63da0bd8667d0e409531b2852d"
+    "version": "4.6.3",
+    "declarationHash": "5773317d7ceec2bd033dbdff1448b12926bce29f7010cd91b7479bc7b8b85bd8",
+    "runtimeHash": "65cc45a05a7d75fa666d0a46642615813ddcfdf66e1258dd516cea62821e9720"
   },
   "react-chartjs-2": {
     "version": "5.3.1",

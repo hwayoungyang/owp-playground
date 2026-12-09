@@ -79,10 +79,15 @@ const itemQueryOptions = {
 } as const;
 
 // queryOptions에도 같은 검증 정책을 적용해 fetchQuery·prefetchQuery에서 재사용합니다.
-export const itemsQueryOptions = queryOptions('get', '/items', {}, {
-  ...itemQueryOptions,
-  select: (response) => response.resultData.map((item) => item.name),
-});
+export const itemsQueryOptions = queryOptions(
+  'get',
+  '/items',
+  {},
+  {
+    ...itemQueryOptions,
+    select: (response) => response.resultData.map((item) => item.name),
+  },
+);
 
 // 생성한 queryKey를 그대로 재사용합니다. prefix 무효화는 같은 init의 응답 정책도 포함합니다.
 export const itemsQueryKey = itemsQueryOptions.queryKey;
@@ -112,10 +117,15 @@ export function useItems() {
 
 // useApiQuery에 select를 직접 넘겨도 반환 타입은 string[] | undefined로 추론됩니다.
 export function useItemNames() {
-  return useApiQuery('get', '/items', {}, {
-    ...itemQueryOptions,
-    select: (response) => response.resultData.map((item) => item.name),
-  });
+  return useApiQuery(
+    'get',
+    '/items',
+    {},
+    {
+      ...itemQueryOptions,
+      select: (response) => response.resultData.map((item) => item.name),
+    },
+  );
 }
 
 // 기존 <Row> generic의 callback은 OwpApiListResponse<Row>를 받습니다.

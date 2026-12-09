@@ -167,25 +167,25 @@ describe('공개 API의 표시 문구', () => {
     );
   });
 
-  it.each([
-    'addRow 명령의 추가 후 스크롤 동작 설정',
-    'addRow 명령의 추가 후 스크롤 동작 설정.',
-  ])('행 추가 옵션의 화면 설명을 다듬고 패키지 주석을 보존한다: %s', async (description) => {
-    const entry = {
-      name: 'OwpDataGridAddRowOptions',
-      kind: 'type' as const,
-      modules: ['@owp/datagrid/types'],
-      description,
-    };
-    expect(formatApiDescription(description)).toBe(description);
-    expect(displayPublicDescription(entry, translate)).toBe(
-      'addRow로 행을 추가한 뒤 새 행으로 스크롤할지 설정합니다.',
-    );
-    await i18next.changeLanguage('en');
-    expect(displayPublicDescription(entry, translate)).toBe(
-      'Controls whether addRow scrolls to the newly inserted row.',
-    );
-  });
+  it.each(['addRow 명령의 추가 후 스크롤 동작 설정', 'addRow 명령의 추가 후 스크롤 동작 설정.'])(
+    '행 추가 옵션의 화면 설명을 다듬고 패키지 주석을 보존한다: %s',
+    async (description) => {
+      const entry = {
+        name: 'OwpDataGridAddRowOptions',
+        kind: 'type' as const,
+        modules: ['@owp/datagrid/types'],
+        description,
+      };
+      expect(formatApiDescription(description)).toBe(description);
+      expect(displayPublicDescription(entry, translate)).toBe(
+        'addRow로 행을 추가한 뒤 새 행으로 스크롤할지 설정합니다.',
+      );
+      await i18next.changeLanguage('en');
+      expect(displayPublicDescription(entry, translate)).toBe(
+        'Controls whether addRow scrolls to the newly inserted row.',
+      );
+    },
+  );
 
   it.each([
     [

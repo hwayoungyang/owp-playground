@@ -24,13 +24,11 @@ async function result(operation: () => Promise<Record<string, unknown>>) {
       structuredContent,
     };
   } catch (error) {
-    if (
-      !(
-        error instanceof CompanyKnowledgeError ||
-        error instanceof DistributionError ||
-        error instanceof z.ZodError
-      )
-    )
+    if (!(
+      error instanceof CompanyKnowledgeError ||
+      error instanceof DistributionError ||
+      error instanceof z.ZodError
+    ))
       throw error;
     const structuredContent = {
       schemaVersion: 1,

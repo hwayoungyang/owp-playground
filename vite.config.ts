@@ -103,7 +103,12 @@ export default defineConfig(async () => {
         '!/vitest.config.ts',
       ],
       plugins: ['typescript', 'unicorn', 'oxc', 'react', 'jsx-a11y'],
-      options: { denyWarnings: true, reportUnusedDisableDirectives: 'error' },
+      options: {
+        typeAware: false,
+        typeCheck: false,
+        denyWarnings: true,
+        reportUnusedDisableDirectives: 'error',
+      },
       rules: {
         'no-unused-vars': ['error', { args: 'none', ignoreRestSiblings: true }],
         'no-var': 'error',

@@ -27,6 +27,8 @@ export const coreFeatureCoverage = [
       'classifyOwpApiQueryError',
       'createOwpApiQueryRetry',
       'isOwpApiAuthError',
+      'getOwpApiSuccessMessage',
+      'showOwpApiSuccessMessage',
     ],
   },
   {

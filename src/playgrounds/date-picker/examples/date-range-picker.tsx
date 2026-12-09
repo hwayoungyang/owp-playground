@@ -47,7 +47,6 @@ function stringifyPickerValue(value: string | Date | undefined, format: string):
   return typeof value === 'string' ? value : formatDate(value, format);
 }
 
-
 export function formatWeekValue(value: string, toYearWeek: boolean): string {
   if (!value) return '';
   if (toYearWeek) {
@@ -78,7 +77,10 @@ export function IntegrationExample({ onData, onRecord }: IntegrationExampleProps
   const [useYearWeekValue, setUseYearWeekValue] = useState(true);
   const [disableFuture, setDisableFuture] = useState(false);
   const rangeOptions = { disableFuture } satisfies Pick<OwpDateRangePickerProps, 'disableFuture'>;
-  const weekOptions = { useYearWeekValue } satisfies Pick<OwpWeekDatePickerProps, 'useYearWeekValue'>;
+  const weekOptions = { useYearWeekValue } satisfies Pick<
+    OwpWeekDatePickerProps,
+    'useYearWeekValue'
+  >;
 
   const [rangeStart = '', rangeEnd = ''] = dateRange.split(',');
   const [monthStart = '', monthEnd = ''] = monthRange.split(',');
@@ -159,9 +161,12 @@ export function IntegrationExample({ onData, onRecord }: IntegrationExampleProps
 
         {disableFuture && (activeTab === 'date' || activeTab === 'range') && (
           <Typography variant="body2" color="text.secondary">
-            {t('내일 날짜 {{date}}를 입력하거나 달력에서 선택해 보세요. 미래 날짜는 확정할 수 없습니다.', {
-              date: dayjs().add(1, 'day').format(VALUE_DATE_FORMAT),
-            })}
+            {t(
+              '내일 날짜 {{date}}를 입력하거나 달력에서 선택해 보세요. 미래 날짜는 확정할 수 없습니다.',
+              {
+                date: dayjs().add(1, 'day').format(VALUE_DATE_FORMAT),
+              },
+            )}
           </Typography>
         )}
 

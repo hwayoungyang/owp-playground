@@ -30,13 +30,11 @@ async function result<T extends Record<string, unknown>>(operation: () => Promis
       structuredContent,
     };
   } catch (error) {
-    if (
-      !(
-        error instanceof KnowledgeError ||
-        error instanceof VersionArchiveError ||
-        error instanceof z.ZodError
-      )
-    )
+    if (!(
+      error instanceof KnowledgeError ||
+      error instanceof VersionArchiveError ||
+      error instanceof z.ZodError
+    ))
       throw error;
     const structuredContent = {
       schemaVersion: 1,

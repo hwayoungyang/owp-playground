@@ -104,12 +104,14 @@ export function ApiReference({
     ownerId &&
     installedPackage.entries.some((entry) => entry.id === ownerId)
   ) {
-    return (
-      <PublicApiWorkspace key={ownerId} packageId={installedPackage.id} symbol={ownerId} />
-    );
+    return <PublicApiWorkspace key={ownerId} packageId={installedPackage.id} symbol={ownerId} />;
   }
   return (
-    <section className="workspace api-workspace" aria-label={t('API 문서')} aria-busy={!dataset && !failed}>
+    <section
+      className="workspace api-workspace"
+      aria-label={t('API 문서')}
+      aria-busy={!dataset && !failed}
+    >
       <div className="workspace-heading">
         <h1>{t('API 문서')}</h1>
         <p>{t('공개 API의 타입과 동작을 살펴보고 사용 예제를 확인합니다.')}</p>

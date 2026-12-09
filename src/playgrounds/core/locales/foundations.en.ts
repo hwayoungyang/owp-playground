@@ -2,34 +2,27 @@ export const foundationEnglish: Readonly<Record<string, string>> = {
   '첫 알림과 표시 위치': 'First notification and placement',
   '하위 컴포넌트가 useFeedback으로 받은 notify를 첫 Effect에서 호출하면 현재 SnackbarProvider에 표시됩니다. Core의 기본 위치는 상단 중앙이며, 아래 예제는 snackbarProviderProps.anchorOrigin으로 상단 왼쪽을 지정합니다. 다이얼로그 상태 관리 예제에서 두 Provider의 위치와 재마운트 후 첫 알림을 비교할 수 있습니다. Snackbar를 끄거나 OwpDialogsProvider만 사용하는 경우 상위 feedback이 있으면 이를 따르고, 없으면 로컬 Snackbar를 사용합니다.':
     'A descendant can call the notify function from useFeedback in its first effect. The current SnackbarProvider displays the message. Core defaults to top center. The example below explicitly selects top left using snackbarProviderProps.anchorOrigin. In the dialog example, compare the two providers and remount them to see the first notification again. With Snackbar disabled or OwpDialogsProvider alone, notifications use the parent feedback context if present and a local Snackbar otherwise.',
-  '연속 네트워크 실패':
-    'Repeated network failure',
-  '오류 분류: {{kind}}':
-    'Error classification: {{kind}}',
+  '연속 네트워크 실패': 'Repeated network failure',
+  '오류 분류: {{kind}}': 'Error classification: {{kind}}',
   'Message.요청을 완료하지 못했습니다. 연결 상태와 처리 결과를 확인해 주세요.':
     'Could not complete the request. Check your connection and the result.',
   '네트워크 오류는 최대 두 번, 응답 검증 오류는 한 번 재시도합니다. HTTP·인증 오류와 취소는 재시도하지 않습니다. 재시도 대기 중 조회 취소를 누르면 다음 시도를 중단합니다.':
     'Network failures retry up to twice. Response validation failures retry once. HTTP errors, authentication errors, and cancellations do not retry. Cancel the query during the retry delay to prevent the next attempt.',
   'HTTP 404의 화면 안내는 공통 문구를 사용합니다. 호출부가 받은 상세 메시지·HTTP 상태는 데이터와 이벤트 탭에서 확인할 수 있습니다.':
     'HTTP 404 shows a common message in the preview. The Data and Events tabs show the detailed message and HTTP status received by the caller.',
-  '쉼표와 공백이 있는 ID':
-    'ID with a comma and spaces',
-  '단일 ID: {{id}} · 선택 라벨: {{label}}':
-    'Single ID: {{id}} · Selected label: {{label}}',
-  '오류 분류와 재시도':
-    'Error classification and retries',
+  '쉼표와 공백이 있는 ID': 'ID with a comma and spaces',
+  '단일 ID: {{id}} · 선택 라벨: {{label}}': 'Single ID: {{id}} · Selected label: {{label}}',
+  '오류 분류와 재시도': 'Error classification and retries',
   'classifyOwpApiQueryError는 쿼리 오류를 http·network·validation·unknown으로 구분합니다. createOwpApiQueryRetry는 네트워크에 두 번, 응답 검증에 한 번의 재시도를 허용합니다. 그 외에는 fallback: false를 적용하고 인증 오류·CancelledError·AbortError는 분류 결과와 관계없이 먼저 제외합니다. 횟수는 현재 조회의 전체 실패 횟수를 기준으로 계산하며, 조회 취소는 같은 queryKey의 요청과 재시도 대기를 중단합니다.':
     'classifyOwpApiQueryError distinguishes http, network, validation, and unknown failures. createOwpApiQueryRetry allows two network retries and one validation retry. Other errors use fallback: false, and authentication errors, CancelledError, and AbortError are excluded before classification can affect retries. Limits apply to the total failures in the current query. Cancelling the query stops the request and pending retries for the same queryKey.',
   'API 요청에서 Query·owp를 선택하고 validateResponse 검증을 켜 주세요. 연속 네트워크 실패는 최초 시도를 포함해 세 번, 연속 검증 실패는 두 번 뒤 종료합니다. 빈 목록 1회 후 정상은 두 번째 시도에 성공합니다. 인증 오류 응답·AbortError 발생과 HTTP 404는 한 번으로 종료합니다. HTTP 404의 상세 메시지와 상태는 데이터·이벤트 탭에서, 공통 안내는 예제 화면에서 확인할 수 있습니다.':
     'In API requests, choose Query and owp and enable validateResponse validation. Repeated network failure ends after three attempts, and repeated validation failure ends after two. An empty list followed by a valid response succeeds on the second attempt. Authentication errors, AbortError, and HTTP 404 stop after one attempt. The Data and Events tabs show the detailed HTTP 404 message and status. The preview shows a common message.',
   'HTTP 실패 시 기본 오류 알림에는 공통 안내가 표시됩니다. 호출부에는 서버 상세 메시지와 status·statusText·responseData를 가진 Error가 전달됩니다. classifyOwpApiQueryError의 http 결과에서도 상태 코드와 상태 문구를 확인할 수 있습니다. 인증 오류는 공통 알림 대신 인증 callback으로 처리합니다. 수동 mutation은 HTTP 실패를 호출부에 전달하며 자동 안내와 인증 처리를 생략합니다.':
     'The default HTTP error notification uses a common message. The caller receives an Error with the server detail, status, statusText, and responseData. The http classification also includes the status code and status text. Authentication errors invoke the auth callback. Manual mutations propagate HTTP failures and omit automatic notifications and authentication handling.',
-  'select와 queryOptions 공유':
-    'select and shared queryOptions',
+  'select와 queryOptions 공유': 'select and shared queryOptions',
   'OpenAPI 응답의 resultData에서 이름만 고르면 hook의 data는 string[] | undefined로 추론됩니다. 같은 queryOptions를 useQuery·fetchQuery·prefetchQuery에 전달하고, 반환된 queryKey로 getQueryData와 무효화를 연결합니다. select는 hook에서 보는 값만 변환하므로 fetchQuery와 cache에는 원본 응답 전체가 남습니다.':
     'Selecting only the names from an OpenAPI response gives the hook data the inferred type string[] | undefined. Pass the same queryOptions to useQuery, fetchQuery, and prefetchQuery. Reuse its queryKey to read or invalidate the cache. select transforms the hook result; fetchQuery and the cache retain the complete response.',
-  '세션 전환과 요청 전송':
-    'Session changes and request transport',
+  '세션 전환과 요청 전송': 'Session changes and request transport',
   'Core 인증 흐름에서 세션이 바뀌면 이전 세션의 API 요청과 캐시를 정리합니다. 사용자별 페이지 권한 예제에서 샘플 조회를 저장한 뒤 사용자를 바꿔 확인할 수 있습니다. Core 밖에서 getAccessToken의 반환값만 교체하는 앱은 캐시 수명을 직접 관리합니다. 파일 업로드 예제는 예제 전용 fetch에서 Authorization 헤더, URL의 TOKEN 제거, FormData 필드와 파일을 보여 줍니다. 브라우저가 multipart boundary를 설정하도록 Content-Type을 생략합니다.':
     'When the session changes, the Core authentication flow clears API requests and cache entries from the previous session. Cache a sample query and switch users in the Page permissions by user example. Apps that only replace the value returned by getAccessToken outside Core manage their own cache lifetime. The File upload example intercepts the request to show the Authorization header, TOKEN removal from the URL, and preserved FormData fields and files. Omit Content-Type so the browser can set the multipart boundary.',
   'validateResponse 검증': 'Validate with validateResponse',

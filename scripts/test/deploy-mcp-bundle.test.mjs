@@ -22,7 +22,7 @@ test('Given a clean stable bundle, When prepared, Then private copies and every 
   await writeFile(path.join(fixture.bundle, 'app.tar.gz'), 'changed after freezing');
   assert.equal(sha256(await readFile(path.join(prepared.directory, 'app.tar.gz'))), prepared.metadata.files['app.tar.gz'].sha256);
 });
-for (const mutation of ['forged-hash', 'draft', 'dirty', 'wrong-comment', 'missing-cli', 'changed-manifest', 'unsupported-node-engine']) {
+for (const mutation of ['forged-hash', 'draft', 'dirty', 'wrong-comment', 'missing-cli', 'changed-manifest', 'unsupported-node-engine', 'unsupported-package-manager']) {
   test(`Given ${mutation}, When preparing the bundle, Then validation fails before networking`, async (t) => {
     const fixture = await mcpFixture(t);
     const release = JSON.parse(await readFile(path.join(fixture.bundle, 'release.json')));
@@ -35,16 +35,16 @@ for (const mutation of ['forged-hash', 'draft', 'dirty', 'wrong-comment', 'missi
       release.files['app.tar.gz'] = { bytes: bytes.length, sha256: sha256(bytes) };
     }
     if (mutation === 'changed-manifest') release.packages[0].version = '9.0.0';
-    if (mutation === 'unsupported-node-engine') {
+    if (mutation === 'unsupported-node-engine' || mutation === 'unsupported-package-manager') {
       const entries = fixture.sourceEntries.map((entry) => entry.name === 'package.json'
-        ? { ...entry, content: JSON.stringify({ ...JSON.parse(entry.content), engines: { node: '^24.22.3' } }) }
+        ? { ...entry, content: JSON.stringify({ ...JSON.parse(entry.content), ...(mutation === 'unsupported-node-engine' ? { engines: { node: '^24.22.3' } } : { packageManager: 'pnpm@99.0.0' }) }) }
         : entry);
       const bytes = tarBytes(entries, release.head);
       await writeFile(path.join(fixture.bundle, 'app.tar.gz'), bytes);
       release.files['app.tar.gz'] = { bytes: bytes.length, sha256: sha256(bytes) };
     }
     await writeFixtureMetadata(fixture.bundle, release);
-    await assert.rejects(prepareMcpBundle(fixture.bundle), mutation === 'unsupported-node-engine' ? /engines\.node/ : undefined);
+    await assert.rejects(prepareMcpBundle(fixture.bundle), mutation === 'unsupported-node-engine' ? /engines\.node/ : mutation === 'unsupported-package-manager' ? /packageManager/ : undefined);
   });
 }
 for (const [name, entries] of [
@@ -68,8 +68,10 @@ test('Given a symlink bundle directory, When preparing, Then the link is rejecte
   await assert.rejects(prepareMcpBundle(target), /디렉터리/);
 });
 
-test('creates and reuses a bundle from the exact clean Git commit and preserves tampered prior material', async (t) => {
+for (const packageManager of ['pnpm@12.16.1', 'pnpm@12.26.0']) test(`creates and reuses a bundle from the exact clean Git commit with ${packageManager} and preserves tampered prior material`, async (t) => {
   const fixture = await mcpFixture(t);
+  fixture.sourceEntries = fixture.sourceEntries.map((entry) => entry.name === 'package.json'
+    ? { ...entry, content: JSON.stringify({ ...JSON.parse(entry.content), packageManager }) } : entry);
   const repoRoot = path.join(fixture.root, 'source');
   await mkdir(repoRoot);
   for (const entry of fixture.sourceEntries) {
@@ -91,6 +93,8 @@ test('creates and reuses a bundle from the exact clean Git commit and preserves 
   const options = { repoRoot, archiveRoot, releaseId, outputRoot: path.join(fixture.root, 'output') };
   const directory = await createMcpDeploymentBundle(options);
   assert.deepEqual((await readdir(directory)).sort(), ['SHA256SUMS', 'app.tar.gz', 'archive.tar.gz', 'release.json']);
+  const sourceTar = inspectMcpTar(await readFile(path.join(directory, 'app.tar.gz')));
+  assert.equal(JSON.parse(sourceTar.entries.find((entry) => entry.name === 'package.json').content).packageManager, packageManager);
   assert.equal(await createMcpDeploymentBundle(options), directory);
   const verified = await prepareMcpBundle(directory);
   t.after(verified.cleanup);

@@ -9,11 +9,7 @@ import {
   TextField,
 } from '@mui/material';
 import { OwpDialogsProvider } from '@owp/components/feedback';
-import {
-  useDialogOpenFocusCleanup,
-  useOwpDialogs,
-  useOwpTranslation,
-} from '@owp/components/hooks';
+import { useDialogOpenFocusCleanup, useOwpDialogs, useOwpTranslation } from '@owp/components/hooks';
 import type { DialogProps } from '@owp/components/types';
 import { ExampleResult, useExampleData, type SectionObserver } from './components/hook-observation';
 import type { ComponentsExampleProps } from '../model/types';
@@ -88,10 +84,12 @@ function FocusSample({
 }
 type ManagedCloseResult = 'entered-before-close' | 'entered-after-close';
 
-function ManagedFocusDialog({ open: requested, onClose, onEntered, payload }: DialogProps<
-  { readonly record: (event: string) => void },
-  ManagedCloseResult
->) {
+function ManagedFocusDialog({
+  open: requested,
+  onClose,
+  onEntered,
+  payload,
+}: DialogProps<{ readonly record: (event: string) => void }, ManagedCloseResult>) {
   const { t } = useOwpTranslation();
   const titleId = useId();
   const open = useDialogOpenFocusCleanup(requested);
@@ -112,7 +110,13 @@ function ManagedFocusDialog({ open: requested, onClose, onEntered, payload }: Di
   }
 
   return (
-    <Dialog open={open} aria-labelledby={titleId} onClose={() => void onClose()} fullWidth maxWidth="xs">
+    <Dialog
+      open={open}
+      aria-labelledby={titleId}
+      onClose={() => void onClose()}
+      fullWidth
+      maxWidth="xs"
+    >
       <DialogTitle id={titleId}>{t('Dialog 열기 완료 전달')}</DialogTitle>
       <DialogActions>
         <Button onClick={completeBeforeClose}>{t('열기 완료 후 닫기')}</Button>
@@ -134,9 +138,13 @@ function ManagedFocusSample({ id, report, onRecord }: SectionObserver) {
       onRecord(`${id}.${event}`, event);
     };
     record('open');
-    const result = await dialogs.open(ManagedFocusDialog, { record }, {
-      onEntered: () => record('consumer.onEntered'),
-    });
+    const result = await dialogs.open(
+      ManagedFocusDialog,
+      { record },
+      {
+        onEntered: () => record('consumer.onEntered'),
+      },
+    );
     record('closed');
     setEvents(nextEvents);
     report(id, { result, events: nextEvents });
@@ -144,7 +152,9 @@ function ManagedFocusSample({ id, report, onRecord }: SectionObserver) {
 
   return (
     <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
-      <Button variant="outlined" onClick={() => void request()}>{t('Dialog 열기')}</Button>
+      <Button variant="outlined" onClick={() => void request()}>
+        {t('Dialog 열기')}
+      </Button>
       <ExampleResult value={{ events }} />
     </Stack>
   );

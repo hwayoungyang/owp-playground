@@ -24,7 +24,7 @@
     "test:deploy:mcp": "node --experimental-strip-types --test scripts/test/deploy-mcp*.test.mjs",
     "preview": "vp preview --host 127.0.0.1 --open",
     "typecheck": "tsc --noEmit",
-    "check": "vp check && pnpm check:assets",
+    "check": "pnpm typecheck && vp check && pnpm check:assets",
     "test": "vp test run && node --test scripts/test/*.test.mjs",
     "test:browser": "node scripts/verify.mjs",
     "test:locales": "node scripts/verify-locales.mjs",
@@ -37,7 +37,7 @@
     "lint": "vp lint && pnpm check:assets",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
-    "check:assets": "biome lint ."
+    "check:assets": "biome lint src tests *.json index.html"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -46,12 +46,12 @@
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
-    "@mui/material": "^9.5.0",
-    "@mui/system": "^9.5.0",
-    "@owp/charts": "7.0.4",
+    "@mui/material": "^9.6.0",
+    "@mui/system": "^9.6.0",
+    "@owp/charts": "7.0.5",
     "@owp/components": "5.1.1",
-    "@owp/core": "11.2.2",
-    "@owp/datagrid": "4.3.3",
+    "@owp/core": "11.3.0",
+    "@owp/datagrid": "4.4.0",
     "@owp/date-picker": "3.2.1",
     "@owp/excel": "4.0.3",
     "@owp/pdf": "4.0.2",
@@ -63,8 +63,8 @@
     "luxon": "^3.7.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.91.0",
-    "react-router-dom": "^7.18.4",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^7.18.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -76,7 +76,7 @@
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
+    "@vitejs/plugin-react": "^6.3.1",
     "jsonc-parser": "^3.3.1",
     "lighthouse": "^13.6.0",
     "playwright": "^1.64.1",
@@ -85,11 +85,11 @@
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "typescript-compiler-api": "npm:@typescript/typescript6@6.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.1",
-    "vite-plus": "1.5.1",
-    "vitest": "5.1.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0",
+    "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.26.0",
   "devEngines": {
     "runtime": {
       "name": "node",

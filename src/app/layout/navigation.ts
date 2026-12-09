@@ -115,7 +115,9 @@ export function buildNavigationModel({
           api:
             playground.id === 'components'
               ? entry.api
-              : exampleApiLinks(playground.id, entry.id, entry.api).map((reference) => reference.label),
+              : exampleApiLinks(playground.id, entry.id, entry.api).map(
+                  (reference) => reference.label,
+                ),
           description: entry.description,
         }));
       return {

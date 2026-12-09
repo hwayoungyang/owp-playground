@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owners": {
     "@owp/datagrid": {
-      "version": "4.3.3",
+      "version": "4.4.0",
       "dependencies": {
         "@owp/components": {
           "version": "5.1.1",
@@ -32,7 +32,7 @@
       }
     },
     "@owp/charts": {
-      "version": "7.0.4",
+      "version": "7.0.5",
       "dependencies": {
         "@owp/components": {
           "version": "5.1.1",
@@ -47,7 +47,7 @@
       }
     },
     "@owp/core": {
-      "version": "11.2.2",
+      "version": "11.3.0",
       "dependencies": {
         "@owp/components": {
           "version": "5.1.1",

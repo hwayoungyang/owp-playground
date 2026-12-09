@@ -101,6 +101,7 @@ sortModel·filterModel은 외부 제어가 가능하며 sortingMode·filteringMo
       'OwpDataGridProps.getRowId',
       'OwpDataGridColumn',
       'createDataGridRows',
+      'filterRowsByIds',
     ],
     [
       'getting-started',
@@ -124,6 +125,8 @@ OwpDataGridRef는 OwpDataGridApi의 타입 alias이며 두 방식의 메서드 �
 getRowId는 정렬·필터·편집 후에도 유지되는 ID를 반환해야 함. 화면 순서나 사용자가 바꾸는 순번을 ID로 사용하지 않음. ID 없는 조회 데이터에는 createDataGridRows를 적용하고, 같은 조회 snapshot의 ID를 렌더마다 다시 만들지 않음.
 
 createDataGridRows는 각 row의 shallow copy를 생성. 중복 identity의 occurrence와 identity가 없는 row의 index fallback은 같은 입력 순서에서만 안정적이므로, 재정렬·재조회 후에도 같은 업무 항목을 연결해야 한다면 고유한 identity를 제공.
+
+@owp/datagrid/utils의 filterRowsByIds(rows, rowIds, getRowId)는 지정한 ID에 해당하는 행을 원본 rows 순서로 반환한다. 선택 ID의 순서로 재정렬하지 않으며 숫자 ID와 문자열 ID를 구분한다. 반환 배열은 새 배열이지만 각 행의 객체 참조는 유지하고 원본 배열과 행은 수정하지 않는다.
 
 정적인 columns·layout·숫자 및 날짜 설정은 모듈 상수로 관리하고, 화면 상태에 의존하는 설정만 useMemo로 구성. 설정 파일은 해당 업무나 컴포넌트에서 관리. 특정 앱의 업무 코드·디렉터리 이름은 패키지의 필수 계약이 아님.
 

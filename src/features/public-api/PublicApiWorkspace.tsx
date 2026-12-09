@@ -27,9 +27,7 @@ type PackageViewProps =
 export function PublicApiPackageView({ data, symbol }: PackageViewProps) {
   const { t, i18n } = useOwpTranslation();
   const entry = symbol === null ? undefined : data.entries.find((entry) => entry.id === symbol);
-  const title = symbol
-    ? (entry?.label ?? entry?.name ?? t('API를 찾을 수 없습니다.'))
-    : 'API 문서';
+  const title = symbol ? (entry?.label ?? entry?.name ?? t('API를 찾을 수 없습니다.')) : 'API 문서';
   return (
     <section className="workspace components-api public-api-workspace" aria-label={t('API 문서')}>
       <WorkspaceHeading

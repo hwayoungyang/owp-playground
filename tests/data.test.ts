@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { filterRowsByIds } from '@owp/datagrid/utils';
 import {
   createNestedTree,
   createTasks,
@@ -62,5 +63,18 @@ describe('simulated server processing', () => {
     const pending = queryTasks([], [], controller.signal);
     controller.abort();
     expect(await pending).toEqual([]);
+  });
+});
+
+describe('DataGrid row ID filtering', () => {
+  it('preserves source order and row references while distinguishing ID types', () => {
+    const rows = [{ id: 1 }, { id: '1' }, { id: 2 }];
+    const selected = filterRowsByIds(rows, [2, '1', '1', 'missing'], (row) => row.id);
+    expect(selected).toEqual([rows[1], rows[2]]);
+    expect(selected[0]).toBe(rows[1]);
+    expect(selected[1]).toBe(rows[2]);
+    expect(selected).not.toBe(rows);
+    expect(rows.map((row) => row.id)).toEqual([1, '1', 2]);
+    expect(filterRowsByIds(rows, [], (row) => row.id)).toEqual([]);
   });
 });

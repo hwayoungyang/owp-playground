@@ -16,10 +16,7 @@ export function ComponentsExample(props: ComponentsExampleProps) {
     { value: 'inactive', label: t('미사용') },
     { value: 'locked', label: t('선택 불가'), disabled: true },
   ];
-  const singleOptions = [
-    ...options,
-    { value: 'north, team 1', label: t('쉼표, 공백 포함 항목') },
-  ];
+  const singleOptions = [...options, { value: 'north, team 1', label: t('쉼표, 공백 포함 항목') }];
 
   function renderSelection(value: string) {
     const label = singleOptions.find((option) => option.value === value)?.label;

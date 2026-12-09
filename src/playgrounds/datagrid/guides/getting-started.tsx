@@ -53,7 +53,11 @@ export function GettingStartedGrid() {
 
   return (
     <Stack spacing={2}>
-      <Button sx={{ alignSelf: 'flex-start' }} variant="outlined" onClick={() => setRows([...apiRows])}>
+      <Button
+        sx={{ alignSelf: 'flex-start' }}
+        variant="outlined"
+        onClick={() => setRows([...apiRows])}
+      >
         {t('같은 데이터로 재조회')}
       </Button>
       <Stack spacing={1}>
@@ -71,11 +75,15 @@ export function GettingStartedGrid() {
         />
       </Stack>
       <Stack spacing={1}>
-        <Typography component="h3" variant="subtitle2">getRowId · strict</Typography>
+        <Typography component="h3" variant="subtitle2">
+          getRowId · strict
+        </Typography>
         <OwpDataGrid {...readOnlyProps} getRowId={getRowId} aria-label="getRowId · strict" />
       </Stack>
       <Stack spacing={1}>
-        <Typography component="h3" variant="subtitle2">getRowId · preserve</Typography>
+        <Typography component="h3" variant="subtitle2">
+          getRowId · preserve
+        </Typography>
         <Typography variant="body2" role="status">
           {t('선택: {{count}}개 행', { count: preservedSelectionCount })}
         </Typography>

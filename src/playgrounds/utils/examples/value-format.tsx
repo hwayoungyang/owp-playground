@@ -35,7 +35,10 @@ import {
 // 같은 초기값으로 병합합니다. 두 결과의 quantity는 런타임에서 모두 문자열 "85"입니다.
 const stringQuantityInitialValues = serverPayloadPresets.numericString.payload;
 const legacyStringQuantity = getFormDefaultValues(defaultFormTarget, stringQuantityInitialValues);
-const typedStringQuantity = getTypedFormDefaultValues(defaultFormTarget, stringQuantityInitialValues);
+const typedStringQuantity = getTypedFormDefaultValues(
+  defaultFormTarget,
+  stringQuantityInitialValues,
+);
 
 type LegacyQuantity = typeof legacyStringQuantity.quantity; // number
 type TypedQuantity = typeof typedStringQuantity.quantity; // number | "85"

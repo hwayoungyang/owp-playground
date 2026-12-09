@@ -47,8 +47,9 @@ describe('설치된 Components 공개 API projection', () => {
     expect(data.entries).toHaveLength(50);
     for (const { group, catalog, count } of groups) {
       const typeNames = new Set<string>(fieldTableTypes);
-      const names = [...new Set(catalog.flatMap((item) => item.api))]
-        .filter((name) => !typeNames.has(name));
+      const names = [...new Set(catalog.flatMap((item) => item.api))].filter(
+        (name) => !typeNames.has(name),
+      );
       expect(names).toHaveLength(count);
       expect(
         data.entries

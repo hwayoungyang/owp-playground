@@ -8,7 +8,10 @@ export const gridSourcePolicy = {
 
 export function getGridSourcePolicy(id: GridExampleId): SourcePolicy {
   if (id === 'large-data') {
-    return { ...gridSourcePolicy, roots: ['runtime/GridToolbar.tsx', 'runtime/useGridController.ts'] };
+    return {
+      ...gridSourcePolicy,
+      roots: ['runtime/GridToolbar.tsx', 'runtime/useGridController.ts'],
+    };
   }
   return gridSourcePolicy;
 }

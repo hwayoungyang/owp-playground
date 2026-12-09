@@ -164,8 +164,10 @@ export async function prepareMcpBundle(bundleDirectory, options = {}) {
     const nodeRange = project.engines?.node;
     const supportsDeploymentNode = typeof nodeRange === 'string' && nodeRange.split('||').some((branch) =>
       ['24.22.1', '^24.22.1'].includes(branch.trim()));
-    if (project.packageManager !== 'pnpm@12.16.1' || !supportsDeploymentNode) {
-      throw new Error('source의 engines.node에서 서버 Node 24.22.1 지원과 packageManager에서 pnpm 12.16.1을 확인할 수 없습니다.');
+    // 소스의 개발 도구 버전과 별도로 서버 runtime은 pnpm 12.16.1에 고정합니다.
+    const supportsSourcePackageManager = ['pnpm@12.16.1', 'pnpm@12.26.0'].includes(project.packageManager);
+    if (!supportsSourcePackageManager || !supportsDeploymentNode) {
+      throw new Error('source의 engines.node에서 서버 Node 24.22.1 지원과 packageManager의 허용 버전(pnpm 12.16.1 또는 12.26.0)을 확인할 수 없습니다.');
     }
     await extractMcpTar(inspectMcpTar(frozen['archive.tar.gz']), path.join(directory, 'archive'));
     const archive = await validateMcpArchive(path.join(directory, 'archive'), metadata);

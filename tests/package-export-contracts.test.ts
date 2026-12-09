@@ -87,3 +87,32 @@ describe('installed package export contracts', () => {
     }
   });
 });
+
+describe('new Core and DataGrid utility contracts', () => {
+  it.each([
+    ['@owp/core:getOwpApiSuccessMessage', '@owp/core/utils', 'core', '@owp/core:guide.setup'],
+    ['@owp/core:showOwpApiSuccessMessage', '@owp/core/utils', 'core', '@owp/core:guide.setup'],
+    [
+      '@owp/datagrid:filterRowsByIds',
+      '@owp/datagrid/utils',
+      'datagrid',
+      '@owp/datagrid:guide.connection',
+    ],
+  ])(
+    'connects %s to its installed version, public import and guide',
+    (id, module, packageId, guideId) => {
+      const record = recordsById.get(id);
+      const manifest =
+        packageId === 'core'
+          ? projectPackage.dependencies['@owp/core']
+          : projectPackage.dependencies['@owp/datagrid'];
+      expect(record).toMatchObject({
+        kind: 'function',
+        packageVersion: manifest,
+        imports: [module],
+      });
+      expect(record?.description).toBeTruthy();
+      expect(record?.guideIds).toContain(guideId);
+    },
+  );
+});
