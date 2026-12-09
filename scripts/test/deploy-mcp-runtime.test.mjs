@@ -11,7 +11,7 @@ const preflightUrl = new URL('../deploy-mcp-preflight.mjs', import.meta.url).hre
 const remoteUrl = new URL('../deploy-mcp-remote.mjs', import.meta.url).href;
 const installed = { command: 'pnpm', prefix: [], version: '12.16.1' };
 const cached = { command: 'corepack', prefix: ['pnpm@12.16.1'], version: '12.16.1' };
-const installArgs = ['install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--config.manage-package-manager-versions=false'];
+const installArgs = ['install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--pm-on-fail=ignore'];
 
 async function runtimeFixture(t, candidates) {
   const root = await realpath(await mkdtemp(path.join(tmpdir(), 'owp-mcp-runtime-')));
@@ -25,12 +25,13 @@ async function runtimeFixture(t, candidates) {
   await writeFile(path.join(unrelated, '.npmrc'), 'manage-package-manager-versions=true\n');
   await writeFile(path.join(app, 'package.json'), JSON.stringify({ packageManager: 'pnpm@99.0.0' }));
   await writeFile(path.join(app, '.npmrc'), 'manage-package-manager-versions=true\n');
+  await writeFile(path.join(app, 'pnpm-workspace.yaml'), 'pmOnFail: download\n');
   for (const [command, candidate] of Object.entries(candidates)) {
     const file = path.join(bin, command);
     await writeFile(file, `#!${process.execPath}
 import { appendFileSync } from 'node:fs';
 const args = process.argv.slice(2);
-appendFileSync(${JSON.stringify(log)}, JSON.stringify({ command: ${JSON.stringify(command)}, args, cwd: process.cwd(), env: { NODE_ENV: process.env.NODE_ENV, COREPACK_ENABLE_NETWORK: process.env.COREPACK_ENABLE_NETWORK, COREPACK_ENABLE_PROJECT_SPEC: process.env.COREPACK_ENABLE_PROJECT_SPEC, npm_config_manage_package_manager_versions: process.env.npm_config_manage_package_manager_versions } }) + '\\n');
+appendFileSync(${JSON.stringify(log)}, JSON.stringify({ command: ${JSON.stringify(command)}, args, cwd: process.cwd(), env: { NODE_ENV: process.env.NODE_ENV, COREPACK_ENABLE_NETWORK: process.env.COREPACK_ENABLE_NETWORK, COREPACK_ENABLE_PROJECT_SPEC: process.env.COREPACK_ENABLE_PROJECT_SPEC, pnpm_config_pm_on_fail: process.env.pnpm_config_pm_on_fail } }) + '\\n');
 if (${JSON.stringify(candidate.fail ?? false)}) process.exit(2);
 if (args.at(-1) === '--version') process.stdout.write(${JSON.stringify(candidate.version ?? '12.16.1')});
 else if (!args.includes('install')) process.exit(3);
@@ -42,7 +43,7 @@ import { selectMcpPackageManager } from ${JSON.stringify(preflightUrl)};
 import { installMcpDependencies } from ${JSON.stringify(remoteUrl)};
 if (${JSON.stringify(operation)} === 'select') console.log(JSON.stringify(await selectMcpPackageManager()));
 else await installMcpDependencies(${JSON.stringify(app)}, ${JSON.stringify(selection)});
-`], { cwd: unrelated, env: { ...process.env, PATH: bin, COREPACK_ENABLE_NETWORK: '1', COREPACK_ENABLE_PROJECT_SPEC: '1', npm_config_manage_package_manager_versions: 'true' }, encoding: 'utf8' });
+`], { cwd: unrelated, env: { ...process.env, PATH: bin, COREPACK_ENABLE_NETWORK: '1', COREPACK_ENABLE_PROJECT_SPEC: '1', pnpm_config_pm_on_fail: 'download' }, encoding: 'utf8' });
   const calls = async () => {
     try { return (await readFile(log, 'utf8')).trim().split('\n').filter(Boolean).map((line) => JSON.parse(line)); }
     catch (error) { if (error.code === 'ENOENT') return []; throw error; }
@@ -67,7 +68,7 @@ for (const [name, candidates, expected, commands] of [
     assert.equal(call.cwd, '/');
     assert.equal(call.env.COREPACK_ENABLE_NETWORK, '0');
     assert.equal(call.env.COREPACK_ENABLE_PROJECT_SPEC, '0');
-    assert.equal(call.env.npm_config_manage_package_manager_versions, 'false');
+    assert.equal(call.env.pnpm_config_pm_on_fail, 'ignore');
   }
 });
 
@@ -105,7 +106,7 @@ for (const [name, candidates, selection] of [
   assert.equal(calls[1].command, selection.command);
   assert.deepEqual(calls[1].args, [...selection.prefix, ...installArgs]);
   assert.equal(calls[1].cwd, fixture.app);
-  assert.deepEqual(calls[1].env, { NODE_ENV: 'production', COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_PROJECT_SPEC: '0', npm_config_manage_package_manager_versions: 'false' });
+  assert.deepEqual(calls[1].env, { NODE_ENV: 'production', COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_PROJECT_SPEC: '0', pnpm_config_pm_on_fail: 'ignore' });
 });
 
 test('Given an approved runtime from locked preflight, When installation runs, Then it uses that runtime without selecting a different candidate', async (t) => {

@@ -163,7 +163,7 @@ test('Given only a cached Corepack process shim on PATH, When dependencies insta
   try { await installMcpDependencies(fixture.bundle); }
   finally { process.env.PATH = previous; }
   const call = JSON.parse(await readFile(output, 'utf8'));
-  assert.deepEqual(call.args, ['pnpm@12.16.1', 'install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--config.manage-package-manager-versions=false']);
+  assert.deepEqual(call.args, ['pnpm@12.16.1', 'install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--pm-on-fail=ignore']);
   assert.equal(call.cwd, fixture.bundle);
   assert.equal(call.network, '0');
 });

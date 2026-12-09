@@ -29,9 +29,9 @@ async function fixture(t) {
   t.after(() => rm(directory, { recursive: true, force: true }));
   const app = path.join(directory, 'app');
   await mkdir(app);
-  await writeFile(path.join(app, 'package.json'), '{"name":"fixture","packageManager":"pnpm@12.16.1"}\n');
+  await writeFile(path.join(app, 'package.json'), '{"name":"fixture","packageManager":"pnpm@12.26.0"}\n');
   await writeFile(path.join(app, 'pnpm-lock.yaml'), 'lockfileVersion: 9\n---\nlockfileVersion: 9\n');
-  await writeFile(path.join(app, 'pnpm-workspace.yaml'), 'packages:\n  - .\n');
+  await writeFile(path.join(app, 'pnpm-workspace.yaml'), 'packages:\n  - .\npmOnFail: download\n');
   await writeFile(path.join(app, '.npmrc'), '//private.example/:_authToken=local-secret\n');
   const bundle = { directory, metadata: { head: 'a'.repeat(40), releaseId: '20261023-120000-aaaaaaaaaaaa', files: { 'app.tar.gz': { sha256: 'b'.repeat(64) } } }, transferFiles: [{ name: 'app.tar.gz', bytes: 3, sha256: 'b'.repeat(64) }] };
   return { directory, app, bundle };
@@ -82,11 +82,13 @@ test('Given a frozen bundle, When offline artifacts are prepared, Then Linux pro
     assert.equal(file.sha256, digest(bytes));
   }
   const invocation = calls.find((call) => call.args.includes('install'));
-  assert.deepEqual(invocation.args.slice(0, -1), ['install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--ignore-pnpmfile', '--no-runtime', '--os', 'linux', '--cpu', 'x64', '--libc', 'glibc', '--node-linker=hoisted', '--config.package-import-method=copy', '--config.manage-package-manager-versions=false']);
+  assert.deepEqual(invocation.args.slice(0, -1), ['install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--ignore-pnpmfile', '--no-runtime', '--os', 'linux', '--cpu', 'x64', '--libc', 'glibc', '--node-linker=hoisted', '--config.package-import-method=copy', '--pm-on-fail=ignore']);
   assert.notEqual(invocation.cwd, app);
+  assert.equal(invocation.env.COREPACK_ENABLE_PROJECT_SPEC, '0');
+  assert.equal(invocation.env.COREPACK_ENABLE_NETWORK, '0');
   assert.equal(calls[0].cwd, path.parse(app).root);
   assert.equal(calls[0].env.COREPACK_ENABLE_PROJECT_SPEC, '0');
-  assert.equal(calls[0].env.npm_config_manage_package_manager_versions, 'false');
+  assert.equal(calls[0].env.pnpm_config_pm_on_fail, 'ignore');
   assert.ok(invocation.args.at(-1).startsWith(`--store-dir=${path.dirname(invocation.cwd)}/store`));
   const cli = calls.find((call) => call.args.includes('--help'));
   assert.equal(cli.command, process.execPath);

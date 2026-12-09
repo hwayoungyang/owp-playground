@@ -20,7 +20,7 @@ export async function assertRealAncestors(directory) {
   }
 }
 export function mcpPackageManagerEnvironment() {
-  return { ...process.env, COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_PROJECT_SPEC: '0', npm_config_manage_package_manager_versions: 'false' };
+  return { ...process.env, COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_PROJECT_SPEC: '0', pnpm_config_pm_on_fail: 'ignore' };
 }
 export async function capture(command, args, options = {}) {
   try { return (await execute(command, args, { encoding: 'utf8', timeout: 30000, maxBuffer: 1024 * 1024, cwd: options.cwd, env: { ...mcpPackageManagerEnvironment(), ...options.env } })).stdout.trim(); }

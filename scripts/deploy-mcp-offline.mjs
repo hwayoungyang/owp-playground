@@ -178,7 +178,7 @@ async function sourceFingerprints(directory) {
 async function choosePnpm(run, options) {
   for (const candidate of [{ command: 'pnpm', prefix: [] }, { command: 'corepack', prefix: ['pnpm@12.16.1'] }]) {
     try {
-      if ((await run(candidate.command, [...candidate.prefix, '--version'], { ...options, cwd: path.parse(path.resolve(options.cwd)).root, env: { ...options.env, COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_PROJECT_SPEC: '0', npm_config_manage_package_manager_versions: 'false' } })).trim() === '12.16.1') return candidate;
+      if ((await run(candidate.command, [...candidate.prefix, '--version'], { ...options, cwd: path.parse(path.resolve(options.cwd)).root, env: { ...options.env, COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_PROJECT_SPEC: '0', pnpm_config_pm_on_fail: 'ignore' } })).trim() === '12.16.1') return candidate;
     } catch { /* 다음 로컬 후보를 검사합니다. */ }
   }
   throw new Error('로컬에서 pnpm 12.16.1을 실행할 수 없습니다. pnpm 또는 Corepack cache를 준비해 주세요.');
@@ -201,10 +201,11 @@ export async function prepareMcpOffline(bundle, { log = () => {}, run = runComma
     await cp(source, app, { recursive: true, force: false, errorOnExist: true, dereference: false });
     try { await lstat(path.join(app, 'node_modules')); throw new Error('고정 source에 node_modules를 포함할 수 없습니다.'); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
-    const options = { cwd: app, env: { ...process.env, CI: 'true', COREPACK_ENABLE_NETWORK: '0' } };
+    const options = { cwd: app, env: { ...process.env, CI: 'true', COREPACK_ENABLE_NETWORK: '0', COREPACK_ENABLE_PROJECT_SPEC: '0' } };
     const pnpm = await choosePnpm(run, options);
     log('Linux x64 glibc용 production 의존성을 준비합니다.');
-    await run(pnpm.command, [...pnpm.prefix, 'install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--ignore-pnpmfile', '--no-runtime', '--os', 'linux', '--cpu', 'x64', '--libc', 'glibc', '--node-linker=hoisted', '--config.package-import-method=copy', '--config.manage-package-manager-versions=false', `--store-dir=${path.join(stage, 'store')}`], options);
+    // 검증한 실행 버전을 유지하며 소스의 개발용 pnpm으로 전환하지 않습니다.
+    await run(pnpm.command, [...pnpm.prefix, 'install', '--prod', '--frozen-lockfile', '--ignore-scripts', '--ignore-pnpmfile', '--no-runtime', '--os', 'linux', '--cpu', 'x64', '--libc', 'glibc', '--node-linker=hoisted', '--config.package-import-method=copy', '--pm-on-fail=ignore', `--store-dir=${path.join(stage, 'store')}`], options);
     if (JSON.stringify(await sourceFingerprints(app)) !== JSON.stringify(original) || JSON.stringify(await sourceFingerprints(source)) !== JSON.stringify(original)) throw new Error('의존성 준비 중 원본 package·lock·workspace가 변경됐습니다.');
     log('production 의존성으로 MCP CLI import를 확인합니다.');
     await run(process.execPath, ['--experimental-strip-types', path.join(app, 'mcp/cli.ts'), '--help'], {
