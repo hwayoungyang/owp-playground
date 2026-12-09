@@ -41,11 +41,14 @@ async function responseBytes(response, maximum = 64 * 1024 * 1024) {
   return Buffer.concat(chunks);
 }
 
-async function verifyMcpDeploymentOnce(config, release, dependencies, stage) {
+async function verifyMcpDeploymentOnce(config, release, dependencies, stage, requestTimeout) {
   const request = dependencies.fetch ?? globalThis.fetch;
   const token = dependencies.bearerToken ?? process.env.OWP_MCP_BEARER_TOKEN;
   const headers = { 'Cache-Control': 'no-cache', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
-  const fetchBounded = (url, init = {}) => request(url, { ...init, redirect: 'manual', signal: init.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(config.timeoutMs)]) : AbortSignal.timeout(config.timeoutMs) });
+  const fetchBounded = (url, init = {}) => {
+    const signal = AbortSignal.timeout(requestTimeout());
+    return request(url, { ...init, redirect: 'manual', signal: init.signal ? AbortSignal.any([init.signal, signal]) : signal });
+  };
   const get = (route, policy, name = 'HTTP file') => stage(name, new URL(route, config.url), async () => {
     const response = await fetchBounded(new URL(route, config.url), { headers });
     if (response.status !== 200) throw new Error(`HTTP 검증에 실패했습니다: ${route} (${response.status})`);
@@ -87,7 +90,7 @@ async function verifyMcpDeploymentOnce(config, release, dependencies, stage) {
   const transport = new StreamableHTTPClientTransport(new URL(`${config.url}/mcp`), { requestInit: { headers, redirect: 'manual' }, fetch: fetchBounded });
   try {
     await stage('MCP initialize', `${config.url}/mcp`, () => client.connect(transport));
-    const result = await stage('MCP list_packages', `${config.url}/mcp`, () => client.callTool({ name: 'list_packages', arguments: {} }, { timeout: config.timeoutMs }));
+    const result = await stage('MCP list_packages', `${config.url}/mcp`, () => client.callTool({ name: 'list_packages', arguments: {} }, { timeout: requestTimeout() }));
     const listed = result.structuredContent;
     if (result.isError || listed?.releaseId !== manifest.releaseId || !Array.isArray(listed.packages) || !matchPackages(listed.packages, manifest.packages)) throw new Error('MCP list_packages의 releaseId·패키지 버전이 다릅니다.');
     let guides = 0;
@@ -95,7 +98,7 @@ async function verifyMcpDeploymentOnce(config, release, dependencies, stage) {
       const dataset = JSON.parse((await verifyFile(`api/${entry.id}.json`)).toString('utf8'));
       const guide = dataset.records.find((record) => record.kind === 'guide');
       if (!guide) continue;
-      const response = await stage('MCP get_guide', `${config.url}/mcp`, () => client.callTool({ name: 'get_guide', arguments: { package: entry.id, releaseId: manifest.releaseId, version: entry.version, guideId: guide.id, maxChars: 100 } }, { timeout: config.timeoutMs }));
+      const response = await stage('MCP get_guide', `${config.url}/mcp`, () => client.callTool({ name: 'get_guide', arguments: { package: entry.id, releaseId: manifest.releaseId, version: entry.version, guideId: guide.id, maxChars: 100 } }, { timeout: requestTimeout() }));
       const content = response.structuredContent;
       if (response.isError || content?.releaseId !== manifest.releaseId || content.packageVersion !== entry.version || content.package !== entry.name || content.id !== guide.id) throw new Error(`MCP get_guide의 릴리스 또는 버전이 다릅니다: ${entry.id}`);
       guides++;
@@ -111,31 +114,45 @@ function connectionPending(error, depth = 0) {
 }
 
 export async function verifyMcpDeployment(config, release, dependencies = {}) {
-  const deadline = Date.now() + (dependencies.readinessTimeoutMs ?? 30000);
+  const now = () => Math.floor(performance.now());
+  const deadline = now() + (dependencies.readinessTimeoutMs ?? 120000);
+  const requestTimeout = () => {
+    const remaining = deadline - now();
+    if (remaining <= 0) throw new DOMException('MCP 배포 준비 대기 시간이 끝났습니다.', 'TimeoutError');
+    return Math.min(config.timeoutMs, remaining);
+  };
   const log = dependencies.log ?? (() => {});
   const token = dependencies.bearerToken ?? process.env.OWP_MCP_BEARER_TOKEN;
   for (let attempt = 1; ; attempt++) {
     let current;
     const stage = async (name, url, operation) => {
-      current = { name, url: safeDiagnostic(safeUrl(url), token), started: Date.now() };
+      current = { name, url: safeDiagnostic(safeUrl(url), token), started: now() };
+      requestTimeout();
       const result = await operation();
-      log(`MCP 검증 요청 완료: stage=${name} url=${current.url} elapsed=${Date.now() - current.started}ms attempt=${attempt}`);
+      requestTimeout();
+      log(`MCP 검증 요청 완료: stage=${name} url=${current.url} elapsed=${now() - current.started}ms attempt=${attempt}`);
       return result;
     };
-    try { return await verifyMcpDeploymentOnce(config, release, dependencies, stage); }
+    try {
+      const result = await verifyMcpDeploymentOnce(config, release, dependencies, stage, requestTimeout);
+      requestTimeout();
+      return result;
+    }
     catch (error) {
       const request = `stage=${current?.name ?? '검증 준비'} url=${current?.url ?? safeDiagnostic(safeUrl(config.url), token)}`;
-      const elapsed = current ? Date.now() - current.started : 0;
+      const elapsed = current ? now() - current.started : 0;
       const context = `${request} elapsed=${elapsed}ms attempt=${attempt}`;
       const diagnostic = errorDiagnostic(error, token);
-      const remaining = Math.max(0, deadline - Date.now());
-      if (!connectionPending(error) || remaining === 0) {
-        log(`MCP 검증 실패: attempt=${attempt} ${request} elapsed=${elapsed}ms ${diagnostic} 재시도하지 않습니다 (${remaining === 0 ? 'readiness 대기 종료' : '재시도 대상이 아닌 오류'}).`);
-        throw new Error(`MCP 배포 검증에 실패했습니다: ${context} ${diagnostic}`, { cause: error });
-      }
+      const remaining = Math.max(0, deadline - now());
+      const fail = () => {
+        log(`MCP 검증 실패: attempt=${attempt} ${request} elapsed=${elapsed}ms ${diagnostic} 재시도하지 않습니다 (${now() >= deadline ? 'readiness 대기 종료' : '재시도 대상이 아닌 오류'}).`);
+        return new Error(`MCP 배포 검증에 실패했습니다: ${context} ${diagnostic}`, { cause: error });
+      };
+      if (!connectionPending(error) || remaining === 0) throw fail();
       const delay = Math.min(dependencies.retryDelayMs ?? 500, Math.max(1, remaining));
       log(`MCP 검증 재시도: attempt=${attempt} elapsed=${elapsed}ms remaining=${remaining}ms delay=${delay}ms timeout=${config.timeoutMs}ms ${request} ${diagnostic}`);
       await setTimeout(delay);
+      if (now() >= deadline) throw fail();
     }
   }
 }
