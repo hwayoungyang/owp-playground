@@ -101,6 +101,9 @@ export async function runDeployment(options, dependencies = {}) {
     log = console.log,
   } = dependencies;
 
+  // 비대화형 실행은 로컬 준비 자료를 읽기 전에도 명시적인 VPN 확인이 필요합니다.
+  if (!options.dryRun && !options.preparedOnly)
+    await confirm({ interactive, assumeVpn: options.assumeVpn });
   const prepared = options.preflightOnly ? undefined : await readPrepared({ repoRoot });
   try {
     if (options.preparedOnly && !prepared && !options.preflightOnly) throw new Error('일치하는 Playground 준비 자료가 없습니다. pnpm deploy:prepare를 먼저 실행해 주세요.');
@@ -111,7 +114,7 @@ export async function runDeployment(options, dependencies = {}) {
     }
     log('OWP Playground Deployment');
     log(prepared ? '준비된 artifact를 재사용합니다. 빌드·압축을 생략합니다.' : '새 빌드·전송·검증 후 current를 전환합니다.');
-    await confirm({ interactive, assumeVpn: options.assumeVpn });
+    if (options.preparedOnly) await confirm({ interactive, assumeVpn: options.assumeVpn });
     await checkPort(config);
     log(`SSH 포트 접근: OK (${config.host}:${config.sshPort})`);
     await checkHealth(config);

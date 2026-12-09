@@ -123,6 +123,21 @@ test('real CLI refuses noninteractive execution without VPN approval', async () 
   });
 });
 
+test('refuses noninteractive execution before reading stale prepared artifacts', async () => {
+  const { calls, dependencies } = scenario();
+  dependencies.confirm = async () => { calls.push({ name: 'vpn' }); throw new Error('VPN approval required'); };
+  dependencies.readPrepared = async () => { calls.push({ name: 'prepared' }); throw new Error('stale prepared artifact'); };
+  await assert.rejects(runDeployment({}, dependencies), /VPN approval required/);
+  assert.deepEqual(calls.map((call) => call.name), ['vpn']);
+});
+
+test('prepared-only rejects stale local artifacts before VPN confirmation or networking', async () => {
+  const { calls, dependencies } = scenario();
+  dependencies.readPrepared = async () => { calls.push({ name: 'prepared' }); throw new Error('stale prepared artifact'); };
+  await assert.rejects(runDeployment({ preparedOnly: true }, dependencies), /stale prepared artifact/);
+  assert.deepEqual(calls.map((call) => call.name), ['prepared']);
+});
+
 test('command runner reports failure and a missing executable', async () => {
   await assert.rejects(runCommand(process.execPath, ['-e', 'process.exit(7)']), /실행에 실패했습니다 \(7\)/);
   await assert.rejects(runCommand('/nonexistent/owp-deploy-command', []), /실행을 시작하지 못했습니다/);
